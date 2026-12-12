@@ -11,5 +11,7 @@ track your reps with this app
 ## To-Do
 * mark top workout blocks as complete (green) when done
 * change sounds?
+* add bpm options
+* add set # change
 
 ai slop made with gemini
