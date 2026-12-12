@@ -7,3 +7,5 @@ track your reps with this app
 * Adjustable weight (`1–10 lb`), editable/custom rep ladder rungs, persistent mute toggle, and four beat sound presets (`Wood & Sine`, `Marimba`, `Soft Pulse`, `Drum & Knock`)
 * Live `#rsi-check-in` formatter (`Day`, `Pain`, `AM`/`PM`, `REST` toggle) with clipboard copy and Discord webhook forum thread posting
 * Week stepper (`-`/`+`) defaulting to Week 1 with automatic weekly progression, plus `localStorage` persistence and GitHub Gist sync
+
+ai slop made with gemini
