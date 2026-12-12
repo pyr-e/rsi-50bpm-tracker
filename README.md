@@ -8,4 +8,8 @@ track your reps with this app
 * Live `#rsi-check-in` formatter (`Day`, `Pain`, `AM`/`PM`, `REST` toggle) with clipboard copy and Discord webhook forum thread posting
 * Week stepper (`-`/`+`) defaulting to Week 1 with automatic weekly progression, plus `localStorage` persistence and GitHub Gist sync
 
+## To-Do
+* mark top workout blocks as complete (green) when done
+* change sounds?
+
 ai slop made with gemini
