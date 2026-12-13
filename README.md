@@ -10,3 +10,5 @@ A lightweight single-file mobile-first workout timer and training log for 50 BPM
 - **Sequential Week Controls:** Add sequential weeks with `+` (up to `104` extra weeks) and undo with `-` directly in **History**.
 - **Volume & Mute Sync:** `0–100` volume slider (step `5`) with a green active fill and gain compression, paired with the header mute toggle (`0` mutes; unmuting from `0` steps to `5%`, while normal unmute restores the prior non-zero volume).
 - **Cloud Sync & JSON Backup:** Optional GitHub Gist sync (`rsi-tracker-config.json`) with a 3-minute device lease lock and view-only takeover banner, plus full JSON export and import with overwrite confirmation.
+
+made with gemini
