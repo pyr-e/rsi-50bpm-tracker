@@ -9,7 +9,6 @@ track your reps with this app
 * Week stepper (`-`/`+`) defaulting to Week 1 with automatic weekly progression, plus `localStorage` persistence and GitHub Gist sync
 
 ## To-Do
-* mark top workout blocks as complete (green) when done
 * change sounds?
 * add bpm options
 * add set # change
