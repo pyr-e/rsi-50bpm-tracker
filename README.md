@@ -1,7 +1,7 @@
 # RSI 50BPM Tracker
 
 A lightweight single-file mobile-first workout timer and training log for 50 BPM wrist extensor and flexor conditioning (1.2s UP / 1.2s DOWN), with local persistence, optional GitHub Gist sync, and JSON backup/restore.
-Based on 1HP protocol
+Based on 1HP protocol.
 
 ## Features
 
