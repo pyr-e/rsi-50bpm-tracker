@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>RSI 50 BPM Curls Tracker</title>
+  <title>RSI 50BPM Tracker</title>
   <meta name="theme-color" content="#09090b" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="RSI 50 BPM" />
+  <meta name="apple-mobile-web-app-title" content="RSI 50BPM Tracker" />
   <link id="pwa-manifest-link" rel="manifest" />
   <script>
     (() => {
@@ -21,8 +21,8 @@
       const link = document.getElementById('pwa-manifest-link');
       if (link) {
         link.href = URL.createObjectURL(new Blob([JSON.stringify({
-          name: 'RSI 50 BPM Curls Tracker',
-          short_name: 'RSI 50 BPM',
+          name: 'RSI 50BPM Tracker',
+          short_name: 'RSI 50BPM Tracker',
           start_url: './',
           scope: './',
           display: 'standalone',
@@ -118,7 +118,7 @@
       <div class="flex flex-col sm:flex-row gap-2 pt-1">
         <button type="button" id="btn-import-backup-first" class="py-2.5 px-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-zinc-100 font-bold text-xs transition">Export Backup First</button>
         <div class="flex gap-2 sm:ml-auto">
-          <button type="button" id="btn-import-cancel" class="flex-1 sm:flex-none py-2.5 px-3 rounded-xl bg-zinc-950 border border-zinc-800 text-zinc-400 hover:text-zinc-200 font-bold text-xs transition">Cancel</button>
+          <button type="button" id="btn-import-cancel" class="flex-1 sm:flex-none py-2.5 px-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-zinc-200 font-bold text-xs transition">Cancel</button>
           <button type="button" id="btn-import-confirm" class="flex-1 sm:flex-none py-2.5 px-3.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs transition">Overwrite &amp; Import</button>
         </div>
       </div>
@@ -131,7 +131,7 @@
       <div class="flex items-center gap-2.5 min-w-0">
         <div class="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 font-mono font-bold text-sm shrink-0">50</div>
         <div class="min-w-0">
-          <h1 class="text-base font-bold tracking-tight text-zinc-100 leading-tight">RSI Full Curls</h1>
+          <h1 class="text-base font-bold tracking-tight text-zinc-100 leading-tight">RSI 50BPM Tracker</h1>
           <p id="header-greeting" class="text-xs text-zinc-400 truncate">Welcome back</p>
         </div>
       </div>
@@ -170,7 +170,7 @@
           <div>
             <div class="flex items-center gap-2">
               <span id="badge-hand" class="px-2.5 py-0.5 rounded-md text-[11px] font-extrabold uppercase tracking-wider bg-zinc-800 text-zinc-200">RIGHT HAND</span>
-              <span id="badge-muscle" class="px-2.5 py-0.5 rounded-md text-[11px] font-bold uppercase tracking-wider bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">EXTENSORS</span>
+              <span id="badge-muscle" class="px-2.5 py-0.5 rounded-md text-[11px] font-bold uppercase tracking-wider bg-zinc-800 text-zinc-300 border border-zinc-700">EXTENSORS</span>
             </div>
             <h2 id="title-exercise" class="text-xl sm:text-2xl font-black tracking-tight text-white mt-1.5">Palm-Down Curls</h2>
           </div>
@@ -227,16 +227,17 @@
 
     <!-- TAB 2: HISTORY -->
     <div id="tab-history" class="hidden flex-1 flex flex-col gap-3">
-      <div class="flex items-center justify-between gap-2 bg-zinc-900 border border-zinc-800 rounded-2xl p-3">
+      <div class="flex flex-wrap items-center justify-between gap-2 bg-zinc-900 border border-zinc-800 rounded-2xl p-3">
         <div>
           <h2 class="text-xs font-extrabold uppercase tracking-wider text-zinc-200">Training Log</h2>
           <p class="text-[11px] text-zinc-400">Past unlogged slots auto-settle to Rest</p>
         </div>
-        <div class="flex items-center gap-1.5">
+        <div class="flex flex-wrap items-center gap-1.5">
           <button type="button" id="btn-add-seq-week" title="Add Sequential Week" class="px-3 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 font-mono font-extrabold text-xs disabled:opacity-35 disabled:pointer-events-none active:scale-95 transition">+</button>
           <button type="button" id="btn-undo-seq-week" title="Undo Added Week" class="px-3 py-2 rounded-xl bg-zinc-950 hover:bg-rose-500/10 border border-zinc-800 hover:border-rose-500/40 text-rose-400 font-mono font-extrabold text-xs disabled:opacity-35 disabled:pointer-events-none active:scale-95 transition">-</button>
+          <button type="button" id="btn-history-order" title="Day Order (Top to Bottom)" class="px-3 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-zinc-100 font-mono font-bold text-xs disabled:opacity-35 disabled:pointer-events-none active:scale-95 transition">Sun → Sat</button>
           <button type="button" id="btn-export-json" class="px-3 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-zinc-100 font-bold text-xs active:scale-95 transition">Export JSON</button>
-          <button type="button" id="btn-import-json" class="px-3 py-2 rounded-xl bg-zinc-950 hover:bg-zinc-800 border border-zinc-800 text-zinc-300 font-bold text-xs active:scale-95 transition">Import JSON</button>
+          <button type="button" id="btn-import-json" class="px-3 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-zinc-100 font-bold text-xs active:scale-95 transition">Import JSON</button>
           <input type="file" id="input-import-file" accept=".json,application/json" class="hidden" />
         </div>
       </div>
@@ -254,11 +255,12 @@
 
         <div>
           <label class="block text-[11px] font-semibold uppercase tracking-wider text-zinc-400 mb-1.5">Beat Sound</label>
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 bg-zinc-950 p-1 rounded-xl border border-zinc-800">
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-1.5 bg-zinc-950 p-1 rounded-xl border border-zinc-800">
             <button type="button" data-sound-preset="wood" class="sound-preset-btn py-2 px-2 rounded-lg text-xs font-bold transition bg-zinc-800 text-white shadow">Wood &amp; Sine</button>
             <button type="button" data-sound-preset="marimba" class="sound-preset-btn py-2 px-2 rounded-lg text-xs font-bold transition text-zinc-400 hover:text-zinc-200">Marimba</button>
             <button type="button" data-sound-preset="pulse" class="sound-preset-btn py-2 px-2 rounded-lg text-xs font-bold transition text-zinc-400 hover:text-zinc-200">Soft Pulse</button>
             <button type="button" data-sound-preset="click" class="sound-preset-btn py-2 px-2 rounded-lg text-xs font-bold transition text-zinc-400 hover:text-zinc-200">Drum &amp; Knock</button>
+            <button type="button" data-sound-preset="metronome" class="sound-preset-btn col-span-2 sm:col-span-1 py-2 px-2 rounded-lg text-xs font-bold transition text-zinc-400 hover:text-zinc-200">Metronome</button>
           </div>
 
           <div class="mt-2.5 bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 flex items-center gap-3">
@@ -272,7 +274,7 @@
           <div class="flex items-center justify-between mb-1.5">
             <label class="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">Target Rep Ladder</label>
             <div class="flex items-center gap-2">
-              <button type="button" id="btn-reset-ladder" class="hidden text-[11px] font-semibold text-zinc-400 hover:text-amber-300 transition">Reset</button>
+              <button type="button" id="btn-reset-ladder" class="hidden text-[11px] font-semibold text-zinc-400 hover:text-zinc-200 transition">Reset</button>
               <button type="button" id="btn-edit-ladder" class="text-[11px] font-semibold text-emerald-400 hover:text-emerald-300 transition">Edit</button>
             </div>
           </div>
@@ -335,8 +337,8 @@
         </div>
 
         <div class="flex items-center gap-2">
-          <button type="button" id="btn-gist-pull" class="flex-1 py-2 px-3 rounded-xl bg-zinc-950 hover:bg-zinc-800 border border-zinc-800 text-zinc-300 font-bold text-xs transition">Pull from Cloud</button>
-          <button type="button" id="btn-gist-push" class="flex-1 py-2 px-3 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 font-bold text-xs transition">Push to Cloud</button>
+          <button type="button" id="btn-gist-pull" class="flex-1 py-2 px-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-zinc-100 font-bold text-xs active:scale-95 transition">Pull from Cloud</button>
+          <button type="button" id="btn-gist-push" class="flex-1 py-2 px-3 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 font-bold text-xs active:scale-95 transition">Push to Cloud</button>
         </div>
       </section>
     </div>
@@ -444,18 +446,20 @@
         ? Number(s.targetReps)
         : (finalRungs.includes(25) ? 25 : finalRungs[0]);
 
+      const volume = Number.isFinite(Number(s.volume)) ? Math.min(100, Math.max(0, Math.round(Number(s.volume) / 5) * 5)) : 100;
       return {
         displayName: typeof s.displayName === 'string' ? s.displayName.slice(0, 32) : '',
         blockOrder: sanitizeBlockOrder(s.blockOrder),
         weight: Math.min(10, Math.max(1, parseInt(s.weight, 10) || 1)),
-        soundPreset: ['wood', 'marimba', 'pulse', 'click'].includes(s.soundPreset) ? s.soundPreset : 'wood',
+        soundPreset: ['wood', 'marimba', 'pulse', 'click', 'metronome'].includes(s.soundPreset) ? s.soundPreset : 'wood',
         ladderRungs: finalRungs,
         targetReps,
         setRestSec: Math.min(60, Math.max(0, Number.isFinite(Number(s.setRestSec)) ? Number(s.setRestSec) : 30)),
         exRestSec: Math.min(300, Math.max(0, Number.isFinite(Number(s.exRestSec)) ? Number(s.exRestSec) : 180)),
         leadIn: s.leadIn !== undefined ? Boolean(s.leadIn) : true,
-        volume: Number.isFinite(Number(s.volume)) ? Math.min(100, Math.max(0, Math.round(Number(s.volume) / 5) * 5)) : 100,
-        soundEnabled: s.soundEnabled !== undefined && Number(s.volume ?? 100) > 0 ? Boolean(s.soundEnabled) : (s.soundEnabled !== undefined ? Boolean(s.soundEnabled) : true),
+        volume,
+        soundEnabled: volume > 0 ? (s.soundEnabled !== undefined ? Boolean(s.soundEnabled) : true) : false,
+        historyDayOrder: s.historyDayOrder === 'desc' ? 'desc' : 'asc',
         extraWeeks: sanitizeExtraWeeks(s.extraWeeks, s.weeksMeta),
         history: sanitizeHistory(s.history),
         lock: sanitizeLock(s.lock),
@@ -474,7 +478,6 @@
       } catch (e) {}
       return buildStrictSchema({});
     })();
-    if (settings.volume === 0) settings.soundEnabled = false;
 
     // UI & Runtime State
     let activeTab = 'workout';
@@ -967,6 +970,16 @@
           osc.start(time);
           osc.stop(time + 0.16);
           playNoise(time, up ? 2400 : 450, up ? 1.8 : 2.2, up ? 0.48 : 0.22, up ? 0.075 : 0.04);
+        } else if (preset === 'metronome') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(up ? 1560 : 1040, time);
+          osc.frequency.exponentialRampToValueAtTime(up ? 920 : 620, time + 0.022);
+          gain.gain.setValueAtTime(0.0001, time);
+          gain.gain.linearRampToValueAtTime(up ? 0.52 : 0.48, time + 0.0015);
+          gain.gain.exponentialRampToValueAtTime(0.0001, time + 0.032);
+          osc.start(time);
+          osc.stop(time + 0.038);
+          playNoise(time, up ? 3100 : 2100, 6.5, up ? 0.34 : 0.28, 0.016);
         } else {
           osc.type = 'sine';
           osc.frequency.setValueAtTime(up ? 840 : 460, time);
@@ -1373,9 +1386,7 @@
       $('badge-hand').textContent = `${currentBlock.hand} HAND`;
       const badgeMuscle = $('badge-muscle');
       badgeMuscle.textContent = currentBlock.muscle.toUpperCase();
-      badgeMuscle.className = currentBlock.type === 'EXT'
-        ? 'px-2.5 py-0.5 rounded-md text-[11px] font-bold uppercase tracking-wider bg-emerald-500/15 text-emerald-300 border border-emerald-500/30'
-        : 'px-2.5 py-0.5 rounded-md text-[11px] font-bold uppercase tracking-wider bg-sky-500/15 text-sky-300 border border-sky-500/30';
+      badgeMuscle.className = 'px-2.5 py-0.5 rounded-md text-[11px] font-bold uppercase tracking-wider bg-zinc-800 text-zinc-300 border border-zinc-700';
 
       $('title-exercise').textContent = currentBlock.title;
       $('display-set').innerHTML = `${state.setIndex}<span class="text-zinc-500 text-sm">/3</span>`;
@@ -1613,6 +1624,7 @@
             entry: settings.history[dKey] || { am: '', pm: '', setRest: null, pain: '' }
           });
         }
+        if (settings.historyDayOrder === 'desc') days.reverse();
         cards.push({ sunKey, weekNum, title, days });
       }
       return cards;
@@ -1621,8 +1633,13 @@
     function syncWeekStepButtons() {
       const addBtn = $('btn-add-seq-week');
       const undoBtn = $('btn-undo-seq-week');
+      const orderBtn = $('btn-history-order');
       if (addBtn) addBtn.disabled = isViewOnlyLocked || settings.extraWeeks >= MAX_EXTRA_WEEKS;
       if (undoBtn) undoBtn.disabled = isViewOnlyLocked || settings.extraWeeks <= 0;
+      if (orderBtn) {
+        orderBtn.disabled = isViewOnlyLocked;
+        orderBtn.textContent = settings.historyDayOrder === 'desc' ? 'Sat → Sun' : 'Sun → Sat';
+      }
     }
 
     function renderHistoryTab() {
@@ -1645,8 +1662,8 @@
             const isFullRest = !isEditing && amVal === 'Rest' && pmVal === 'Rest';
 
             if (!isEditing) {
-              const amDisplay = amVal ? `<span class="${amVal === 'Rest' ? 'text-zinc-500' : 'text-emerald-300 font-bold'}">${amVal}</span>` : '<span class="text-zinc-600">—</span>';
-              const pmDisplay = pmVal ? `<span class="${pmVal === 'Rest' ? 'text-zinc-500' : 'text-emerald-300 font-bold'}">${pmVal}</span>` : '<span class="text-zinc-600">—</span>';
+              const amDisplay = amVal ? `<span class="${amVal === 'Rest' ? 'text-zinc-500' : 'text-zinc-200 font-bold'}">${amVal}</span>` : '<span class="text-zinc-600">—</span>';
+              const pmDisplay = pmVal ? `<span class="${pmVal === 'Rest' ? 'text-zinc-500' : 'text-zinc-200 font-bold'}">${pmVal}</span>` : '<span class="text-zinc-600">—</span>';
               const painDisplay = entry.pain !== '' && entry.pain !== undefined ? `${entry.pain}/10` : '<span class="text-zinc-600">—</span>';
 
               if (isFullRest) {
@@ -1919,8 +1936,10 @@
       leadEl.className = settings.leadIn ? 'font-mono text-xs font-bold text-emerald-400' : 'font-mono text-xs font-bold text-zinc-500';
       $('dot-leadin').className = settings.leadIn ? 'w-2 h-2 rounded-full bg-emerald-400' : 'w-2 h-2 rounded-full bg-zinc-600';
 
-      $('input-gist-id').value = settings.gistId || '';
-      $('input-gist-token').value = settings.gistToken || '';
+      const gistIdInput = $('input-gist-id');
+      const gistTokenInput = $('input-gist-token');
+      if (document.activeElement !== gistIdInput) gistIdInput.value = settings.gistId || '';
+      if (document.activeElement !== gistTokenInput) gistTokenInput.value = settings.gistToken || '';
       if (!settings.gistId || !settings.gistToken) setGistStatus('Local only', 'muted');
 
       renderLadderPills();
@@ -2171,6 +2190,13 @@
         releaseLeaseBackground(false);
       }
       settings.extraWeeks -= 1;
+      saveSettings();
+      renderHistoryTab();
+    });
+
+    $('btn-history-order').addEventListener('click', () => {
+      if (isViewOnlyLocked) return;
+      settings.historyDayOrder = settings.historyDayOrder === 'desc' ? 'asc' : 'desc';
       saveSettings();
       renderHistoryTab();
     });
