@@ -12,4 +12,11 @@ Based on 1HP protocol.
 - **Volume & Mute Sync:** `0–100` volume slider (step `5`) with a green active fill and gain compression, paired with the header mute toggle (`0` mutes; unmuting from `0` steps to `5%`, while normal unmute restores the prior non-zero volume).
 - **Cloud Sync & JSON Backup:** Optional GitHub Gist sync (`rsi-tracker-config.json`) with a 3-minute device lease lock and view-only takeover banner, plus full JSON export and import with overwrite confirmation.
 
+## To-Do
+
+- consistent titling
+- gui customizability
+- better sounds
+- custom icon?
+
 made with gemini
