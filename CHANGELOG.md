@@ -1,5 +1,19 @@
 # Changelog
 
+## [2.1.0] - 2026-12-13
+
+### Added
+- **History Day-Order Toggle:** Added a `Sun → Sat` / `Sat → Sun` display-order pill in the Training Log toolbar (placed between `-` and `Export JSON`) to flip top-to-bottom daily row ordering inside week cards without altering the underlying `YYYY-MM-DD` history schema. Persisted in `localStorage` and GitHub Gist sync (`historyDayOrder`).
+- **Metronome Sound Preset:** Added a fifth synthesized Web Audio preset (`Metronome`) in Settings featuring a crisp mechanical tick pitched higher on `UP` and lower on `DOWN`.
+
+### Changed
+- **Consistent Titling:** Standardized the app title across the header, browser `<title>`, and PWA web manifest metadata to `RSI 50BPM Tracker`.
+- **Standardized GUI Coloring:** Unified styling across utility buttons (`Export JSON`, `Import JSON`, `Pull from Cloud`, modal controls) and replaced unnecessary green/sky accents on logged History rep counts and exercise muscle badges with consistent neutral zinc styling.
+
+### Fixed & Optimized
+- Simplified redundant `soundEnabled` schema normalization logic and removed duplicate startup zero-volume checks.
+- Guarded GitHub Gist credential inputs against overwriting active user input during background sync re-renders.
+
 ## [2.0.0] - 2026-12-12
 
 ### Major Features
