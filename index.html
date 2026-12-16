@@ -12,7 +12,10 @@
   <link id="pwa-manifest-link" rel="manifest" />
   <script>
     (() => {
-      const icon = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="40" fill="#09090b"/><rect x="16" y="16" width="160" height="160" rx="30" fill="#10b981" fill-opacity="0.14" stroke="#10b981" stroke-opacity="0.45" stroke-width="4"/><text x="96" y="114" text-anchor="middle" fill="#34d399" font-family="monospace" font-size="68" font-weight="800">50</text></svg>')}`;
+      // Minimalist geometric "50" mark independent of UI accent theme
+      const svgMark = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="44" fill="#09090b"/><rect x="26" y="26" width="140" height="140" rx="32" fill="#18181b" stroke="#27272a" stroke-width="3"/><g fill="none" stroke="#f4f4f5" stroke-width="10" stroke-linecap="square" stroke-linejoin="miter"><path d="M84 68H58v26h16c8 0 14 6 14 14v4c0 8-6 14-14 14H58"/><rect x="104" y="68" width="30" height="58" rx="15"/></g></svg>';
+      const icon = `data:image/svg+xml,${encodeURIComponent(svgMark)}`;
+
       const appleIcon = document.createElement('link');
       appleIcon.rel = 'apple-touch-icon';
       appleIcon.href = icon;
@@ -51,19 +54,72 @@
     }
   </script>
   <style>
+    :root {
+      --accent: #10b981;
+      --accent-bright: #34d399;
+      --accent-hover: #059669;
+      --accent-soft: rgba(16, 185, 129, 0.15);
+      --accent-soft-strong: rgba(16, 185, 129, 0.25);
+      --accent-border: rgba(16, 185, 129, 0.45);
+      --accent-text: #6ee7b7;
+      --accent-ink: #09090b;
+      --accent-glow: rgba(16, 185, 129, 0.35);
+      --accent-glow-inner: rgba(16, 185, 129, 0.12);
+    }
+
     * { -webkit-tap-highlight-color: transparent; user-select: none; }
-    input, select { user-select: text; }
+    input, select, textarea { user-select: text; }
     body { background-color: #09090b; color: #f4f4f5; overflow-x: hidden; }
-    .glow-up { box-shadow: 0 0 35px -5px rgba(16, 185, 129, 0.35), inset 0 0 20px rgba(16, 185, 129, 0.12); border-color: rgba(16, 185, 129, 0.7); }
+
+    .accent-badge {
+      background-color: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent-bright);
+    }
+    .accent-btn-solid {
+      background-color: var(--accent);
+      color: var(--accent-ink);
+      box-shadow: 0 10px 25px -5px var(--accent-soft-strong);
+    }
+    .accent-btn-solid:hover {
+      background-color: var(--accent-bright);
+    }
+    .accent-btn-soft {
+      background-color: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent-text);
+    }
+    .accent-btn-soft:hover {
+      background-color: var(--accent-soft-strong);
+    }
+    .accent-text { color: var(--accent-bright); }
+    .accent-bar { background-color: var(--accent-bright); }
+    .accent-focus:focus { outline: none; border-color: var(--accent); }
+
+    .glow-up { box-shadow: 0 0 35px -5px var(--accent-glow), inset 0 0 20px var(--accent-glow-inner); border-color: var(--accent-border); }
     .glow-down { box-shadow: 0 0 35px -5px rgba(59, 130, 246, 0.35), inset 0 0 20px rgba(59, 130, 246, 0.12); border-color: rgba(59, 130, 246, 0.7); }
     .glow-rest { box-shadow: 0 0 35px -5px rgba(245, 158, 11, 0.25), inset 0 0 20px rgba(245, 158, 11, 0.08); border-color: rgba(245, 158, 11, 0.5); }
     .glow-leadin { box-shadow: 0 0 35px -5px rgba(168, 85, 247, 0.3), inset 0 0 20px rgba(168, 85, 247, 0.1); border-color: rgba(168, 85, 247, 0.6); }
+
+    /* Dedicated Pain Severity Spectrum (0–10, every score distinct, never follows UI accent) */
+    .pain-0  { color: #34d399; }
+    .pain-1  { color: #4ade80; }
+    .pain-2  { color: #a3e635; }
+    .pain-3  { color: #facc15; }
+    .pain-4  { color: #fbbf24; }
+    .pain-5  { color: #fb923c; }
+    .pain-6  { color: #f97316; }
+    .pain-7  { color: #f87171; }
+    .pain-8  { color: #ef4444; }
+    .pain-9  { color: #dc2626; }
+    .pain-10 { color: #f43f5e; }
+
     input[type="range"].vol-slider {
       -webkit-appearance: none;
       appearance: none;
       height: 8px;
       border-radius: 9999px;
-      background: linear-gradient(to right, #10b981 0%, #10b981 var(--vol-pct, 100%), #27272a var(--vol-pct, 100%), #27272a 100%);
+      background: linear-gradient(to right, var(--accent) 0%, var(--accent) var(--vol-pct, 100%), #27272a var(--vol-pct, 100%), #27272a 100%);
       outline: none;
     }
     input[type="range"].vol-slider::-webkit-slider-thumb {
@@ -72,30 +128,31 @@
       width: 16px;
       height: 16px;
       border-radius: 9999px;
-      background: #34d399;
+      background: var(--accent-bright);
       border: 2px solid #09090b;
-      box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.5);
+      box-shadow: 0 0 0 1px var(--accent-border);
       cursor: pointer;
     }
     input[type="range"].vol-slider::-moz-range-thumb {
       width: 16px;
       height: 16px;
       border-radius: 9999px;
-      background: #34d399;
+      background: var(--accent-bright);
       border: 2px solid #09090b;
-      box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.5);
+      box-shadow: 0 0 0 1px var(--accent-border);
       cursor: pointer;
     }
+
     ::-webkit-scrollbar { width: 6px; }
     ::-webkit-scrollbar-track { background: #09090b; }
     ::-webkit-scrollbar-thumb { background: #27272a; border-radius: 9999px; }
   </style>
 </head>
-<body class="min-h-screen flex flex-col bg-zinc-950 text-zinc-100 antialiased">
+<body class="min-h-screen flex flex-col bg-zinc-950 text-zinc-200 antialiased">
 
   <!-- Toast -->
   <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 transform -translate-y-2">
-    <div class="bg-emerald-500 text-zinc-950 font-semibold text-sm px-4 py-2 rounded-full shadow-xl flex items-center gap-2">
+    <div class="accent-btn-solid font-semibold text-sm px-4 py-2 rounded-full shadow-xl flex items-center gap-2">
       <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
       <span id="toast-msg">Saved</span>
     </div>
@@ -109,14 +166,14 @@
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>
         </div>
         <div>
-          <h3 class="text-base font-extrabold text-white">Overwrite Current Data?</h3>
+          <h3 class="text-base font-extrabold text-zinc-100">Overwrite Current Data?</h3>
           <p class="text-xs text-zinc-300 mt-1 leading-relaxed">
             Importing <span id="import-file-name" class="font-mono font-bold text-rose-300">file.json</span> will replace your current history and settings on this device and cloud sync. Export a backup first if you aren't sure.
           </p>
         </div>
       </div>
       <div class="flex flex-col sm:flex-row gap-2 pt-1">
-        <button type="button" id="btn-import-backup-first" class="py-2.5 px-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-zinc-100 font-bold text-xs transition">Export Backup First</button>
+        <button type="button" id="btn-import-backup-first" class="py-2.5 px-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-zinc-200 font-bold text-xs transition">Export Backup First</button>
         <div class="flex gap-2 sm:ml-auto">
           <button type="button" id="btn-import-cancel" class="flex-1 sm:flex-none py-2.5 px-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-zinc-200 font-bold text-xs transition">Cancel</button>
           <button type="button" id="btn-import-confirm" class="flex-1 sm:flex-none py-2.5 px-3.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs transition">Overwrite &amp; Import</button>
@@ -129,22 +186,27 @@
   <header class="w-full max-w-2xl mx-auto px-4 pt-4 pb-2 flex flex-col gap-3">
     <div class="flex items-center justify-between gap-2">
       <div class="flex items-center gap-2.5 min-w-0">
-        <div class="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 font-mono font-bold text-sm shrink-0">50</div>
+        <div id="header-logo-badge" class="w-9 h-9 rounded-xl bg-zinc-900 border border-zinc-700/80 text-zinc-100 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter">
+            <path d="M10.4 6.5H6.5v4.6h2.5c1.5 0 2.6 1.1 2.6 2.6v.4c0 1.5-1.1 2.6-2.6 2.6H6.5" />
+            <rect x="13.8" y="6.5" width="4.2" height="10.2" rx="2.1" />
+          </svg>
+        </div>
         <div class="min-w-0">
           <h1 class="text-base font-bold tracking-tight text-zinc-100 leading-tight">RSI 50BPM Tracker</h1>
           <p id="header-greeting" class="text-xs text-zinc-400 truncate">Welcome back</p>
         </div>
       </div>
 
-      <button type="button" id="btn-sound-toggle" title="Toggle Audio" class="px-2.5 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-zinc-300 hover:bg-zinc-800 active:scale-95 transition flex items-center gap-1.5 shrink-0">
-        <svg id="icon-sound-on" class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
+      <button type="button" id="btn-sound-toggle" title="Toggle Audio" class="px-2.5 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-zinc-200 hover:bg-zinc-800 active:scale-95 transition flex items-center gap-1.5 shrink-0">
+        <svg id="icon-sound-on" class="w-5 h-5 accent-text" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
         <svg id="icon-sound-off" class="w-5 h-5 text-zinc-500 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15zM3 3l18 18"/></svg>
         <span id="label-sound-muted" class="hidden text-[10px] font-mono font-bold uppercase tracking-wider text-zinc-500">Muted</span>
       </button>
     </div>
 
     <nav class="grid grid-cols-3 gap-1 bg-zinc-900 border border-zinc-800 p-1 rounded-2xl">
-      <button type="button" data-tab="workout" class="nav-tab-btn py-2 px-3 rounded-xl text-xs font-extrabold tracking-wide transition bg-zinc-800 text-white shadow">Workout</button>
+      <button type="button" data-tab="workout" class="nav-tab-btn py-2 px-3 rounded-xl text-xs font-extrabold tracking-wide transition bg-zinc-800 text-zinc-100 shadow">Workout</button>
       <button type="button" data-tab="history" class="nav-tab-btn py-2 px-3 rounded-xl text-xs font-extrabold tracking-wide transition text-zinc-400 hover:text-zinc-200">History</button>
       <button type="button" data-tab="settings" class="nav-tab-btn py-2 px-3 rounded-xl text-xs font-extrabold tracking-wide transition text-zinc-400 hover:text-zinc-200">Settings</button>
     </nav>
@@ -168,55 +230,55 @@
       <section id="live-card" class="relative bg-zinc-900 border-2 border-zinc-800 rounded-3xl p-5 flex-1 flex flex-col justify-between transition-all duration-200 min-h-[370px]">
         <div class="flex items-start justify-between gap-2">
           <div>
-            <div class="flex items-center gap-2">
-              <span id="badge-hand" class="px-2.5 py-0.5 rounded-md text-[11px] font-extrabold uppercase tracking-wider bg-zinc-800 text-zinc-200">RIGHT HAND</span>
-              <span id="badge-muscle" class="px-2.5 py-0.5 rounded-md text-[11px] font-bold uppercase tracking-wider bg-zinc-800 text-zinc-300 border border-zinc-700">EXTENSORS</span>
+            <div class="flex items-center gap-1.5">
+              <span id="badge-hand" class="px-2.5 py-0.5 rounded-md text-[11px] font-extrabold uppercase tracking-wider bg-zinc-950 text-zinc-200 border border-zinc-800">RIGHT HAND</span>
+              <span id="badge-muscle" class="px-2.5 py-0.5 rounded-md text-[11px] font-extrabold uppercase tracking-wider bg-zinc-950 text-zinc-300 border border-zinc-800">EXTENSORS</span>
             </div>
-            <h2 id="title-exercise" class="text-xl sm:text-2xl font-black tracking-tight text-white mt-1.5">Palm-Down Curls</h2>
+            <h2 id="title-exercise" class="text-xl sm:text-2xl font-black tracking-tight text-zinc-100 mt-2">Palm-Down Curls</h2>
           </div>
 
           <div class="text-right shrink-0">
             <div class="px-3 py-1.5 rounded-xl bg-zinc-950 border border-zinc-800">
-              <span class="block text-[10px] uppercase font-bold text-zinc-500 leading-none">Set</span>
-              <span id="display-set" class="font-mono text-lg font-extrabold text-zinc-100 leading-tight">1<span class="text-zinc-500 text-sm">/3</span></span>
+              <span class="block text-[10px] uppercase font-bold text-zinc-400 leading-none">Set</span>
+              <span id="display-set" class="font-mono text-lg font-extrabold text-zinc-200 leading-tight">1<span class="text-zinc-500 text-sm">/3</span></span>
             </div>
           </div>
         </div>
 
         <div class="my-auto py-4 flex flex-col items-center justify-center text-center">
-          <div id="phase-pill" class="mb-2 px-4 py-1 rounded-full text-xs font-mono font-extrabold uppercase tracking-widest bg-zinc-800 text-zinc-300 transition-colors">READY • 1 LB • 50 BPM</div>
+          <div id="phase-pill" class="mb-2.5 px-4 py-1 rounded-full text-xs font-mono font-extrabold uppercase tracking-widest bg-zinc-950 text-zinc-200 border border-zinc-800 transition-colors">READY • 1 LB • 50 BPM</div>
 
           <div class="flex items-baseline justify-center gap-2">
-            <span id="main-counter" class="font-mono text-7xl sm:text-8xl font-black tracking-tighter text-white leading-none">0</span>
+            <span id="main-counter" class="font-mono text-7xl sm:text-8xl font-black tracking-tighter text-zinc-100 leading-none">0</span>
             <span id="main-counter-sub" class="font-mono text-2xl sm:text-3xl font-bold text-zinc-500">/ 25</span>
           </div>
 
-          <p id="phase-cue" class="mt-3 text-sm font-medium text-zinc-400 max-w-xs">Forearm supported, palm facing DOWN. Tap Start Set when positioned.</p>
+          <p id="phase-cue" class="mt-3 text-sm font-medium text-zinc-400 max-w-xs">Palm down • Forearm supported</p>
 
           <div class="w-full max-w-xs h-3 bg-zinc-950 rounded-full overflow-hidden border border-zinc-800 mt-4 p-0.5">
-            <div id="beat-progress-bar" class="h-full w-0 rounded-full bg-emerald-400 transition-none"></div>
+            <div id="beat-progress-bar" class="h-full w-0 rounded-full accent-bar transition-none"></div>
           </div>
         </div>
 
         <div id="rest-actions" class="hidden mb-2">
-          <button type="button" id="btn-add-30s" class="w-full py-3 px-3 rounded-2xl bg-amber-500/15 border border-amber-500/40 text-amber-300 font-bold text-xs sm:text-sm hover:bg-amber-500/25 active:scale-95 transition flex items-center justify-center gap-1.5">
-            <span>+30s Pain Buffer</span>
+          <button type="button" id="btn-add-15s" class="w-full py-3 px-3 rounded-2xl bg-amber-500/15 border border-amber-500/40 text-amber-300 font-bold text-xs sm:text-sm hover:bg-amber-500/25 active:scale-95 transition flex items-center justify-center gap-1.5">
+            <span>+15s Pain Buffer</span>
           </button>
         </div>
 
         <div class="grid grid-cols-12 gap-2.5 pt-1">
-          <button type="button" id="btn-reset-set" title="Reset Current Set" class="col-span-3 py-4 rounded-2xl bg-zinc-950 border border-zinc-800 text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800 active:scale-95 transition flex flex-col items-center justify-center">
+          <button type="button" id="btn-reset-set" title="Reset Current Set" class="col-span-3 py-4 rounded-2xl bg-zinc-950 border border-zinc-800 text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800/80 active:scale-95 transition flex flex-col items-center justify-center">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
             <span class="text-[10px] font-bold uppercase mt-0.5">Reset</span>
           </button>
 
-          <button type="button" id="btn-primary-action" class="col-span-6 py-4 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-black text-base tracking-wide shadow-lg shadow-emerald-500/20 active:scale-95 transition flex items-center justify-center gap-2">
+          <button type="button" id="btn-primary-action" class="col-span-6 py-4 rounded-2xl accent-btn-solid disabled:opacity-40 font-black text-base tracking-wide active:scale-95 transition flex items-center justify-center gap-2">
             <svg id="icon-play" class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
             <svg id="icon-pause" class="w-5 h-5 fill-current hidden" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
             <span id="label-primary-action">START SET</span>
           </button>
 
-          <button type="button" id="btn-skip-step" title="Advance to Next Set or Block" class="col-span-3 py-4 rounded-2xl bg-zinc-950 border border-zinc-800 text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800 active:scale-95 transition flex flex-col items-center justify-center">
+          <button type="button" id="btn-skip-step" title="Advance to Next Set or Block" class="col-span-3 py-4 rounded-2xl bg-zinc-950 border border-zinc-800 text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800/80 active:scale-95 transition flex flex-col items-center justify-center">
             <svg id="icon-next-step" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 5l7 7-7 7M5 5l7 7-7 7"/></svg>
             <svg id="icon-log-step" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
             <span id="label-skip-step" class="text-[10px] font-bold uppercase mt-0.5">Next</span>
@@ -233,11 +295,11 @@
           <p class="text-[11px] text-zinc-400">Past unlogged slots auto-settle to Rest</p>
         </div>
         <div class="flex flex-wrap items-center gap-1.5">
-          <button type="button" id="btn-add-seq-week" title="Add Sequential Week" class="px-3 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 font-mono font-extrabold text-xs disabled:opacity-35 disabled:pointer-events-none active:scale-95 transition">+</button>
+          <button type="button" id="btn-add-seq-week" title="Add Sequential Week" class="px-3 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/45 text-emerald-300 font-mono font-extrabold text-xs disabled:opacity-35 disabled:pointer-events-none active:scale-95 transition">+</button>
           <button type="button" id="btn-undo-seq-week" title="Undo Added Week" class="px-3 py-2 rounded-xl bg-zinc-950 hover:bg-rose-500/10 border border-zinc-800 hover:border-rose-500/40 text-rose-400 font-mono font-extrabold text-xs disabled:opacity-35 disabled:pointer-events-none active:scale-95 transition">-</button>
-          <button type="button" id="btn-history-order" title="Day Order (Top to Bottom)" class="px-3 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-zinc-100 font-mono font-bold text-xs disabled:opacity-35 disabled:pointer-events-none active:scale-95 transition">Sun → Sat</button>
-          <button type="button" id="btn-export-json" class="px-3 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-zinc-100 font-bold text-xs active:scale-95 transition">Export JSON</button>
-          <button type="button" id="btn-import-json" class="px-3 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-zinc-100 font-bold text-xs active:scale-95 transition">Import JSON</button>
+          <button type="button" id="btn-history-order" title="Day Order (Top to Bottom)" class="px-3 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-zinc-200 font-mono font-bold text-xs disabled:opacity-35 disabled:pointer-events-none active:scale-95 transition">Sun → Sat</button>
+          <button type="button" id="btn-export-json" class="px-3 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-zinc-200 font-bold text-xs active:scale-95 transition">Export JSON</button>
+          <button type="button" id="btn-import-json" class="px-3 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-zinc-200 font-bold text-xs active:scale-95 transition">Import JSON</button>
           <input type="file" id="input-import-file" accept=".json,application/json" class="hidden" />
         </div>
       </div>
@@ -250,13 +312,24 @@
       <section class="bg-zinc-900 border border-zinc-800 rounded-2xl p-4 flex flex-col gap-3">
         <div>
           <label for="input-display-name" class="block text-[11px] font-semibold uppercase tracking-wider text-zinc-400 mb-1.5">Display Name</label>
-          <input type="text" id="input-display-name" maxlength="32" placeholder="Enter display name" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs font-medium text-zinc-100 focus:outline-none focus:border-emerald-500" />
+          <input type="text" id="input-display-name" maxlength="32" placeholder="Enter display name" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs font-medium text-zinc-200 placeholder-zinc-500 accent-focus" />
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-semibold uppercase tracking-wider text-zinc-400 mb-1.5">UI Accent</label>
+          <div id="accent-swatches" class="grid grid-cols-5 gap-1.5 bg-zinc-950 p-1 rounded-xl border border-zinc-800">
+            <button type="button" data-accent-preset="emerald" class="accent-preset-btn py-1.5 px-2 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span><span>Emerald</span></button>
+            <button type="button" data-accent-preset="cyan" class="accent-preset-btn py-1.5 px-2 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-cyan-400"></span><span>Cyan</span></button>
+            <button type="button" data-accent-preset="blue" class="accent-preset-btn py-1.5 px-2 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-blue-400"></span><span>Blue</span></button>
+            <button type="button" data-accent-preset="violet" class="accent-preset-btn py-1.5 px-2 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-violet-400"></span><span>Violet</span></button>
+            <button type="button" data-accent-preset="amber" class="accent-preset-btn py-1.5 px-2 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span><span>Amber</span></button>
+          </div>
         </div>
 
         <div>
           <label class="block text-[11px] font-semibold uppercase tracking-wider text-zinc-400 mb-1.5">Beat Sound</label>
           <div class="grid grid-cols-2 sm:grid-cols-5 gap-1.5 bg-zinc-950 p-1 rounded-xl border border-zinc-800">
-            <button type="button" data-sound-preset="wood" class="sound-preset-btn py-2 px-2 rounded-lg text-xs font-bold transition bg-zinc-800 text-white shadow">Wood &amp; Sine</button>
+            <button type="button" data-sound-preset="wood" class="sound-preset-btn py-2 px-2 rounded-lg text-xs font-bold transition bg-zinc-800 text-zinc-100 shadow">Wood &amp; Sine</button>
             <button type="button" data-sound-preset="marimba" class="sound-preset-btn py-2 px-2 rounded-lg text-xs font-bold transition text-zinc-400 hover:text-zinc-200">Marimba</button>
             <button type="button" data-sound-preset="pulse" class="sound-preset-btn py-2 px-2 rounded-lg text-xs font-bold transition text-zinc-400 hover:text-zinc-200">Soft Pulse</button>
             <button type="button" data-sound-preset="click" class="sound-preset-btn py-2 px-2 rounded-lg text-xs font-bold transition text-zinc-400 hover:text-zinc-200">Drum &amp; Knock</button>
@@ -266,7 +339,7 @@
           <div class="mt-2.5 bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 flex items-center gap-3">
             <label for="input-volume" class="text-[10px] font-semibold uppercase tracking-wider text-zinc-400 shrink-0">Volume</label>
             <input type="range" id="input-volume" min="0" max="100" step="5" value="100" style="--vol-pct: 100%;" class="vol-slider w-full cursor-pointer" />
-            <span id="val-volume" class="font-mono text-xs font-bold text-zinc-100 w-9 text-right shrink-0">100%</span>
+            <span id="val-volume" class="font-mono text-xs font-bold text-zinc-200 w-9 text-right shrink-0">100%</span>
           </div>
         </div>
 
@@ -275,13 +348,13 @@
             <label class="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">Target Rep Ladder</label>
             <div class="flex items-center gap-2">
               <button type="button" id="btn-reset-ladder" class="hidden text-[11px] font-semibold text-zinc-400 hover:text-zinc-200 transition">Reset</button>
-              <button type="button" id="btn-edit-ladder" class="text-[11px] font-semibold text-emerald-400 hover:text-emerald-300 transition">Edit</button>
+              <button type="button" id="btn-edit-ladder" class="text-[11px] font-semibold accent-text hover:opacity-80 transition">Edit</button>
             </div>
           </div>
           <div id="ladder-pills-container" class="flex flex-wrap gap-1.5" style="touch-action: pan-y;"></div>
           <div id="add-rung-row" class="hidden mt-2 flex items-center gap-1.5 bg-zinc-950 border border-zinc-800 rounded-xl p-1.5">
-            <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" id="input-new-rung" placeholder="Add reps (e.g. 22, 35)" class="w-full bg-transparent px-2 py-1 font-mono text-xs text-zinc-100 focus:outline-none" />
-            <button type="button" id="btn-confirm-add-rung" class="px-2.5 py-1 rounded-lg bg-emerald-500 text-zinc-950 font-bold text-xs hover:bg-emerald-400 transition shrink-0">Add</button>
+            <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" id="input-new-rung" placeholder="Add reps (e.g. 22, 35)" class="w-full bg-transparent px-2 py-1 font-mono text-xs text-zinc-200 placeholder-zinc-500 focus:outline-none" />
+            <button type="button" id="btn-confirm-add-rung" class="px-2.5 py-1 rounded-lg accent-btn-solid font-bold text-xs transition shrink-0">Add</button>
             <button type="button" id="btn-cancel-add-rung" class="px-2 py-1 rounded-lg text-zinc-400 hover:text-zinc-200 text-xs transition shrink-0">Cancel</button>
           </div>
         </div>
@@ -291,7 +364,7 @@
             <span class="text-[10px] font-semibold uppercase text-zinc-400">Weight</span>
             <div class="flex items-center justify-between mt-1.5 gap-1">
               <button type="button" id="btn-weight-dec" class="w-6 h-6 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-200 font-bold text-xs flex items-center justify-center active:scale-90 shrink-0">-</button>
-              <span id="val-weight" class="font-mono text-xs font-bold text-zinc-100 text-center">1 lb</span>
+              <span id="val-weight" class="font-mono text-xs font-bold text-zinc-200 text-center">1 lb</span>
               <button type="button" id="btn-weight-inc" class="w-6 h-6 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-200 font-bold text-xs flex items-center justify-center active:scale-90 shrink-0">+</button>
             </div>
           </div>
@@ -300,7 +373,7 @@
             <span class="text-[10px] font-semibold uppercase text-zinc-400">Set Rest</span>
             <div class="flex items-center justify-between mt-1.5 gap-1">
               <button type="button" id="btn-set-rest-dec" class="w-6 h-6 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-200 font-bold text-xs flex items-center justify-center active:scale-90 shrink-0">-</button>
-              <span id="val-set-rest" class="font-mono text-xs font-bold text-zinc-100 text-center">30s</span>
+              <span id="val-set-rest" class="font-mono text-xs font-bold text-zinc-200 text-center">30s</span>
               <button type="button" id="btn-set-rest-inc" class="w-6 h-6 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-200 font-bold text-xs flex items-center justify-center active:scale-90 shrink-0">+</button>
             </div>
           </div>
@@ -309,7 +382,7 @@
             <span class="text-[10px] font-semibold uppercase text-zinc-400">Hand Rest</span>
             <div class="flex items-center justify-between mt-1.5 gap-1">
               <button type="button" id="btn-ex-rest-dec" class="w-6 h-6 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-200 font-bold text-xs flex items-center justify-center active:scale-90 shrink-0">-</button>
-              <span id="val-ex-rest" class="font-mono text-xs font-bold text-zinc-100 text-center">3:00</span>
+              <span id="val-ex-rest" class="font-mono text-xs font-bold text-zinc-200 text-center">3:00</span>
               <button type="button" id="btn-ex-rest-inc" class="w-6 h-6 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-200 font-bold text-xs flex items-center justify-center active:scale-90 shrink-0">+</button>
             </div>
           </div>
@@ -317,8 +390,8 @@
           <button type="button" id="btn-leadin-toggle" class="bg-zinc-950 border border-zinc-800 hover:border-zinc-700 rounded-xl p-2 flex flex-col justify-between text-left active:scale-95 transition">
             <span class="text-[10px] font-semibold uppercase text-zinc-400">3-Beat Prep</span>
             <div class="flex items-center justify-between w-full mt-1.5">
-              <span id="val-leadin" class="font-mono text-xs font-bold text-emerald-400">ON</span>
-              <span class="w-2 h-2 rounded-full bg-emerald-400" id="dot-leadin"></span>
+              <span id="val-leadin" class="font-mono text-xs font-bold accent-text">ON</span>
+              <span class="w-2 h-2 rounded-full accent-bar" id="dot-leadin"></span>
             </div>
           </button>
         </div>
@@ -326,19 +399,25 @@
 
       <!-- GitHub Gist Cloud Sync -->
       <section class="bg-zinc-900 border border-zinc-800 rounded-2xl p-4 flex flex-col gap-2.5">
-        <div class="flex items-center justify-between">
-          <span class="text-xs font-bold uppercase tracking-wider text-zinc-300">Cross-Device Cloud Sync (GitHub Gist)</span>
-          <span id="gist-sync-status" class="text-[10px] font-mono text-zinc-500">Local only</span>
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="text-xs font-bold uppercase tracking-wider text-zinc-200 truncate">Cross-Device Cloud Sync (GitHub Gist)</span>
+            <span id="gist-sync-status" class="text-[10px] font-mono text-zinc-500 shrink-0">Local only</span>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" id="btn-gist-cred-cancel" class="hidden px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-zinc-200 font-mono text-[11px] font-bold transition">Cancel</button>
+            <button type="button" id="btn-gist-cred-lock" class="px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-zinc-200 font-mono text-[11px] font-bold transition">Edit</button>
+          </div>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-          <input type="text" id="input-gist-id" placeholder="Gist ID (from URL)" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 font-mono text-xs text-zinc-200 focus:outline-none focus:border-emerald-500" />
-          <input type="password" id="input-gist-token" placeholder="GitHub Token (github_pat_...)" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 font-mono text-xs text-zinc-200 focus:outline-none focus:border-emerald-500" />
+          <input type="text" id="input-gist-id" disabled placeholder="Gist ID (from URL)" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 font-mono text-xs text-zinc-200 placeholder-zinc-500 disabled:opacity-45 disabled:cursor-not-allowed accent-focus" />
+          <input type="password" id="input-gist-token" disabled placeholder="GitHub Token (github_pat_...)" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 font-mono text-xs text-zinc-200 placeholder-zinc-500 disabled:opacity-45 disabled:cursor-not-allowed accent-focus" />
         </div>
 
         <div class="flex items-center gap-2">
-          <button type="button" id="btn-gist-pull" class="flex-1 py-2 px-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-zinc-100 font-bold text-xs active:scale-95 transition">Pull from Cloud</button>
-          <button type="button" id="btn-gist-push" class="flex-1 py-2 px-3 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 font-bold text-xs active:scale-95 transition">Push to Cloud</button>
+          <button type="button" id="btn-gist-pull" class="flex-1 py-2 px-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-zinc-200 font-bold text-xs active:scale-95 transition">Pull from Cloud</button>
+          <button type="button" id="btn-gist-push" class="flex-1 py-2 px-3 rounded-xl border accent-btn-soft font-bold text-xs active:scale-95 transition">Push to Cloud</button>
         </div>
       </section>
     </div>
@@ -352,9 +431,43 @@
     const DEVICE_ID_KEY = 'rsi_50bpm_device_id';
     const LEASE_TTL_MS = 3 * 60 * 1000;
     const LEASE_RENEW_MS = 60 * 1000;
+    const MAX_EXTRA_WEEKS = 104;
     const DEFAULT_LADDER_RUNGS = [10, 12, 15, 18, 20, 25, 30];
     const DAY_LABELS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
     const MONTH_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+    const ACCENT_THEMES = {
+      emerald: {
+        accent: '#10b981', bright: '#34d399', hover: '#059669',
+        soft: 'rgba(16, 185, 129, 0.15)', softStrong: 'rgba(16, 185, 129, 0.25)',
+        border: 'rgba(16, 185, 129, 0.45)', text: '#6ee7b7', ink: '#09090b',
+        glow: 'rgba(16, 185, 129, 0.35)', glowInner: 'rgba(16, 185, 129, 0.12)'
+      },
+      cyan: {
+        accent: '#06b6d4', bright: '#22d3ee', hover: '#0891b2',
+        soft: 'rgba(6, 182, 212, 0.15)', softStrong: 'rgba(6, 182, 212, 0.25)',
+        border: 'rgba(6, 182, 212, 0.45)', text: '#67e8f9', ink: '#09090b',
+        glow: 'rgba(6, 182, 212, 0.35)', glowInner: 'rgba(6, 182, 212, 0.12)'
+      },
+      blue: {
+        accent: '#3b82f6', bright: '#60a5fa', hover: '#2563eb',
+        soft: 'rgba(59, 130, 246, 0.15)', softStrong: 'rgba(59, 130, 246, 0.25)',
+        border: 'rgba(59, 130, 246, 0.45)', text: '#93c5fd', ink: '#09090b',
+        glow: 'rgba(59, 130, 246, 0.35)', glowInner: 'rgba(59, 130, 246, 0.12)'
+      },
+      violet: {
+        accent: '#8b5cf6', bright: '#a78bfa', hover: '#7c3aed',
+        soft: 'rgba(139, 92, 246, 0.15)', softStrong: 'rgba(139, 92, 246, 0.25)',
+        border: 'rgba(139, 92, 246, 0.45)', text: '#c4b5fd', ink: '#09090b',
+        glow: 'rgba(139, 92, 246, 0.35)', glowInner: 'rgba(139, 92, 246, 0.12)'
+      },
+      amber: {
+        accent: '#f59e0b', bright: '#fbbf24', hover: '#d97706',
+        soft: 'rgba(245, 158, 11, 0.15)', softStrong: 'rgba(245, 158, 11, 0.25)',
+        border: 'rgba(245, 158, 11, 0.45)', text: '#fcd34d', ink: '#09090b',
+        glow: 'rgba(245, 158, 11, 0.35)', glowInner: 'rgba(245, 158, 11, 0.12)'
+      }
+    };
 
     const BLOCK_DEFS = {
       'R-EXT':  { id: 'R-EXT',  hand: 'RIGHT', type: 'EXT',  title: 'Palm-Down Curls', muscle: 'Extensors', short: 'R-Ext' },
@@ -365,12 +478,16 @@
     const BLOCK_IDS = Object.keys(BLOCK_DEFS);
 
     const MY_DEVICE_ID = (() => {
-      let id = localStorage.getItem(DEVICE_ID_KEY);
-      if (!id) {
-        id = `dev_${Math.random().toString(36).slice(2, 10)}_${Date.now().toString(36)}`;
-        localStorage.setItem(DEVICE_ID_KEY, id);
+      try {
+        let id = localStorage.getItem(DEVICE_ID_KEY);
+        if (!id) {
+          id = `dev_${Math.random().toString(36).slice(2, 10)}_${Date.now().toString(36)}`;
+          localStorage.setItem(DEVICE_ID_KEY, id);
+        }
+        return id;
+      } catch (e) {
+        return `dev_mem_${Math.random().toString(36).slice(2, 10)}`;
       }
-      return id;
     })();
 
     const $ = (id) => document.getElementById(id);
@@ -401,6 +518,50 @@
       return unique;
     }
 
+    function parsePainPair(rawPain, rawPeak) {
+      let startVal = '';
+      let peakVal = '';
+
+      if (typeof rawPain === 'string') {
+        const parts = rawPain.split(/->|→/).map((s) => s.trim());
+        const p0 = parseInt(parts[0], 10);
+        if (Number.isFinite(p0) && p0 >= 0 && p0 <= 10) startVal = String(p0);
+        if (parts[1] !== undefined && parts[1] !== '') {
+          const p1 = parseInt(parts[1], 10);
+          if (Number.isFinite(p1) && p1 >= 0 && p1 <= 10) peakVal = String(p1);
+        }
+      } else if (Number.isFinite(Number(rawPain)) && rawPain !== null && rawPain !== '') {
+        const p0 = Math.min(10, Math.max(0, Math.round(Number(rawPain))));
+        startVal = String(p0);
+      }
+
+      if (rawPeak !== undefined && rawPeak !== null && rawPeak !== '') {
+        const p1 = parseInt(rawPeak, 10);
+        if (Number.isFinite(p1) && p1 >= 0 && p1 <= 10) peakVal = String(p1);
+      }
+
+      if (startVal === '') peakVal = '';
+      else if (peakVal !== '' && Number(peakVal) <= Number(startVal)) peakVal = '';
+
+      return { start: startVal, peak: peakVal };
+    }
+
+    function formatStoredPain(startVal, peakVal) {
+      if (startVal === '' || startVal === null || startVal === undefined) return '';
+      const sNum = Math.min(10, Math.max(0, parseInt(startVal, 10)));
+      if (!Number.isFinite(sNum)) return '';
+      if (peakVal !== '' && peakVal !== null && peakVal !== undefined) {
+        const pNum = Math.min(10, Math.max(0, parseInt(peakVal, 10)));
+        if (Number.isFinite(pNum) && pNum > sNum) return `${sNum} → ${pNum}`;
+      }
+      return String(sNum);
+    }
+
+    function sanitizeNote(raw) {
+      if (typeof raw !== 'string') return '';
+      return raw.replace(/\r\n?/g, '\n').slice(0, 240);
+    }
+
     function sanitizeHistory(raw) {
       if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return {};
       const clean = {};
@@ -408,16 +569,19 @@
         if (!/^\d{4}-\d{2}-\d{2}$/.test(k) || !e || typeof e !== 'object') return;
         const am = typeof e.am === 'string' ? e.am : '';
         const pm = typeof e.pm === 'string' ? e.pm : '';
-        const pain = typeof e.pain === 'string' ? e.pain : '';
-        const setRest = e.setRest !== null && e.setRest !== undefined && e.setRest !== '' && Number.isFinite(Number(e.setRest))
+        const note = sanitizeNote(e.note);
+        const pair = parsePainPair(e.pain, e.peakPain);
+        const pain = formatStoredPain(pair.start, pair.peak);
+        const bothRest = am === 'Rest' && pm === 'Rest';
+        const setRest = !bothRest && e.setRest !== null && e.setRest !== undefined && e.setRest !== '' && Number.isFinite(Number(e.setRest))
           ? Math.min(60, Math.max(0, Math.round(Number(e.setRest) / 5) * 5))
           : null;
-        if (am || pm || pain || setRest !== null) clean[k] = { am, pm, setRest, pain };
+        if (am || pm || pain || note.trim() || setRest !== null) {
+          clean[k] = { am, pm, setRest, pain, note };
+        }
       });
       return clean;
     }
-
-    const MAX_EXTRA_WEEKS = 104;
 
     function sanitizeExtraWeeks(rawExtra, legacyWeeksMeta) {
       if (Number.isFinite(Number(rawExtra)) && Number(rawExtra) >= 0) {
@@ -436,6 +600,12 @@
       return Number.isFinite(expiresAt) && expiresAt > Date.now() ? { deviceId: raw.deviceId, expiresAt } : null;
     }
 
+    function normalizeGistId(raw) {
+      const trimmed = typeof raw === 'string' ? raw.trim() : '';
+      const match = trimmed.match(/([a-f0-9]{20,40})\/?$/i);
+      return match ? match[1] : trimmed;
+    }
+
     function buildStrictSchema(src = {}, localCreds = {}) {
       const s = src && typeof src === 'object' ? src : {};
       const rungs = Array.isArray(s.ladderRungs)
@@ -447,8 +617,11 @@
         : (finalRungs.includes(25) ? 25 : finalRungs[0]);
 
       const volume = Number.isFinite(Number(s.volume)) ? Math.min(100, Math.max(0, Math.round(Number(s.volume) / 5) * 5)) : 100;
+      const accentPreset = Object.prototype.hasOwnProperty.call(ACCENT_THEMES, s.accentPreset) ? s.accentPreset : 'emerald';
+
       return {
         displayName: typeof s.displayName === 'string' ? s.displayName.slice(0, 32) : '',
+        accentPreset,
         blockOrder: sanitizeBlockOrder(s.blockOrder),
         weight: Math.min(10, Math.max(1, parseInt(s.weight, 10) || 1)),
         soundPreset: ['wood', 'marimba', 'pulse', 'click', 'metronome'].includes(s.soundPreset) ? s.soundPreset : 'wood',
@@ -482,9 +655,11 @@
     // UI & Runtime State
     let activeTab = 'workout';
     let isEditingLadder = false;
+    let isEditingGistCreds = false;
     let lastNonZeroVolume = settings.volume > 0 ? settings.volume : 100;
     const completedBlocks = new Set();
     const expandedWeeks = new Set();
+    const expandedNotes = new Set();
     let editingWeekKey = null;
     let gistPushTimer = null;
     let gistInFlight = null;
@@ -510,11 +685,28 @@
       phaseDuration: BEAT_DURATION_SEC
     };
 
+    // --- ACCENT THEME APPLICATION ---
+    function applyAccentTheme() {
+      const theme = ACCENT_THEMES[settings.accentPreset] || ACCENT_THEMES.emerald;
+      const root = document.documentElement.style;
+      root.setProperty('--accent', theme.accent);
+      root.setProperty('--accent-bright', theme.bright);
+      root.setProperty('--accent-hover', theme.hover);
+      root.setProperty('--accent-soft', theme.soft);
+      root.setProperty('--accent-soft-strong', theme.softStrong);
+      root.setProperty('--accent-border', theme.border);
+      root.setProperty('--accent-text', theme.text);
+      root.setProperty('--accent-ink', theme.ink);
+      root.setProperty('--accent-glow', theme.glow);
+      root.setProperty('--accent-glow-inner', theme.glowInner);
+    }
+
     // --- SEQUENTIAL WEEKS & PAST DAY AUTO-SETTLE ---
     function syncWeeksMetadata() {
-      const currentSun = getSundayOf(new Date());
+      const now = new Date();
+      const currentSun = getSundayOf(now);
       const currentSunKey = toDateKey(currentSun);
-      const todayKey = toDateKey(new Date());
+      const todayKey = toDateKey(now);
 
       const oldestHistoryKey = Object.keys(settings.history).filter((k) => k <= todayKey).sort()[0];
       if (oldestHistoryKey) {
@@ -522,7 +714,7 @@
         if (oldestDate) {
           const oldestSun = getSundayOf(oldestDate);
           const spanWeeks = Math.round((currentSun - oldestSun) / (7 * 86400000));
-          if (spanWeeks > settings.extraWeeks) settings.extraWeeks = spanWeeks;
+          if (spanWeeks > settings.extraWeeks) settings.extraWeeks = Math.min(MAX_EXTRA_WEEKS, spanWeeks);
         }
       }
 
@@ -537,13 +729,16 @@
           d.setDate(sunDate.getDate() + offset);
           const dKey = toDateKey(d);
           if (dKey >= todayKey) break;
-          const ex = settings.history[dKey] || { am: '', pm: '', setRest: null, pain: '' };
+          const ex = settings.history[dKey] || { am: '', pm: '', setRest: null, pain: '', note: '' };
           if (!ex.am || !ex.pm) {
+            const am = ex.am || 'Rest';
+            const pm = ex.pm || 'Rest';
             settings.history[dKey] = {
-              am: ex.am || 'Rest',
-              pm: ex.pm || 'Rest',
-              setRest: (ex.am || ex.pm) ? ex.setRest : null,
-              pain: ex.pain || ''
+              am,
+              pm,
+              setRest: (am === 'Rest' && pm === 'Rest') ? null : ex.setRest,
+              pain: ex.pain || '',
+              note: ex.note || ''
             };
             changed = true;
           }
@@ -555,12 +750,14 @@
           const e = settings.history[dKey];
           const am = e.am || 'Rest';
           const pm = e.pm || 'Rest';
-          if (e.am !== am || e.pm !== pm) {
+          const nextRest = (am === 'Rest' && pm === 'Rest') ? null : e.setRest;
+          if (e.am !== am || e.pm !== pm || e.setRest !== nextRest) {
             settings.history[dKey] = {
               am,
               pm,
-              setRest: (am === 'Rest' && pm === 'Rest') ? null : e.setRest,
-              pain: e.pain || ''
+              setRest: nextRest,
+              pain: e.pain || '',
+              note: e.note || ''
             };
             changed = true;
           }
@@ -574,7 +771,7 @@
     function autoLogCompletedWorkout() {
       const todayKey = toDateKey();
       const repStr = `3x${settings.targetReps}`;
-      const existing = settings.history[todayKey] || { am: '', pm: '', setRest: null, pain: '' };
+      const existing = settings.history[todayKey] || { am: '', pm: '', setRest: null, pain: '', note: '' };
       if (!existing.am) existing.am = repStr;
       else existing.pm = repStr;
       existing.setRest = settings.setRestSec;
@@ -584,13 +781,13 @@
       renderHistoryTab();
     }
 
-    // --- GITHUB GIST SYNC & INSTANT NON-BLOCKING 3-MINUTE LEASE ---
+    // --- GITHUB GIST SYNC & NON-BLOCKING 3-MINUTE LEASE ---
     function setGistStatus(text, tone = 'muted') {
       const el = $('gist-sync-status');
       if (!el) return;
       el.textContent = text;
-      const map = { ok: 'text-emerald-400', err: 'text-rose-400', busy: 'text-amber-300', muted: 'text-zinc-500' };
-      el.className = `text-[10px] font-mono ${map[tone] || map.muted}`;
+      const map = { ok: 'accent-text', err: 'text-rose-400', busy: 'text-amber-300', muted: 'text-zinc-500' };
+      el.className = `text-[10px] font-mono shrink-0 ${map[tone] || map.muted}`;
     }
 
     function getSyncablePayload() {
@@ -619,7 +816,7 @@
         enterViewOnlyLockMode(valid.expiresAt);
       } else {
         settings.lock = valid;
-        exitViewOnlyLockMode();
+        if (isViewOnlyLocked) exitViewOnlyLockMode();
       }
     }
 
@@ -631,6 +828,7 @@
         state.beatPhase = 'NONE';
       }
       editingWeekKey = null;
+      isEditingGistCreds = false;
       stopLeaseRenewal();
       $('lock-banner').classList.remove('hidden');
 
@@ -663,7 +861,6 @@
       renderAll();
     }
 
-    // Non-blocking background lease acquisition so Edit/Start buttons respond in <16ms
     function acquireOrRenewLeaseBackground() {
       if (isViewOnlyLocked) return;
       settings.lock = { deviceId: MY_DEVICE_ID, expiresAt: Date.now() + LEASE_TTL_MS };
@@ -705,7 +902,7 @@
     }
 
     async function fetchRemoteGistObject() {
-      const gistId = (settings.gistId || '').trim();
+      const gistId = normalizeGistId(settings.gistId);
       const token = (settings.gistToken || '').trim();
       if (!gistId || !token) return null;
       const res = await fetch(`https://api.github.com/gists/${encodeURIComponent(gistId)}`, {
@@ -731,7 +928,7 @@
     }
 
     function pullFromGist(silent = false) {
-      const gistId = (settings.gistId || '').trim();
+      const gistId = normalizeGistId(settings.gistId);
       const token = (settings.gistToken || '').trim();
       if (!gistId || !token) return Promise.resolve();
 
@@ -760,7 +957,7 @@
     }
 
     function pushToGist(silent = false, verifyLock = true, forceTakeOver = false) {
-      const gistId = (settings.gistId || '').trim();
+      const gistId = normalizeGistId(settings.gistId);
       const token = (settings.gistToken || '').trim();
       if (!gistId || !token || (isViewOnlyLocked && !forceTakeOver)) return Promise.resolve();
 
@@ -845,6 +1042,7 @@
 
     // --- WEB AUDIO SYNTHESIZER ---
     let audioCtx = null;
+    let audioCompressor = null;
     let schedulerTimer = null;
     let nextNoteTime = 0;
     let scheduledBeatIndex = 0;
@@ -856,8 +1054,6 @@
       if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
       if (audioCtx.state === 'suspended') audioCtx.resume();
     }
-
-    let audioCompressor = null;
 
     function getAudioOutNode() {
       if (!audioCtx) return null;
@@ -880,7 +1076,8 @@
 
     function playNoise(time, freq, q, peak, dur) {
       const volScale = getMasterGainScale();
-      if (!audioCtx || volScale <= 0) return;
+      const outNode = getAudioOutNode();
+      if (!audioCtx || volScale <= 0 || !outNode) return;
       if (!noiseBuffer) {
         const len = Math.floor(audioCtx.sampleRate * 0.15);
         noiseBuffer = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
@@ -897,8 +1094,6 @@
       g.gain.setValueAtTime(0.0001, time);
       g.gain.linearRampToValueAtTime(Math.max(0.0002, peak * volScale), time + 0.003);
       g.gain.exponentialRampToValueAtTime(0.0001, time + dur);
-      const outNode = getAudioOutNode();
-      if (!outNode) return;
       src.connect(filter);
       filter.connect(g);
       g.connect(outNode);
@@ -908,9 +1103,9 @@
 
     function playTone(type, time) {
       const volScale = getMasterGainScale();
-      if (!settings.soundEnabled || !audioCtx || volScale <= 0) return;
       const outNode = getAudioOutNode();
-      if (!outNode) return;
+      if (!settings.soundEnabled || !audioCtx || volScale <= 0 || !outNode) return;
+
       const masterGain = audioCtx.createGain();
       masterGain.gain.setValueAtTime(volScale, time);
       masterGain.connect(outNode);
@@ -1245,22 +1440,20 @@
           state.restReady = true;
           state.restRemaining = 0;
           state.restEndTime = 0;
-          renderWorkoutUI();
-        } else {
-          renderWorkoutUI();
         }
+        renderWorkoutUI();
       };
 
       restInterval = setInterval(updateRest, 250);
     }
 
-    function add30SecRest() {
+    function add15SecRest() {
       if (state.mode === 'REST_SET' || state.mode === 'REST_EX') {
-        state.restEndTime += 30000;
-        state.restTotal += 30;
+        state.restEndTime += 15000;
+        state.restTotal += 15;
         state.restRemaining = Math.max(0, Math.ceil((state.restEndTime - Date.now()) / 1000));
         renderWorkoutUI();
-        showToast('+30s added to rest');
+        showToast('+15s added to rest');
       }
     }
 
@@ -1350,13 +1543,14 @@
 
     // --- UI RENDERING ---
     function renderHeader() {
+      applyAccentTheme();
       const name = (settings.displayName || '').trim();
       $('header-greeting').textContent = name ? `Welcome back, ${name}` : 'Welcome back';
 
       document.querySelectorAll('.nav-tab-btn').forEach((btn) => {
         const active = btn.dataset.tab === activeTab;
         btn.className = active
-          ? 'nav-tab-btn py-2 px-3 rounded-xl text-xs font-extrabold tracking-wide transition bg-zinc-800 text-white shadow'
+          ? 'nav-tab-btn py-2 px-3 rounded-xl text-xs font-extrabold tracking-wide transition bg-zinc-800 text-zinc-100 shadow'
           : 'nav-tab-btn py-2 px-3 rounded-xl text-xs font-extrabold tracking-wide transition text-zinc-400 hover:text-zinc-200';
       });
 
@@ -1369,6 +1563,7 @@
       syncWakeLock();
       const blocks = getWorkoutBlocks();
       const currentBlock = blocks[state.blockIndex] || blocks[0];
+      const theme = ACCENT_THEMES[settings.accentPreset] || ACCENT_THEMES.emerald;
 
       const stepperEl = $('sequence-stepper');
       stepperEl.style.touchAction = 'none';
@@ -1376,18 +1571,16 @@
         const isDone = completedBlocks.has(b.id);
         const isCurrent = idx === state.blockIndex && state.mode !== 'COMPLETE';
         const style = isDone
-          ? (isCurrent ? 'bg-emerald-500/25 border-emerald-400 text-emerald-200 shadow' : 'bg-emerald-500/15 border-emerald-500/50 text-emerald-300')
-          : (isCurrent ? 'bg-zinc-800 border-emerald-500/60 text-white shadow' : 'bg-zinc-900/60 border-zinc-800/80 text-zinc-400 hover:text-zinc-200 hover:border-zinc-700');
+          ? (isCurrent ? 'accent-btn-soft text-zinc-100 shadow' : 'accent-badge text-zinc-200')
+          : (isCurrent ? 'bg-zinc-950 text-zinc-100 shadow' : 'bg-zinc-900/70 border-zinc-800 text-zinc-400 hover:text-zinc-200 hover:border-zinc-700');
+        const customBorder = (isDone || isCurrent) ? `style="border-color: ${isCurrent ? theme.bright : theme.accent};"` : '';
         const sub = isDone ? 'Done ✓' : (isCurrent ? `Set ${state.setIndex}/3` : '3 Sets');
-        return `<div class="stepper-block relative select-none cursor-grab active:cursor-grabbing py-2 px-1.5 rounded-xl border text-center transition-colors ${style}"><div class="text-[10px] font-mono font-extrabold uppercase pointer-events-none">${b.short}</div><div class="text-[9px] font-medium opacity-90 truncate pointer-events-none">${sub}</div></div>`;
+        return `<div ${customBorder} class="stepper-block relative select-none cursor-grab active:cursor-grabbing py-2 px-1.5 rounded-xl border text-center transition-colors ${style}"><div class="text-[10px] font-mono font-extrabold uppercase pointer-events-none">${b.short}</div><div class="text-[9px] font-medium opacity-90 truncate pointer-events-none">${sub}</div></div>`;
       }).join('');
       bindStepperDragAndDrop();
 
       $('badge-hand').textContent = `${currentBlock.hand} HAND`;
-      const badgeMuscle = $('badge-muscle');
-      badgeMuscle.textContent = currentBlock.muscle.toUpperCase();
-      badgeMuscle.className = 'px-2.5 py-0.5 rounded-md text-[11px] font-bold uppercase tracking-wider bg-zinc-800 text-zinc-300 border border-zinc-700';
-
+      $('badge-muscle').textContent = currentBlock.muscle.toUpperCase();
       $('title-exercise').textContent = currentBlock.title;
       $('display-set').innerHTML = `${state.setIndex}<span class="text-zinc-500 text-sm">/3</span>`;
 
@@ -1408,12 +1601,12 @@
       btnSkip.disabled = isViewOnlyLocked;
 
       if (state.mode === 'COMPLETE') {
-        btnSkip.className = 'col-span-3 py-4 rounded-2xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/30 active:scale-95 transition flex flex-col items-center justify-center';
+        btnSkip.className = 'col-span-3 py-4 rounded-2xl border accent-btn-soft active:scale-95 transition flex flex-col items-center justify-center';
         $('icon-next-step').classList.add('hidden');
         $('icon-log-step').classList.remove('hidden');
         $('label-skip-step').textContent = 'LOG';
       } else {
-        btnSkip.className = 'col-span-3 py-4 rounded-2xl bg-zinc-950 border border-zinc-800 text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800 active:scale-95 transition flex flex-col items-center justify-center';
+        btnSkip.className = 'col-span-3 py-4 rounded-2xl bg-zinc-950 border border-zinc-800 text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800/80 active:scale-95 transition flex flex-col items-center justify-center';
         $('icon-next-step').classList.remove('hidden');
         $('icon-log-step').classList.add('hidden');
         $('label-skip-step').textContent = 'Next';
@@ -1421,10 +1614,16 @@
 
       liveCard.classList.remove('glow-up', 'glow-down', 'glow-rest', 'glow-leadin');
       restActions.classList.add('hidden');
+      phasePill.style.backgroundColor = '';
+      phasePill.style.color = '';
+      mainCounter.style.color = '';
+      progressBar.style.backgroundColor = '';
       const postureCue = currentBlock.type === 'EXT' ? 'Palm down • Forearm supported' : 'Palm up • Forearm supported';
 
-      const setPrimaryBtn = (cls, text, playing) => {
+      const setPrimaryBtn = (cls, text, playing, useAccent = false) => {
         btnPrimary.className = `col-span-6 py-4 rounded-2xl font-black text-base tracking-wide active:scale-95 transition flex items-center justify-center gap-2 ${cls}`;
+        btnPrimary.style.backgroundColor = useAccent ? theme.accent : '';
+        btnPrimary.style.color = useAccent ? theme.ink : '';
         labelPrimary.textContent = text;
         iconPlay.classList.toggle('hidden', playing);
         iconPause.classList.toggle('hidden', !playing);
@@ -1434,57 +1633,62 @@
         if (state.restReady) {
           liveCard.classList.add('glow-up');
           phasePill.textContent = `REST COMPLETE • ${settings.weight} LB`;
-          phasePill.className = 'mb-2 px-4 py-1 rounded-full text-xs font-mono font-extrabold uppercase tracking-widest bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
+          phasePill.className = 'mb-2.5 px-4 py-1 rounded-full text-xs font-mono font-extrabold uppercase tracking-widest border accent-badge';
         } else {
           phasePill.textContent = `READY • ${settings.weight} LB • ${BPM} BPM`;
-          phasePill.className = 'mb-2 px-4 py-1 rounded-full text-xs font-mono font-extrabold uppercase tracking-widest bg-zinc-800 text-zinc-300';
+          phasePill.className = 'mb-2.5 px-4 py-1 rounded-full text-xs font-mono font-extrabold uppercase tracking-widest bg-zinc-950 text-zinc-200 border border-zinc-800';
         }
         mainCounter.textContent = '0';
-        mainCounter.className = 'font-mono text-7xl sm:text-8xl font-black tracking-tighter text-white leading-none';
+        mainCounter.className = 'font-mono text-7xl sm:text-8xl font-black tracking-tighter text-zinc-100 leading-none';
         mainCounterSub.textContent = `/ ${settings.targetReps}`;
         mainCounterSub.classList.remove('hidden');
         phaseCue.textContent = postureCue;
         progressBar.style.width = '0%';
-        progressBar.className = 'h-full rounded-full bg-emerald-400';
-        setPrimaryBtn('bg-emerald-500 hover:bg-emerald-400 disabled:opacity-40 text-zinc-950 shadow-lg shadow-emerald-500/20', 'START SET', false);
+        progressBar.style.backgroundColor = theme.bright;
+        setPrimaryBtn('disabled:opacity-40', 'START SET', false, true);
       } else if (state.mode === 'LEAD_IN') {
         liveCard.classList.add('glow-leadin');
         phasePill.textContent = 'PREP • GET IN POSITION';
-        phasePill.className = 'mb-2 px-4 py-1 rounded-full text-xs font-mono font-extrabold uppercase tracking-widest bg-purple-500/20 text-purple-300 border border-purple-500/40';
+        phasePill.className = 'mb-2.5 px-4 py-1 rounded-full text-xs font-mono font-extrabold uppercase tracking-widest bg-purple-500/20 text-purple-300 border border-purple-500/40';
         mainCounter.textContent = state.leadInCount;
         mainCounter.className = 'font-mono text-7xl sm:text-8xl font-black tracking-tighter text-purple-300 leading-none';
         mainCounterSub.classList.add('hidden');
         phaseCue.textContent = postureCue;
         progressBar.className = 'h-full rounded-full bg-purple-400';
-        setPrimaryBtn('bg-amber-500 hover:bg-amber-400 text-zinc-950 shadow-lg shadow-amber-500/20', 'PAUSE', true);
+        setPrimaryBtn('bg-amber-500 hover:bg-amber-400 text-zinc-950 shadow-lg shadow-amber-500/20', 'PAUSE', true, false);
       } else if (state.mode === 'ACTIVE') {
         const isUp = state.beatPhase === 'UP';
         liveCard.classList.add(isUp ? 'glow-up' : 'glow-down');
         phasePill.textContent = isUp ? '▲ UP • 1.2S' : '▼ DOWN • 1.2S';
-        phasePill.className = isUp
-          ? 'mb-2 px-4 py-1 rounded-full text-xs font-mono font-extrabold uppercase tracking-widest bg-emerald-500 text-zinc-950'
-          : 'mb-2 px-4 py-1 rounded-full text-xs font-mono font-extrabold uppercase tracking-widest bg-blue-500 text-white';
+        if (isUp) {
+          phasePill.className = 'mb-2.5 px-4 py-1 rounded-full text-xs font-mono font-extrabold uppercase tracking-widest';
+          phasePill.style.backgroundColor = theme.accent;
+          phasePill.style.color = theme.ink;
+          mainCounter.className = 'font-mono text-7xl sm:text-8xl font-black tracking-tighter leading-none';
+          mainCounter.style.color = theme.bright;
+          progressBar.style.backgroundColor = theme.bright;
+        } else {
+          phasePill.className = 'mb-2.5 px-4 py-1 rounded-full text-xs font-mono font-extrabold uppercase tracking-widest bg-blue-500 text-white';
+          mainCounter.className = 'font-mono text-7xl sm:text-8xl font-black tracking-tighter text-blue-400 leading-none';
+          progressBar.className = 'h-full rounded-full bg-blue-400';
+        }
         mainCounter.textContent = state.currentRep;
-        mainCounter.className = isUp
-          ? 'font-mono text-7xl sm:text-8xl font-black tracking-tighter text-emerald-400 leading-none'
-          : 'font-mono text-7xl sm:text-8xl font-black tracking-tighter text-blue-400 leading-none';
         mainCounterSub.textContent = `/ ${settings.targetReps}`;
         mainCounterSub.classList.remove('hidden');
         phaseCue.textContent = isUp ? 'Lift smoothly to full extension' : 'Lower under steady control';
-        progressBar.className = isUp ? 'h-full rounded-full bg-emerald-400' : 'h-full rounded-full bg-blue-400';
-        setPrimaryBtn('bg-amber-500 hover:bg-amber-400 text-zinc-950 shadow-lg shadow-amber-500/20', 'PAUSE', true);
+        setPrimaryBtn('bg-amber-500 hover:bg-amber-400 text-zinc-950 shadow-lg shadow-amber-500/20', 'PAUSE', true, false);
       } else if (state.mode === 'PAUSED') {
         phasePill.textContent = 'PAUSED';
-        phasePill.className = 'mb-2 px-4 py-1 rounded-full text-xs font-mono font-extrabold uppercase tracking-widest bg-amber-500/20 text-amber-300 border border-amber-500/40';
-        mainCounter.className = 'font-mono text-7xl sm:text-8xl font-black tracking-tighter text-zinc-300 leading-none';
+        phasePill.className = 'mb-2.5 px-4 py-1 rounded-full text-xs font-mono font-extrabold uppercase tracking-widest bg-amber-500/20 text-amber-300 border border-amber-500/40';
+        mainCounter.className = 'font-mono text-7xl sm:text-8xl font-black tracking-tighter text-zinc-200 leading-none';
         phaseCue.textContent = 'Paused • Tap Resume to continue';
-        setPrimaryBtn('bg-emerald-500 hover:bg-emerald-400 text-zinc-950 shadow-lg shadow-emerald-500/20', 'RESUME', false);
+        setPrimaryBtn('', 'RESUME', false, true);
       } else if (state.mode === 'REST_SET' || state.mode === 'REST_EX') {
         liveCard.classList.add('glow-rest');
         restActions.classList.remove('hidden');
         const isEx = state.mode === 'REST_EX';
         phasePill.textContent = isEx ? 'HAND REST' : 'SET REST';
-        phasePill.className = 'mb-2 px-4 py-1 rounded-full text-xs font-mono font-extrabold uppercase tracking-widest bg-amber-500/20 text-amber-300 border border-amber-500/40';
+        phasePill.className = 'mb-2.5 px-4 py-1 rounded-full text-xs font-mono font-extrabold uppercase tracking-widest bg-amber-500/20 text-amber-300 border border-amber-500/40';
         mainCounter.textContent = formatSeconds(state.restRemaining);
         mainCounter.className = 'font-mono text-7xl sm:text-8xl font-black tracking-tighter text-amber-400 leading-none';
         mainCounterSub.classList.add('hidden');
@@ -1492,18 +1696,21 @@
         const pct = state.restTotal > 0 ? ((state.restTotal - state.restRemaining) / state.restTotal) * 100 : 100;
         progressBar.style.width = `${Math.min(100, Math.max(0, pct))}%`;
         progressBar.className = 'h-full rounded-full bg-amber-400 transition-all duration-500';
-        setPrimaryBtn('bg-zinc-800 hover:bg-zinc-700 text-zinc-200', 'PAUSE REST', true);
+        setPrimaryBtn('bg-zinc-800 hover:bg-zinc-700 text-zinc-200', 'PAUSE REST', true, false);
       } else if (state.mode === 'COMPLETE') {
         liveCard.classList.add('glow-up');
         phasePill.textContent = 'SESSION COMPLETE';
-        phasePill.className = 'mb-2 px-4 py-1 rounded-full text-xs font-mono font-extrabold uppercase tracking-widest bg-emerald-500 text-zinc-950';
+        phasePill.className = 'mb-2.5 px-4 py-1 rounded-full text-xs font-mono font-extrabold uppercase tracking-widest';
+        phasePill.style.backgroundColor = theme.accent;
+        phasePill.style.color = theme.ink;
         mainCounter.textContent = 'DONE';
-        mainCounter.className = 'font-mono text-6xl sm:text-7xl font-black tracking-tight text-emerald-400 leading-none';
+        mainCounter.className = 'font-mono text-6xl sm:text-7xl font-black tracking-tight leading-none';
+        mainCounter.style.color = theme.bright;
         mainCounterSub.classList.add('hidden');
         phaseCue.textContent = `3x${settings.targetReps} @ ${settings.weight} lb • Both Hands (Ext + Flex)`;
         progressBar.style.width = '100%';
-        progressBar.className = 'h-full rounded-full bg-emerald-400';
-        setPrimaryBtn('bg-emerald-500 hover:bg-emerald-400 text-zinc-950 shadow-lg shadow-emerald-500/20', 'RUN AGAIN', false);
+        progressBar.style.backgroundColor = theme.bright;
+        setPrimaryBtn('', 'RUN AGAIN', false, true);
       }
     }
 
@@ -1535,7 +1742,7 @@
             const rawDx = ev.clientX - startX;
             if (Math.abs(rawDx) > 5) {
               hasDragged = true;
-              el.classList.add('ring-2', 'ring-emerald-400/70');
+              el.classList.add('ring-2');
             }
             const clampedDx = Math.max(minDx, Math.min(maxDx, rawDx));
             el.style.transform = `translate3d(${clampedDx}px, 0px, 0px)`;
@@ -1594,6 +1801,34 @@
     }
 
     // --- HISTORY TAB ---
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function autoSizeNoteTextarea(el) {
+      if (!el) return;
+      el.style.height = 'auto';
+      el.style.height = `${Math.max(34, el.scrollHeight)}px`;
+    }
+
+    function renderPainScoreHtml(rawPain) {
+      const pair = parsePainPair(rawPain, '');
+      if (!pair.start) return '<span class="text-zinc-500">—</span>';
+
+      const sNum = Number(pair.start);
+      const startSpan = `<span class="pain-${sNum} font-bold">${pair.start}</span>`;
+
+      if (pair.peak !== '' && Number(pair.peak) > sNum) {
+        const pNum = Number(pair.peak);
+        return `${startSpan}<span class="text-zinc-500 mx-0.5">→</span><span class="pain-${pNum} font-bold">${pair.peak}</span>`;
+      }
+      return startSpan;
+    }
+
     function getWeekCardsList() {
       const now = new Date();
       const todayKey = toDateKey(now);
@@ -1616,12 +1851,19 @@
           d.setDate(sunDate.getDate() + offset);
           const dKey = toDateKey(d);
           if (dKey > todayKey) break;
+          const rawEntry = settings.history[dKey] || {};
           days.push({
             dateKey: dKey,
             dayLabel: DAY_LABELS[offset],
             dateShort: `${MONTH_SHORT[d.getMonth()]} ${d.getDate()}`,
             isToday: dKey === todayKey,
-            entry: settings.history[dKey] || { am: '', pm: '', setRest: null, pain: '' }
+            entry: {
+              am: rawEntry.am || '',
+              pm: rawEntry.pm || '',
+              setRest: rawEntry.setRest ?? null,
+              pain: rawEntry.pain || '',
+              note: rawEntry.note || ''
+            }
           });
         }
         if (settings.historyDayOrder === 'desc') days.reverse();
@@ -1642,12 +1884,20 @@
       }
     }
 
+    function renderDayCellHtml(dateKey, dayLabel, dateShort, hasNote) {
+      const isNoteOpen = hasNote && expandedNotes.has(dateKey);
+      const baseSpan = `<span class="inline-flex items-baseline gap-1.5 font-mono"><span class="text-xs font-bold text-zinc-200">${dayLabel}</span><span class="text-[10px] font-normal text-zinc-500">${dateShort}</span></span>`;
+      if (!hasNote) return baseSpan;
+      return `<button type="button" data-note-toggle="${dateKey}" title="Toggle day note" class="inline-flex items-center gap-1.5 text-left group active:scale-95 transition">${baseSpan}<span class="font-mono text-[10px] text-zinc-400 group-hover:text-zinc-200 transition">${isNoteOpen ? '▾' : '▸'}</span></button>`;
+    }
+
     function renderHistoryTab() {
       syncWeekStepButtons();
       const container = $('history-weeks-container');
       if (!container) return;
       const weeks = getWeekCardsList();
       const rungs = [...settings.ladderRungs].sort((a, b) => a - b);
+      const theme = ACCENT_THEMES[settings.accentPreset] || ACCENT_THEMES.emerald;
 
       container.innerHTML = weeks.map((w) => {
         const isExpanded = expandedWeeks.has(w.sunKey);
@@ -1660,55 +1910,82 @@
             const amVal = entry.am || (isToday ? '' : 'Rest');
             const pmVal = entry.pm || (isToday ? '' : 'Rest');
             const isFullRest = !isEditing && amVal === 'Rest' && pmVal === 'Rest';
+            const trimmedNote = (entry.note || '').trim();
+            const hasNote = trimmedNote.length > 0;
 
             if (!isEditing) {
-              const amDisplay = amVal ? `<span class="${amVal === 'Rest' ? 'text-zinc-500' : 'text-zinc-200 font-bold'}">${amVal}</span>` : '<span class="text-zinc-600">—</span>';
-              const pmDisplay = pmVal ? `<span class="${pmVal === 'Rest' ? 'text-zinc-500' : 'text-zinc-200 font-bold'}">${pmVal}</span>` : '<span class="text-zinc-600">—</span>';
-              const painDisplay = entry.pain !== '' && entry.pain !== undefined ? `${entry.pain}/10` : '<span class="text-zinc-600">—</span>';
+              const dayCell = renderDayCellHtml(dateKey, dayLabel, dateShort, hasNote);
+              const amDisplay = amVal
+                ? `<span class="${amVal === 'Rest' ? 'text-zinc-500' : 'text-zinc-200 font-bold'}">${escapeHtml(amVal)}</span>`
+                : '<span class="text-zinc-500">—</span>';
+              const pmDisplay = pmVal
+                ? `<span class="${pmVal === 'Rest' ? 'text-zinc-500' : 'text-zinc-200 font-bold'}">${escapeHtml(pmVal)}</span>`
+                : '<span class="text-zinc-500">—</span>';
+              const painDisplay = renderPainScoreHtml(entry.pain);
+              const noteRowHtml = (hasNote && expandedNotes.has(dateKey))
+                ? `<tr><td colspan="5" class="pt-0 pb-2.5 px-2.5"><div class="flex items-start gap-2 rounded-xl bg-zinc-950/90 border border-zinc-800/90 px-3 py-2 text-xs text-zinc-300 leading-relaxed whitespace-pre-wrap break-words"><span class="font-mono text-[11px] text-zinc-500 select-none shrink-0 mt-px">↳</span><span class="min-w-0 flex-1 break-words">${escapeHtml(trimmedNote)}</span></div></td></tr>`
+                : '';
 
               if (isFullRest) {
                 return `
                   <tr class="border-t border-zinc-800/70">
-                    <td class="py-2.5 px-2.5 font-mono text-xs font-bold text-zinc-300 whitespace-nowrap">${dayLabel} <span class="text-[10px] font-normal text-zinc-500">${dateShort}</span></td>
-                    <td colspan="3" class="py-2 px-2 text-center"><span class="inline-block w-full py-1 rounded-lg bg-zinc-950 border border-zinc-800/90 font-mono text-[11px] font-extrabold tracking-widest text-zinc-400">REST</span></td>
-                    <td class="py-2.5 px-2.5 text-center font-mono text-xs text-zinc-300">${painDisplay}</td>
-                  </tr>`;
+                    <td class="py-2.5 px-2.5 whitespace-nowrap">${dayCell}</td>
+                    <td colspan="3" class="py-2 px-2 text-center"><span class="inline-block w-full py-1 rounded-lg bg-zinc-950 border border-zinc-800/90 font-mono text-[11px] font-extrabold tracking-widest text-zinc-500">REST</span></td>
+                    <td class="py-2.5 px-2.5 text-center font-mono text-xs">${painDisplay}</td>
+                  </tr>${noteRowHtml}`;
               }
 
               const hasSession = (amVal && amVal !== 'Rest') || (pmVal && pmVal !== 'Rest');
-              const restDisplay = hasSession && entry.setRest !== null && entry.setRest !== undefined ? `${entry.setRest}s` : '<span class="text-zinc-600">—</span>';
+              const restDisplay = hasSession && entry.setRest !== null && entry.setRest !== undefined
+                ? `<span class="text-zinc-200">${entry.setRest}s</span>`
+                : '<span class="text-zinc-500">—</span>';
 
               return `
                 <tr class="border-t border-zinc-800/70">
-                  <td class="py-2.5 px-2.5 font-mono text-xs font-bold text-zinc-200 whitespace-nowrap">${dayLabel} <span class="text-[10px] font-normal text-zinc-500">${dateShort}</span></td>
+                  <td class="py-2.5 px-2.5 whitespace-nowrap">${dayCell}</td>
                   <td class="py-2.5 px-2 text-center font-mono text-xs">${amDisplay}</td>
                   <td class="py-2.5 px-2 text-center font-mono text-xs">${pmDisplay}</td>
-                  <td class="py-2.5 px-2 text-center font-mono text-xs text-zinc-300">${restDisplay}</td>
-                  <td class="py-2.5 px-2.5 text-center font-mono text-xs text-zinc-300">${painDisplay}</td>
-                </tr>`;
+                  <td class="py-2.5 px-2 text-center font-mono text-xs">${restDisplay}</td>
+                  <td class="py-2.5 px-2.5 text-center font-mono text-xs">${painDisplay}</td>
+                </tr>${noteRowHtml}`;
             }
 
             const sessionOpts = (sel) => {
               const list = [`<option value="" ${sel === '' ? 'selected' : ''}>—</option>`, `<option value="Rest" ${sel === 'Rest' ? 'selected' : ''}>Rest</option>`];
               rungs.forEach((r) => { const v = `3x${r}`; list.push(`<option value="${v}" ${sel === v ? 'selected' : ''}>${v}</option>`); });
-              if (sel && sel !== 'Rest' && !rungs.some((r) => `3x${r}` === sel)) list.push(`<option value="${sel}" selected>${sel}</option>`);
+              if (sel && sel !== 'Rest' && !rungs.some((r) => `3x${r}` === sel)) list.push(`<option value="${escapeHtml(sel)}" selected>${escapeHtml(sel)}</option>`);
               return list.join('');
             };
 
-            const painOpts = [`<option value="" ${entry.pain === '' ? 'selected' : ''}>—</option>`];
-            for (let p = 0; p <= 10; p++) painOpts.push(`<option value="${p}" ${String(entry.pain) === String(p) ? 'selected' : ''}>${p}/10</option>`);
+            const pair = parsePainPair(entry.pain, '');
+            const hasStartPain = pair.start !== '';
+            const hasPeakPain = hasStartPain && pair.peak !== '' && Number(pair.peak) > Number(pair.start);
+            const startNum = hasStartPain ? Number(pair.start) : null;
+            const peakNum = hasPeakPain ? Number(pair.peak) : null;
 
             const bothRest = (entry.am === 'Rest' && entry.pm === 'Rest');
             const restValText = !bothRest && entry.setRest !== null && entry.setRest !== undefined ? `${entry.setRest}s` : '—';
 
+            const startTextHtml = hasStartPain
+              ? `<span class="pain-${startNum} font-mono text-xs font-extrabold">${startNum}</span>`
+              : `<span class="font-mono text-xs font-bold text-zinc-500">—</span>`;
+            const peakTextHtml = hasPeakPain
+              ? `<span class="pain-${peakNum} font-mono text-xs font-extrabold">${peakNum}</span>`
+              : `<span class="font-mono text-xs font-bold text-zinc-500">—</span>`;
+
+            const canDecStart = hasStartPain;
+            const canIncStart = !hasStartPain || startNum < 10;
+            const canDecPeak = hasPeakPain;
+            const canIncPeak = hasStartPain && startNum < 10 && (!hasPeakPain || peakNum < 10);
+
             return `
               <tr class="border-t border-zinc-800/70 bg-zinc-950/40">
-                <td class="py-2 px-2 font-mono text-xs font-bold text-zinc-200 whitespace-nowrap">${dayLabel} <span class="text-[10px] font-normal text-zinc-500">${dateShort}</span></td>
+                <td class="py-2 px-2.5 whitespace-nowrap"><span class="inline-flex items-baseline gap-1.5 font-mono"><span class="text-xs font-bold text-zinc-200">${dayLabel}</span><span class="text-[10px] font-normal text-zinc-500">${dateShort}</span></span></td>
                 <td class="py-1.5 px-1">
-                  <select data-date="${dateKey}" data-field="am" class="hist-edit-select w-full bg-zinc-950 border border-zinc-700 rounded-lg px-1.5 py-1.5 font-mono text-xs text-zinc-100 focus:outline-none focus:border-emerald-500">${sessionOpts(entry.am || '')}</select>
+                  <select data-date="${dateKey}" data-field="am" class="hist-edit-select w-full bg-zinc-950 border border-zinc-700 rounded-lg px-1.5 py-1.5 font-mono text-xs text-zinc-200 accent-focus">${sessionOpts(entry.am || '')}</select>
                 </td>
                 <td class="py-1.5 px-1">
-                  <select data-date="${dateKey}" data-field="pm" class="hist-edit-select w-full bg-zinc-950 border border-zinc-700 rounded-lg px-1.5 py-1.5 font-mono text-xs text-zinc-100 focus:outline-none focus:border-emerald-500">${sessionOpts(entry.pm || '')}</select>
+                  <select data-date="${dateKey}" data-field="pm" class="hist-edit-select w-full bg-zinc-950 border border-zinc-700 rounded-lg px-1.5 py-1.5 font-mono text-xs text-zinc-200 accent-focus">${sessionOpts(entry.pm || '')}</select>
                 </td>
                 <td class="py-1.5 px-1">
                   <div class="flex items-center justify-center gap-1">
@@ -1717,15 +1994,47 @@
                     <button type="button" data-date="${dateKey}" data-rest-step="5" ${bothRest ? 'disabled' : ''} class="hist-rest-step w-6 h-6 rounded-lg bg-zinc-800 hover:bg-zinc-700 disabled:opacity-30 text-zinc-200 font-bold text-xs flex items-center justify-center active:scale-90 shrink-0">+</button>
                   </div>
                 </td>
-                <td class="py-1.5 px-1">
-                  <select data-date="${dateKey}" data-field="pain" class="hist-edit-select w-full bg-zinc-950 border border-zinc-700 rounded-lg px-1 py-1.5 font-mono text-xs text-zinc-100 focus:outline-none focus:border-emerald-500">${painOpts.join('')}</select>
+                <td class="py-1.5 px-1.5">
+                  <div class="flex items-center justify-center gap-1">
+                    <div class="flex flex-col items-center gap-0.5">
+                      <button type="button" data-date="${dateKey}" data-pain-target="start" data-pain-dir="1" ${!canIncStart ? 'disabled' : ''} class="hist-pain-step w-6 h-5 rounded-md bg-zinc-800 hover:bg-zinc-700 disabled:opacity-30 text-zinc-200 flex items-center justify-center active:scale-90">
+                        <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/></svg>
+                      </button>
+                      <span class="w-6 text-center leading-tight">${startTextHtml}</span>
+                      <button type="button" data-date="${dateKey}" data-pain-target="start" data-pain-dir="-1" ${!canDecStart ? 'disabled' : ''} class="hist-pain-step w-6 h-5 rounded-md bg-zinc-800 hover:bg-zinc-700 disabled:opacity-30 text-zinc-200 flex items-center justify-center active:scale-90">
+                        <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                      </button>
+                    </div>
+                    <span class="font-mono text-xs text-zinc-500">→</span>
+                    <div class="flex flex-col items-center gap-0.5">
+                      <button type="button" data-date="${dateKey}" data-pain-target="peak" data-pain-dir="1" ${!canIncPeak ? 'disabled' : ''} class="hist-pain-step w-6 h-5 rounded-md bg-zinc-800 hover:bg-zinc-700 disabled:opacity-30 text-zinc-200 flex items-center justify-center active:scale-90">
+                        <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/></svg>
+                      </button>
+                      <span class="w-6 text-center leading-tight">${peakTextHtml}</span>
+                      <button type="button" data-date="${dateKey}" data-pain-target="peak" data-pain-dir="-1" ${!canDecPeak ? 'disabled' : ''} class="hist-pain-step w-6 h-5 rounded-md bg-zinc-800 hover:bg-zinc-700 disabled:opacity-30 text-zinc-200 flex items-center justify-center active:scale-90">
+                        <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                      </button>
+                    </div>
+                  </div>
+                </td>
+              </tr>
+              <tr class="bg-zinc-950/60">
+                <td colspan="5" class="pt-0 pb-2.5 px-2.5">
+                  <textarea rows="1" maxlength="240" data-date="${dateKey}" data-field="note" placeholder="Add a note..." class="hist-note-input block w-full resize-none overflow-hidden bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-1.5 text-xs text-zinc-200 placeholder-zinc-500 leading-relaxed accent-focus">${escapeHtml(entry.note || '')}</textarea>
                 </td>
               </tr>`;
           }).join('');
 
           bodyHtml = `
             <div class="overflow-x-auto border-t border-zinc-800">
-              <table class="w-full text-left border-collapse">
+              <table class="w-full table-fixed text-left border-collapse">
+                <colgroup>
+                  <col class="w-[24%]" />
+                  <col class="w-[17%]" />
+                  <col class="w-[17%]" />
+                  <col class="w-[21%]" />
+                  <col class="w-[21%]" />
+                </colgroup>
                 <thead>
                   <tr class="bg-zinc-950/70 text-[10px] font-bold uppercase tracking-wider text-zinc-400">
                     <th class="py-2 px-2.5">Day</th>
@@ -1740,6 +2049,10 @@
             </div>`;
         }
 
+        const editBtnStyle = isEditing
+          ? `style="background-color: ${theme.accent}; color: ${theme.ink};"`
+          : '';
+
         return `
           <section class="bg-zinc-900 border border-zinc-800 rounded-2xl overflow-hidden">
             <div class="px-3.5 py-3 flex items-center justify-between gap-2">
@@ -1747,13 +2060,15 @@
                 <span class="font-mono text-xs text-zinc-400 w-3 shrink-0">${arrow}</span>
                 <span class="text-xs sm:text-sm font-extrabold text-zinc-100 truncate">${w.title}</span>
               </button>
-              <button type="button" data-week-edit="${w.sunKey}" ${isViewOnlyLocked ? 'disabled' : ''} class="px-2.5 py-1 rounded-lg font-mono text-[11px] font-bold transition shrink-0 ${isEditing ? 'bg-emerald-500 text-zinc-950' : 'bg-zinc-950 border border-zinc-800 text-zinc-300 hover:border-zinc-600 disabled:opacity-40'}">
+              <button type="button" data-week-edit="${w.sunKey}" ${isViewOnlyLocked ? 'disabled' : ''} ${editBtnStyle} class="px-2.5 py-1 rounded-lg font-mono text-[11px] font-bold transition shrink-0 ${isEditing ? '' : 'bg-zinc-950 border border-zinc-800 text-zinc-200 hover:border-zinc-600 disabled:opacity-40'}">
                 ${isEditing ? 'Done' : 'Edit'}
               </button>
             </div>
             ${bodyHtml}
           </section>`;
       }).join('');
+
+      container.querySelectorAll('.hist-note-input').forEach(autoSizeNoteTextarea);
     }
 
     (() => {
@@ -1761,6 +2076,15 @@
       if (!container) return;
 
       container.addEventListener('click', (e) => {
+        const noteToggleBtn = e.target.closest('[data-note-toggle]');
+        if (noteToggleBtn) {
+          const dKey = noteToggleBtn.dataset.noteToggle;
+          if (expandedNotes.has(dKey)) expandedNotes.delete(dKey);
+          else expandedNotes.add(dKey);
+          renderHistoryTab();
+          return;
+        }
+
         const toggleBtn = e.target.closest('[data-week-toggle]');
         if (toggleBtn) {
           const sunKey = toggleBtn.dataset.weekToggle;
@@ -1800,11 +2124,55 @@
           if (isViewOnlyLocked) return;
           const dKey = restBtn.dataset.date;
           const delta = parseInt(restBtn.dataset.restStep, 10);
-          const entry = settings.history[dKey] || { am: '', pm: '', setRest: null, pain: '' };
+          const entry = settings.history[dKey] || { am: '', pm: '', setRest: null, pain: '', note: '' };
           if (entry.am === 'Rest' && entry.pm === 'Rest') return;
 
           const base = entry.setRest !== null && entry.setRest !== undefined ? entry.setRest : (delta > 0 ? 0 : settings.setRestSec);
           entry.setRest = Math.min(60, Math.max(0, base + delta));
+          settings.history[dKey] = entry;
+          saveSettings(true);
+          renderHistoryTab();
+          return;
+        }
+
+        const painBtn = e.target.closest('.hist-pain-step');
+        if (painBtn) {
+          if (isViewOnlyLocked) return;
+          const dKey = painBtn.dataset.date;
+          const target = painBtn.dataset.painTarget;
+          const dir = parseInt(painBtn.dataset.painDir, 10);
+          const entry = settings.history[dKey] || { am: '', pm: '', setRest: null, pain: '', note: '' };
+          const pair = parsePainPair(entry.pain, '');
+
+          if (target === 'start') {
+            if (dir > 0) {
+              const nextStart = pair.start === '' ? 0 : Math.min(10, Number(pair.start) + 1);
+              const nextPeak = (pair.peak !== '' && Number(pair.peak) > nextStart) ? pair.peak : '';
+              entry.pain = formatStoredPain(nextStart, nextPeak);
+            } else {
+              if (pair.start === '') return;
+              const cur = Number(pair.start);
+              if (cur <= 0) {
+                entry.pain = '';
+              } else {
+                const nextStart = cur - 1;
+                entry.pain = formatStoredPain(nextStart, pair.peak);
+              }
+            }
+          } else if (target === 'peak') {
+            if (pair.start === '') return;
+            const sNum = Number(pair.start);
+            if (dir > 0) {
+              if (sNum >= 10) return;
+              const nextPeak = pair.peak === '' ? (sNum + 1) : Math.min(10, Number(pair.peak) + 1);
+              entry.pain = formatStoredPain(sNum, nextPeak);
+            } else {
+              if (pair.peak === '') return;
+              const nextPeak = Number(pair.peak) - 1;
+              entry.pain = nextPeak <= sNum ? String(sNum) : formatStoredPain(sNum, nextPeak);
+            }
+          }
+
           settings.history[dKey] = entry;
           saveSettings(true);
           renderHistoryTab();
@@ -1816,7 +2184,7 @@
         if (!sel || isViewOnlyLocked) return;
         const dKey = sel.dataset.date;
         const field = sel.dataset.field;
-        const entry = settings.history[dKey] || { am: '', pm: '', setRest: null, pain: '' };
+        const entry = settings.history[dKey] || { am: '', pm: '', setRest: null, pain: '', note: '' };
         entry[field] = sel.value;
 
         const hasSession = (entry.am && entry.am !== 'Rest') || (entry.pm && entry.pm !== 'Rest');
@@ -1829,6 +2197,18 @@
         settings.history[dKey] = entry;
         saveSettings(true);
         renderHistoryTab();
+      });
+
+      container.addEventListener('input', (e) => {
+        const noteInput = e.target.closest('.hist-note-input');
+        if (!noteInput || isViewOnlyLocked) return;
+        autoSizeNoteTextarea(noteInput);
+        const dKey = noteInput.dataset.date;
+        const entry = settings.history[dKey] || { am: '', pm: '', setRest: null, pain: '', note: '' };
+        entry.note = sanitizeNote(noteInput.value);
+        if (!entry.note.trim()) expandedNotes.delete(dKey);
+        settings.history[dKey] = entry;
+        saveSettings(true);
       });
     })();
 
@@ -1844,8 +2224,8 @@
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = active
-          ? 'px-3 py-2 rounded-xl bg-emerald-500/20 border border-emerald-500/50 text-xs font-mono font-bold text-emerald-300 transition flex items-center gap-1.5'
-          : 'px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-xs font-mono font-bold text-zinc-300 hover:border-zinc-600 transition flex items-center gap-1.5';
+          ? 'px-3 py-2 rounded-xl border accent-btn-soft text-xs font-mono font-bold transition flex items-center gap-1.5'
+          : 'px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-xs font-mono font-bold text-zinc-200 hover:border-zinc-600 transition flex items-center gap-1.5';
 
         const numSpan = document.createElement('span');
         numSpan.textContent = rung;
@@ -1882,7 +2262,7 @@
       const addBtn = document.createElement('button');
       addBtn.type = 'button';
       addBtn.title = 'Add Rung';
-      addBtn.className = 'px-3 py-2 rounded-xl bg-zinc-950 border border-dashed border-zinc-700 text-xs font-mono font-bold text-emerald-400 hover:border-emerald-500/60 transition';
+      addBtn.className = 'px-3 py-2 rounded-xl bg-zinc-950 border border-dashed border-zinc-700 text-xs font-mono font-bold accent-text hover:opacity-80 transition';
       addBtn.textContent = '+';
       addBtn.addEventListener('click', () => {
         if (isViewOnlyLocked) return;
@@ -1892,9 +2272,37 @@
       container.appendChild(addBtn);
     }
 
+    function syncGistCredentialLockUI() {
+      const idInput = $('input-gist-id');
+      const tokenInput = $('input-gist-token');
+      const lockBtn = $('btn-gist-cred-lock');
+      const cancelBtn = $('btn-gist-cred-cancel');
+      if (!idInput || !tokenInput || !lockBtn || !cancelBtn) return;
+
+      const unlocked = isEditingGistCreds && !isViewOnlyLocked;
+      idInput.disabled = !unlocked;
+      tokenInput.disabled = !unlocked;
+      lockBtn.disabled = isViewOnlyLocked;
+      lockBtn.textContent = unlocked ? 'Confirm' : 'Edit';
+      cancelBtn.classList.toggle('hidden', !unlocked);
+
+      if (!unlocked) {
+        if (document.activeElement !== idInput) idInput.value = settings.gistId || '';
+        if (document.activeElement !== tokenInput) tokenInput.value = settings.gistToken || '';
+      }
+    }
+
     function syncSettingsUI() {
+      applyAccentTheme();
       const nameInput = $('input-display-name');
       if (document.activeElement !== nameInput) nameInput.value = settings.displayName || '';
+
+      document.querySelectorAll('.accent-preset-btn').forEach((btn) => {
+        const active = btn.dataset.accentPreset === settings.accentPreset;
+        btn.className = active
+          ? 'accent-preset-btn py-1.5 px-2 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1.5 bg-zinc-800 text-zinc-100 shadow'
+          : 'accent-preset-btn py-1.5 px-2 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1.5 text-zinc-400 hover:text-zinc-200';
+      });
 
       if (settings.volume === 0 && settings.soundEnabled) settings.soundEnabled = false;
       if (settings.volume > 0) lastNonZeroVolume = settings.volume;
@@ -1911,7 +2319,7 @@
       if (volLabel) {
         volLabel.textContent = `${effectiveVol}%`;
         volLabel.className = effectiveVol > 0
-          ? 'font-mono text-xs font-bold text-zinc-100 w-9 text-right shrink-0'
+          ? 'font-mono text-xs font-bold text-zinc-200 w-9 text-right shrink-0'
           : 'font-mono text-xs font-bold text-zinc-500 w-9 text-right shrink-0';
       }
 
@@ -1919,13 +2327,13 @@
       $('icon-sound-off').classList.toggle('hidden', settings.soundEnabled);
       $('label-sound-muted').classList.toggle('hidden', settings.soundEnabled);
       $('btn-sound-toggle').className = settings.soundEnabled
-        ? 'px-2.5 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-zinc-300 hover:bg-zinc-800 active:scale-95 transition flex items-center gap-1.5 shrink-0'
+        ? 'px-2.5 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-zinc-200 hover:bg-zinc-800 active:scale-95 transition flex items-center gap-1.5 shrink-0'
         : 'px-2.5 py-2 rounded-xl bg-zinc-950 border border-zinc-800/80 text-zinc-500 opacity-75 hover:opacity-100 active:scale-95 transition flex items-center gap-1.5 shrink-0';
 
       document.querySelectorAll('.sound-preset-btn').forEach((btn) => {
         const active = btn.dataset.soundPreset === (settings.soundPreset || 'wood');
         btn.className = active
-          ? 'sound-preset-btn py-2 px-2 rounded-lg text-xs font-bold transition bg-zinc-800 text-white shadow'
+          ? 'sound-preset-btn py-2 px-2 rounded-lg text-xs font-bold transition bg-zinc-800 text-zinc-100 shadow'
           : 'sound-preset-btn py-2 px-2 rounded-lg text-xs font-bold transition text-zinc-400 hover:text-zinc-200';
       });
 
@@ -1933,13 +2341,10 @@
       $('val-ex-rest').textContent = formatSeconds(settings.exRestSec);
       const leadEl = $('val-leadin');
       leadEl.textContent = settings.leadIn ? 'ON' : 'OFF';
-      leadEl.className = settings.leadIn ? 'font-mono text-xs font-bold text-emerald-400' : 'font-mono text-xs font-bold text-zinc-500';
-      $('dot-leadin').className = settings.leadIn ? 'w-2 h-2 rounded-full bg-emerald-400' : 'w-2 h-2 rounded-full bg-zinc-600';
+      leadEl.className = settings.leadIn ? 'font-mono text-xs font-bold accent-text' : 'font-mono text-xs font-bold text-zinc-500';
+      $('dot-leadin').className = settings.leadIn ? 'w-2 h-2 rounded-full accent-bar' : 'w-2 h-2 rounded-full bg-zinc-600';
 
-      const gistIdInput = $('input-gist-id');
-      const gistTokenInput = $('input-gist-token');
-      if (document.activeElement !== gistIdInput) gistIdInput.value = settings.gistId || '';
-      if (document.activeElement !== gistTokenInput) gistTokenInput.value = settings.gistToken || '';
+      syncGistCredentialLockUI();
       if (!settings.gistId || !settings.gistToken) setGistStatus('Local only', 'muted');
 
       renderLadderPills();
@@ -1994,7 +2399,7 @@
       let startX = 0, startY = 0, ignore = false;
       area.addEventListener('touchstart', (e) => {
         if (e.touches.length !== 1) return;
-        ignore = Boolean(e.target.closest('#sequence-stepper, #ladder-pills-container, input, select'));
+        ignore = Boolean(e.target.closest('#sequence-stepper, #ladder-pills-container, input, select, textarea'));
         startX = e.touches[0].clientX;
         startY = e.touches[0].clientY;
       }, { passive: true });
@@ -2023,11 +2428,8 @@
         settings.soundEnabled = false;
       } else {
         settings.soundEnabled = true;
-        if (settings.volume === 0) {
-          settings.volume = 5;
-        } else if (lastNonZeroVolume > 0) {
-          settings.volume = lastNonZeroVolume;
-        }
+        if (settings.volume === 0) settings.volume = 5;
+        else if (lastNonZeroVolume > 0) settings.volume = lastNonZeroVolume;
       }
       saveSettings();
       syncSettingsUI();
@@ -2053,6 +2455,17 @@
       settings.displayName = e.target.value;
       renderHeader();
       saveSettings();
+    });
+
+    document.querySelectorAll('.accent-preset-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (isViewOnlyLocked) return;
+        const preset = btn.dataset.accentPreset;
+        if (!ACCENT_THEMES[preset]) return;
+        settings.accentPreset = preset;
+        saveSettings();
+        renderAll();
+      });
     });
 
     $('btn-weight-dec').addEventListener('click', () => {
@@ -2182,7 +2595,9 @@
       for (let i = 0; i < 7; i++) {
         const d = new Date(oldestSun);
         d.setDate(oldestSun.getDate() + i);
-        delete settings.history[toDateKey(d)];
+        const k = toDateKey(d);
+        delete settings.history[k];
+        expandedNotes.delete(k);
       }
       expandedWeeks.delete(oldestSunKey);
       if (editingWeekKey === oldestSunKey) {
@@ -2211,7 +2626,7 @@
     window.addEventListener('keydown', (e) => {
       if (e.code === 'Space' && activeTab === 'workout') {
         const tag = (e.target && e.target.tagName) || '';
-        if (['INPUT', 'SELECT', 'BUTTON'].includes(tag)) return;
+        if (['INPUT', 'TEXTAREA', 'SELECT', 'OPTION'].includes(tag)) return;
         e.preventDefault();
         $('btn-primary-action').click();
       }
@@ -2219,7 +2634,7 @@
 
     $('btn-reset-set').addEventListener('click', resetCurrentSet);
     $('btn-skip-step').addEventListener('click', advanceToNextStep);
-    $('btn-add-30s').addEventListener('click', add30SecRest);
+    $('btn-add-15s').addEventListener('click', add15SecRest);
 
     // Export / Import
     $('btn-export-json').addEventListener('click', exportBackupJson);
@@ -2237,7 +2652,7 @@
       reader.onload = () => {
         try {
           const parsed = JSON.parse(String(reader.result || ''));
-          if (!parsed || typeof parsed !== 'object') throw new Error('Invalid');
+          if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) throw new Error('Invalid');
           pendingImportData = parsed;
           $('import-file-name').textContent = file.name;
           $('import-modal').classList.remove('hidden');
@@ -2256,6 +2671,7 @@
       pendingImportData = null;
       $('import-modal').classList.add('hidden');
       expandedWeeks.clear();
+      expandedNotes.clear();
       syncWeeksMetadata();
       saveSettings(true);
       renderAll();
@@ -2263,22 +2679,34 @@
       showToast('Imported backup data');
     });
 
-    // GitHub Gist Controls
-    $('input-gist-id').addEventListener('input', (e) => {
-      const raw = e.target.value.trim();
-      const match = raw.match(/([a-f0-9]{20,40})\/?$/i);
-      settings.gistId = match ? match[1] : raw;
-      saveSettings(true);
+    // GitHub Gist Credential Lock & Sync Controls
+    $('btn-gist-cred-lock').addEventListener('click', () => {
+      if (isViewOnlyLocked) return;
+      if (!isEditingGistCreds) {
+        isEditingGistCreds = true;
+        syncGistCredentialLockUI();
+        $('input-gist-id').focus();
+      } else {
+        settings.gistId = normalizeGistId($('input-gist-id').value);
+        settings.gistToken = ($('input-gist-token').value || '').trim();
+        isEditingGistCreds = false;
+        saveSettings(true);
+        syncSettingsUI();
+        showToast('Gist credentials locked');
+      }
     });
-    $('input-gist-token').addEventListener('input', (e) => {
-      settings.gistToken = e.target.value.trim();
-      saveSettings(true);
+
+    $('btn-gist-cred-cancel').addEventListener('click', () => {
+      isEditingGistCreds = false;
+      syncGistCredentialLockUI();
     });
+
     $('btn-gist-pull').addEventListener('click', () => pullFromGist(false));
     $('btn-gist-push').addEventListener('click', () => pushToGist(false));
 
     // --- INIT ---
     window.addEventListener('load', () => {
+      applyAccentTheme();
       syncWeeksMetadata();
       evaluateRemoteLock(settings.lock);
       renderAll();
