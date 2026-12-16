@@ -1,5 +1,22 @@
 # Changelog
 
+## [2.2.0] - 2026-12-15
+
+### Added
+- **Per-Day Notes:** Added an `"Add a note..."` auto-expanding field in History edit mode and a collapsible note toggle (`▸` / `▾`) after the date on days with notes, rendering a wrapped inset note block when expanded.
+- **Pain Stepper Controls:** Replaced History pain dropdowns with up/down stepper arrows for morning/base pain and peak pain spikes, keeping `start → peak` display only when pain rises later in the day.
+- **UI Accent Presets:** Added a `UI Accent` swatch selector in Settings (`Emerald`, `Cyan`, `Blue`, `Violet`, `Amber`) backed by CSS custom properties while keeping pain scores and the History `+` week button on fixed colors.
+- **Gist Credential Lock:** Locked GitHub Gist ID and token inputs by default behind **Edit**, **Confirm**, and **Cancel** controls.
+
+### Changed
+- **Pain Buffer (`+15s`):** Updated the rest pain buffer button from `+30s` to `+15s`.
+- **Workout Card & Icon Polish:** Unified Workout badge styling, refined card spacing, and replaced the PWA icon and header badge with a centered geometric `"50"` mark independent of the UI accent theme.
+- **Always-On `Space` Shortcut:** Ensured `Space` on the Workout tab triggers the primary action button regardless of button or tab focus (excluding form inputs and selects).
+
+### Fixed & Optimized
+- **Color & Muted Consistency:** Assigned distinct colors across `0–10` pain scores (including each side of `start → peak`) and standardized muted text, placeholders, and `—` dashes.
+- **Data & Sync Hardening:** Tightened schema, pain-pair, note, rest, and device-lease sanitization, prevented uncommitted Gist credential edits from leaking, and cleaned up redundant state/render paths.
+
 ## [2.1.0] - 2026-12-13
 
 ### Added
