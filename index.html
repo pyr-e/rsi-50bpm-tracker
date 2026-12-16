@@ -12,8 +12,8 @@
   <link id="pwa-manifest-link" rel="manifest" />
   <script>
     (() => {
-      // Minimalist geometric "50" mark independent of UI accent theme
-      const svgMark = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="44" fill="#09090b"/><rect x="26" y="26" width="140" height="140" rx="32" fill="#18181b" stroke="#27272a" stroke-width="3"/><g fill="none" stroke="#f4f4f5" stroke-width="10" stroke-linecap="square" stroke-linejoin="miter"><path d="M84 68H58v26h16c8 0 14 6 14 14v4c0 8-6 14-14 14H58"/><rect x="104" y="68" width="30" height="58" rx="15"/></g></svg>';
+      // Stacked "50" with smaller "BPM" below it (independent of UI accent theme)
+      const svgMark = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="44" fill="#09090b"/><rect x="18" y="18" width="156" height="156" rx="34" fill="#18181b" stroke="#27272a" stroke-width="3"/><text x="96" y="96" text-anchor="middle" fill="#f4f4f5" font-family="Inter, system-ui, -apple-system, sans-serif" font-weight="900" font-size="60" letter-spacing="-2">50</text><text x="96" y="128" text-anchor="middle" fill="#a1a1aa" font-family="JetBrains Mono, monospace" font-weight="800" font-size="22" letter-spacing="3">BPM</text></svg>';
       const icon = `data:image/svg+xml,${encodeURIComponent(svgMark)}`;
 
       const appleIcon = document.createElement('link');
@@ -63,8 +63,6 @@
       --accent-border: rgba(16, 185, 129, 0.45);
       --accent-text: #6ee7b7;
       --accent-ink: #09090b;
-      --accent-glow: rgba(16, 185, 129, 0.35);
-      --accent-glow-inner: rgba(16, 185, 129, 0.12);
     }
 
     * { -webkit-tap-highlight-color: transparent; user-select: none; }
@@ -96,23 +94,24 @@
     .accent-bar { background-color: var(--accent-bright); }
     .accent-focus:focus { outline: none; border-color: var(--accent); }
 
-    .glow-up { box-shadow: 0 0 35px -5px var(--accent-glow), inset 0 0 20px var(--accent-glow-inner); border-color: var(--accent-border); }
+    /* Functional Workout Phase Glows (UP stays distinct emerald/green, DOWN stays distinct blue) */
+    .glow-up { box-shadow: 0 0 35px -5px rgba(16, 185, 129, 0.35), inset 0 0 20px rgba(16, 185, 129, 0.12); border-color: rgba(16, 185, 129, 0.55); }
     .glow-down { box-shadow: 0 0 35px -5px rgba(59, 130, 246, 0.35), inset 0 0 20px rgba(59, 130, 246, 0.12); border-color: rgba(59, 130, 246, 0.7); }
     .glow-rest { box-shadow: 0 0 35px -5px rgba(245, 158, 11, 0.25), inset 0 0 20px rgba(245, 158, 11, 0.08); border-color: rgba(245, 158, 11, 0.5); }
     .glow-leadin { box-shadow: 0 0 35px -5px rgba(168, 85, 247, 0.3), inset 0 0 20px rgba(168, 85, 247, 0.1); border-color: rgba(168, 85, 247, 0.6); }
 
-    /* Dedicated Pain Severity Spectrum (0–10, every score distinct, never follows UI accent) */
+    /* Exponential Pain Severity Spectrum (0–5 rapid rehab ramp, 6–10 deepening crimson) */
     .pain-0  { color: #34d399; }
     .pain-1  { color: #4ade80; }
     .pain-2  { color: #a3e635; }
     .pain-3  { color: #facc15; }
-    .pain-4  { color: #fbbf24; }
-    .pain-5  { color: #fb923c; }
-    .pain-6  { color: #f97316; }
-    .pain-7  { color: #f87171; }
-    .pain-8  { color: #ef4444; }
-    .pain-9  { color: #dc2626; }
-    .pain-10 { color: #f43f5e; }
+    .pain-4  { color: #fb923c; }
+    .pain-5  { color: #ef4444; }
+    .pain-6  { color: #dc2626; }
+    .pain-7  { color: #b91c1c; }
+    .pain-8  { color: #991b1b; }
+    .pain-9  { color: #881337; }
+    .pain-10 { color: #7f1d1d; }
 
     input[type="range"].vol-slider {
       -webkit-appearance: none;
@@ -183,18 +182,19 @@
   </div>
 
   <!-- Header & 3-Tab Bar -->
-  <header class="w-full max-w-2xl mx-auto px-4 pt-4 pb-2 flex flex-col gap-3">
+  <header class="w-full max-w-2xl mx-auto px-3 sm:px-4 pt-3 sm:pt-4 pb-2 flex flex-col gap-2.5 sm:gap-3">
     <div class="flex items-center justify-between gap-2">
       <div class="flex items-center gap-2.5 min-w-0">
-        <div id="header-logo-badge" class="w-9 h-9 rounded-xl bg-zinc-900 border border-zinc-700/80 text-zinc-100 flex items-center justify-center shrink-0">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter">
-            <path d="M10.4 6.5H6.5v4.6h2.5c1.5 0 2.6 1.1 2.6 2.6v.4c0 1.5-1.1 2.6-2.6 2.6H6.5" />
-            <rect x="13.8" y="6.5" width="4.2" height="10.2" rx="2.1" />
-          </svg>
+        <!-- Stacked "50" / "BPM" Brand Mark -->
+        <div id="header-logo-badge" class="w-10 h-10 rounded-xl bg-zinc-900 border border-zinc-800 flex items-center justify-center shrink-0 leading-none">
+          <span class="flex flex-col items-center justify-center text-center">
+            <span class="font-mono text-xs font-black tracking-tight text-zinc-100 leading-none">50</span>
+            <span class="font-mono text-[8px] font-extrabold tracking-widest text-zinc-400 leading-none mt-0.5">BPM</span>
+          </span>
         </div>
         <div class="min-w-0">
-          <h1 class="text-base font-bold tracking-tight text-zinc-100 leading-tight">RSI 50BPM Tracker</h1>
-          <p id="header-greeting" class="text-xs text-zinc-400 truncate">Welcome back</p>
+          <h1 class="text-sm sm:text-base font-bold tracking-tight text-zinc-100 leading-tight truncate">RSI 50BPM Tracker</h1>
+          <p id="header-greeting" class="text-[11px] sm:text-xs text-zinc-400 truncate">Welcome back</p>
         </div>
       </div>
 
@@ -206,9 +206,9 @@
     </div>
 
     <nav class="grid grid-cols-3 gap-1 bg-zinc-900 border border-zinc-800 p-1 rounded-2xl">
-      <button type="button" data-tab="workout" class="nav-tab-btn py-2 px-3 rounded-xl text-xs font-extrabold tracking-wide transition bg-zinc-800 text-zinc-100 shadow">Workout</button>
-      <button type="button" data-tab="history" class="nav-tab-btn py-2 px-3 rounded-xl text-xs font-extrabold tracking-wide transition text-zinc-400 hover:text-zinc-200">History</button>
-      <button type="button" data-tab="settings" class="nav-tab-btn py-2 px-3 rounded-xl text-xs font-extrabold tracking-wide transition text-zinc-400 hover:text-zinc-200">Settings</button>
+      <button type="button" data-tab="workout" class="nav-tab-btn py-2 px-2 sm:px-3 rounded-xl text-xs font-extrabold tracking-wide transition bg-zinc-800 text-zinc-100 shadow">Workout</button>
+      <button type="button" data-tab="history" class="nav-tab-btn py-2 px-2 sm:px-3 rounded-xl text-xs font-extrabold tracking-wide transition text-zinc-400 hover:text-zinc-200">History</button>
+      <button type="button" data-tab="settings" class="nav-tab-btn py-2 px-2 sm:px-3 rounded-xl text-xs font-extrabold tracking-wide transition text-zinc-400 hover:text-zinc-200">Settings</button>
     </nav>
 
     <div id="lock-banner" class="hidden bg-amber-500/15 border border-amber-500/40 rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2">
@@ -221,64 +221,64 @@
   </header>
 
   <!-- Main Tab Container -->
-  <main id="tab-swipe-area" class="w-full max-w-2xl mx-auto px-4 pb-6 pt-1 flex-1 flex flex-col">
+  <main id="tab-swipe-area" class="w-full max-w-2xl mx-auto px-3 sm:px-4 pb-5 sm:pb-6 pt-1 flex-1 flex flex-col">
 
     <!-- TAB 1: WORKOUT -->
-    <div id="tab-workout" class="flex-1 flex flex-col gap-3">
+    <div id="tab-workout" class="flex-1 flex flex-col gap-2.5 sm:gap-3">
       <section class="grid grid-cols-4 gap-1.5" id="sequence-stepper"></section>
 
-      <section id="live-card" class="relative bg-zinc-900 border-2 border-zinc-800 rounded-3xl p-5 flex-1 flex flex-col justify-between transition-all duration-200 min-h-[370px]">
+      <section id="live-card" class="relative bg-zinc-900 border-2 border-zinc-800 rounded-3xl p-4 sm:p-5 flex-1 flex flex-col justify-between transition-all duration-200 min-h-[340px] sm:min-h-[370px]">
         <div class="flex items-start justify-between gap-2">
-          <div>
-            <div class="flex items-center gap-1.5">
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center gap-1.5 flex-wrap">
               <span id="badge-hand" class="px-2.5 py-0.5 rounded-md text-[11px] font-extrabold uppercase tracking-wider bg-zinc-950 text-zinc-200 border border-zinc-800">RIGHT HAND</span>
-              <span id="badge-muscle" class="px-2.5 py-0.5 rounded-md text-[11px] font-extrabold uppercase tracking-wider bg-zinc-950 text-zinc-300 border border-zinc-800">EXTENSORS</span>
+              <span id="badge-muscle" class="px-2.5 py-0.5 rounded-md text-[11px] font-extrabold uppercase tracking-wider bg-zinc-950 text-zinc-200 border border-zinc-800">EXTENSORS</span>
             </div>
-            <h2 id="title-exercise" class="text-xl sm:text-2xl font-black tracking-tight text-zinc-100 mt-2">Palm-Down Curls</h2>
+            <h2 id="title-exercise" class="text-lg sm:text-2xl font-black tracking-tight text-zinc-100 mt-1.5 sm:mt-2">Palm-Down Curls</h2>
           </div>
 
-          <div class="text-right shrink-0">
-            <div class="px-3 py-1.5 rounded-xl bg-zinc-950 border border-zinc-800">
+          <div class="shrink-0">
+            <div class="min-w-[56px] sm:min-w-[66px] px-3 py-1.5 rounded-xl bg-zinc-950 border border-zinc-800 flex flex-col items-center justify-center text-center">
               <span class="block text-[10px] uppercase font-bold text-zinc-400 leading-none">Set</span>
-              <span id="display-set" class="font-mono text-lg font-extrabold text-zinc-200 leading-tight">1<span class="text-zinc-500 text-sm">/3</span></span>
+              <span id="display-set" class="font-mono text-base sm:text-lg font-extrabold text-zinc-200 leading-tight mt-0.5">1<span class="text-zinc-500 text-xs sm:text-sm">/3</span></span>
             </div>
           </div>
         </div>
 
-        <div class="my-auto py-4 flex flex-col items-center justify-center text-center">
-          <div id="phase-pill" class="mb-2.5 px-4 py-1 rounded-full text-xs font-mono font-extrabold uppercase tracking-widest bg-zinc-950 text-zinc-200 border border-zinc-800 transition-colors">READY • 1 LB • 50 BPM</div>
+        <div class="my-auto py-3 sm:py-4 flex flex-col items-center justify-center text-center">
+          <div id="phase-pill" class="mb-2 sm:mb-2.5 px-3.5 sm:px-4 py-1 rounded-full text-[11px] sm:text-xs font-mono font-extrabold uppercase tracking-widest bg-zinc-950 text-zinc-200 border border-zinc-800 transition-colors">READY • 1 LB • 50 BPM</div>
 
           <div class="flex items-baseline justify-center gap-2">
-            <span id="main-counter" class="font-mono text-7xl sm:text-8xl font-black tracking-tighter text-zinc-100 leading-none">0</span>
-            <span id="main-counter-sub" class="font-mono text-2xl sm:text-3xl font-bold text-zinc-500">/ 25</span>
+            <span id="main-counter" class="font-mono text-6xl sm:text-8xl font-black tracking-tighter text-zinc-100 leading-none">0</span>
+            <span id="main-counter-sub" class="font-mono text-xl sm:text-3xl font-bold text-zinc-500">/ 25</span>
           </div>
 
-          <p id="phase-cue" class="mt-3 text-sm font-medium text-zinc-400 max-w-xs">Palm down • Forearm supported</p>
+          <p id="phase-cue" class="mt-2.5 sm:mt-3 text-xs sm:text-sm font-medium text-zinc-400 max-w-xs">Palm down • Forearm supported</p>
 
-          <div class="w-full max-w-xs h-3 bg-zinc-950 rounded-full overflow-hidden border border-zinc-800 mt-4 p-0.5">
+          <div class="w-full max-w-xs h-3 bg-zinc-950 rounded-full overflow-hidden border border-zinc-800 mt-3.5 sm:mt-4 p-0.5">
             <div id="beat-progress-bar" class="h-full w-0 rounded-full accent-bar transition-none"></div>
           </div>
         </div>
 
         <div id="rest-actions" class="hidden mb-2">
-          <button type="button" id="btn-add-15s" class="w-full py-3 px-3 rounded-2xl bg-amber-500/15 border border-amber-500/40 text-amber-300 font-bold text-xs sm:text-sm hover:bg-amber-500/25 active:scale-95 transition flex items-center justify-center gap-1.5">
+          <button type="button" id="btn-add-15s" class="w-full py-2.5 sm:py-3 px-3 rounded-2xl bg-amber-500/15 border border-amber-500/40 text-amber-300 font-bold text-xs sm:text-sm hover:bg-amber-500/25 active:scale-95 transition flex items-center justify-center gap-1.5">
             <span>+15s Pain Buffer</span>
           </button>
         </div>
 
-        <div class="grid grid-cols-12 gap-2.5 pt-1">
-          <button type="button" id="btn-reset-set" title="Reset Current Set" class="col-span-3 py-4 rounded-2xl bg-zinc-950 border border-zinc-800 text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800/80 active:scale-95 transition flex flex-col items-center justify-center">
+        <div class="grid grid-cols-12 gap-2 sm:gap-2.5 pt-1">
+          <button type="button" id="btn-reset-set" title="Reset Current Set" class="col-span-3 py-3.5 sm:py-4 rounded-2xl bg-zinc-950 border border-zinc-800 text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800/80 active:scale-95 transition flex flex-col items-center justify-center">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
             <span class="text-[10px] font-bold uppercase mt-0.5">Reset</span>
           </button>
 
-          <button type="button" id="btn-primary-action" class="col-span-6 py-4 rounded-2xl accent-btn-solid disabled:opacity-40 font-black text-base tracking-wide active:scale-95 transition flex items-center justify-center gap-2">
+          <button type="button" id="btn-primary-action" class="col-span-6 py-3.5 sm:py-4 rounded-2xl accent-btn-solid disabled:opacity-40 font-black text-sm sm:text-base tracking-wide active:scale-95 transition flex items-center justify-center gap-2">
             <svg id="icon-play" class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
             <svg id="icon-pause" class="w-5 h-5 fill-current hidden" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
             <span id="label-primary-action">START SET</span>
           </button>
 
-          <button type="button" id="btn-skip-step" title="Advance to Next Set or Block" class="col-span-3 py-4 rounded-2xl bg-zinc-950 border border-zinc-800 text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800/80 active:scale-95 transition flex flex-col items-center justify-center">
+          <button type="button" id="btn-skip-step" title="Advance to Next Set or Block" class="col-span-3 py-3.5 sm:py-4 rounded-2xl bg-zinc-950 border border-zinc-800 text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800/80 active:scale-95 transition flex flex-col items-center justify-center">
             <svg id="icon-next-step" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 5l7 7-7 7M5 5l7 7-7 7"/></svg>
             <svg id="icon-log-step" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
             <span id="label-skip-step" class="text-[10px] font-bold uppercase mt-0.5">Next</span>
@@ -288,18 +288,18 @@
     </div>
 
     <!-- TAB 2: HISTORY -->
-    <div id="tab-history" class="hidden flex-1 flex flex-col gap-3">
-      <div class="flex flex-wrap items-center justify-between gap-2 bg-zinc-900 border border-zinc-800 rounded-2xl p-3">
+    <div id="tab-history" class="hidden flex-1 flex flex-col gap-2.5 sm:gap-3">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 bg-zinc-900 border border-zinc-800 rounded-2xl p-3">
         <div>
           <h2 class="text-xs font-extrabold uppercase tracking-wider text-zinc-200">Training Log</h2>
           <p class="text-[11px] text-zinc-400">Past unlogged slots auto-settle to Rest</p>
         </div>
-        <div class="flex flex-wrap items-center gap-1.5">
-          <button type="button" id="btn-add-seq-week" title="Add Sequential Week" class="px-3 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/45 text-emerald-300 font-mono font-extrabold text-xs disabled:opacity-35 disabled:pointer-events-none active:scale-95 transition">+</button>
-          <button type="button" id="btn-undo-seq-week" title="Undo Added Week" class="px-3 py-2 rounded-xl bg-zinc-950 hover:bg-rose-500/10 border border-zinc-800 hover:border-rose-500/40 text-rose-400 font-mono font-extrabold text-xs disabled:opacity-35 disabled:pointer-events-none active:scale-95 transition">-</button>
-          <button type="button" id="btn-history-order" title="Day Order (Top to Bottom)" class="px-3 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-zinc-200 font-mono font-bold text-xs disabled:opacity-35 disabled:pointer-events-none active:scale-95 transition">Sun → Sat</button>
-          <button type="button" id="btn-export-json" class="px-3 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-zinc-200 font-bold text-xs active:scale-95 transition">Export JSON</button>
-          <button type="button" id="btn-import-json" class="px-3 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-zinc-200 font-bold text-xs active:scale-95 transition">Import JSON</button>
+        <div class="flex items-center gap-1.5 w-full sm:w-auto">
+          <button type="button" id="btn-add-seq-week" title="Add Sequential Week" aria-label="Add Sequential Week" class="w-8 h-8 sm:w-auto sm:h-auto sm:py-2 sm:px-3 rounded-xl bg-zinc-950 hover:bg-emerald-500/10 border border-zinc-800 hover:border-emerald-500/40 text-emerald-400 font-mono font-extrabold text-sm sm:text-xs disabled:opacity-35 disabled:pointer-events-none active:scale-95 transition flex items-center justify-center shrink-0">+</button>
+          <button type="button" id="btn-undo-seq-week" title="Undo Added Week" aria-label="Undo Added Week" class="w-8 h-8 sm:w-auto sm:h-auto sm:py-2 sm:px-3 rounded-xl bg-zinc-950 hover:bg-rose-500/10 border border-zinc-800 hover:border-rose-500/40 text-rose-400 font-mono font-extrabold text-sm sm:text-xs disabled:opacity-35 disabled:pointer-events-none active:scale-95 transition flex items-center justify-center shrink-0">-</button>
+          <button type="button" id="btn-history-order" title="Day Order (Top to Bottom)" class="flex-1 sm:flex-none min-w-0 h-8 sm:h-auto py-1.5 sm:py-2 px-2 sm:px-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-zinc-200 font-mono font-bold text-[10px] sm:text-xs disabled:opacity-35 disabled:pointer-events-none active:scale-95 transition flex items-center justify-center whitespace-nowrap">Sun → Sat</button>
+          <button type="button" id="btn-export-json" class="h-8 sm:h-auto py-1.5 sm:py-2 px-2 sm:px-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-zinc-200 font-bold text-[10px] sm:text-xs active:scale-95 transition flex items-center justify-center whitespace-nowrap shrink-0"><span class="sm:hidden">Export</span><span class="hidden sm:inline">Export JSON</span></button>
+          <button type="button" id="btn-import-json" class="h-8 sm:h-auto py-1.5 sm:py-2 px-2 sm:px-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-zinc-200 font-bold text-[10px] sm:text-xs active:scale-95 transition flex items-center justify-center whitespace-nowrap shrink-0"><span class="sm:hidden">Import</span><span class="hidden sm:inline">Import JSON</span></button>
           <input type="file" id="input-import-file" accept=".json,application/json" class="hidden" />
         </div>
       </div>
@@ -308,8 +308,8 @@
     </div>
 
     <!-- TAB 3: SETTINGS -->
-    <div id="tab-settings" class="hidden flex-1 flex flex-col gap-3">
-      <section class="bg-zinc-900 border border-zinc-800 rounded-2xl p-4 flex flex-col gap-3">
+    <div id="tab-settings" class="hidden flex-1 flex flex-col gap-2.5 sm:gap-3">
+      <section class="bg-zinc-900 border border-zinc-800 rounded-2xl p-3.5 sm:p-4 flex flex-col gap-3">
         <div>
           <label for="input-display-name" class="block text-[11px] font-semibold uppercase tracking-wider text-zinc-400 mb-1.5">Display Name</label>
           <input type="text" id="input-display-name" maxlength="32" placeholder="Enter display name" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs font-medium text-zinc-200 placeholder-zinc-500 accent-focus" />
@@ -317,12 +317,12 @@
 
         <div>
           <label class="block text-[11px] font-semibold uppercase tracking-wider text-zinc-400 mb-1.5">UI Accent</label>
-          <div id="accent-swatches" class="grid grid-cols-5 gap-1.5 bg-zinc-950 p-1 rounded-xl border border-zinc-800">
-            <button type="button" data-accent-preset="emerald" class="accent-preset-btn py-1.5 px-2 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span><span>Emerald</span></button>
-            <button type="button" data-accent-preset="cyan" class="accent-preset-btn py-1.5 px-2 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-cyan-400"></span><span>Cyan</span></button>
-            <button type="button" data-accent-preset="blue" class="accent-preset-btn py-1.5 px-2 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-blue-400"></span><span>Blue</span></button>
-            <button type="button" data-accent-preset="violet" class="accent-preset-btn py-1.5 px-2 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-violet-400"></span><span>Violet</span></button>
-            <button type="button" data-accent-preset="amber" class="accent-preset-btn py-1.5 px-2 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span><span>Amber</span></button>
+          <div id="accent-swatches" class="grid grid-cols-5 gap-2 bg-zinc-950 p-2 rounded-xl border border-zinc-800">
+            <button type="button" data-accent-preset="emerald" aria-label="Emerald Accent" class="accent-preset-btn h-8 sm:h-9 w-full rounded-lg bg-emerald-400 transition active:scale-95"></button>
+            <button type="button" data-accent-preset="cyan" aria-label="Cyan Accent" class="accent-preset-btn h-8 sm:h-9 w-full rounded-lg bg-cyan-400 transition active:scale-95"></button>
+            <button type="button" data-accent-preset="blue" aria-label="Blue Accent" class="accent-preset-btn h-8 sm:h-9 w-full rounded-lg bg-blue-400 transition active:scale-95"></button>
+            <button type="button" data-accent-preset="violet" aria-label="Violet Accent" class="accent-preset-btn h-8 sm:h-9 w-full rounded-lg bg-violet-400 transition active:scale-95"></button>
+            <button type="button" data-accent-preset="amber" aria-label="Amber Accent" class="accent-preset-btn h-8 sm:h-9 w-full rounded-lg bg-amber-400 transition active:scale-95"></button>
           </div>
         </div>
 
@@ -398,10 +398,10 @@
       </section>
 
       <!-- GitHub Gist Cloud Sync -->
-      <section class="bg-zinc-900 border border-zinc-800 rounded-2xl p-4 flex flex-col gap-2.5">
+      <section class="bg-zinc-900 border border-zinc-800 rounded-2xl p-3.5 sm:p-4 flex flex-col gap-2.5">
         <div class="flex items-center justify-between gap-2">
           <div class="flex items-center gap-2 min-w-0">
-            <span class="text-xs font-bold uppercase tracking-wider text-zinc-200 truncate">Cross-Device Cloud Sync (GitHub Gist)</span>
+            <span class="text-xs font-bold uppercase tracking-wider text-zinc-200 truncate">Cloud Sync (GitHub Gist)</span>
             <span id="gist-sync-status" class="text-[10px] font-mono text-zinc-500 shrink-0">Local only</span>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
@@ -440,32 +440,27 @@
       emerald: {
         accent: '#10b981', bright: '#34d399', hover: '#059669',
         soft: 'rgba(16, 185, 129, 0.15)', softStrong: 'rgba(16, 185, 129, 0.25)',
-        border: 'rgba(16, 185, 129, 0.45)', text: '#6ee7b7', ink: '#09090b',
-        glow: 'rgba(16, 185, 129, 0.35)', glowInner: 'rgba(16, 185, 129, 0.12)'
+        border: 'rgba(16, 185, 129, 0.45)', text: '#6ee7b7', ink: '#09090b'
       },
       cyan: {
         accent: '#06b6d4', bright: '#22d3ee', hover: '#0891b2',
         soft: 'rgba(6, 182, 212, 0.15)', softStrong: 'rgba(6, 182, 212, 0.25)',
-        border: 'rgba(6, 182, 212, 0.45)', text: '#67e8f9', ink: '#09090b',
-        glow: 'rgba(6, 182, 212, 0.35)', glowInner: 'rgba(6, 182, 212, 0.12)'
+        border: 'rgba(6, 182, 212, 0.45)', text: '#67e8f9', ink: '#09090b'
       },
       blue: {
         accent: '#3b82f6', bright: '#60a5fa', hover: '#2563eb',
         soft: 'rgba(59, 130, 246, 0.15)', softStrong: 'rgba(59, 130, 246, 0.25)',
-        border: 'rgba(59, 130, 246, 0.45)', text: '#93c5fd', ink: '#09090b',
-        glow: 'rgba(59, 130, 246, 0.35)', glowInner: 'rgba(59, 130, 246, 0.12)'
+        border: 'rgba(59, 130, 246, 0.45)', text: '#93c5fd', ink: '#09090b'
       },
       violet: {
         accent: '#8b5cf6', bright: '#a78bfa', hover: '#7c3aed',
         soft: 'rgba(139, 92, 246, 0.15)', softStrong: 'rgba(139, 92, 246, 0.25)',
-        border: 'rgba(139, 92, 246, 0.45)', text: '#c4b5fd', ink: '#09090b',
-        glow: 'rgba(139, 92, 246, 0.35)', glowInner: 'rgba(139, 92, 246, 0.12)'
+        border: 'rgba(139, 92, 246, 0.45)', text: '#c4b5fd', ink: '#09090b'
       },
       amber: {
         accent: '#f59e0b', bright: '#fbbf24', hover: '#d97706',
         soft: 'rgba(245, 158, 11, 0.15)', softStrong: 'rgba(245, 158, 11, 0.25)',
-        border: 'rgba(245, 158, 11, 0.45)', text: '#fcd34d', ink: '#09090b',
-        glow: 'rgba(245, 158, 11, 0.35)', glowInner: 'rgba(245, 158, 11, 0.12)'
+        border: 'rgba(245, 158, 11, 0.45)', text: '#fcd34d', ink: '#09090b'
       }
     };
 
@@ -697,8 +692,6 @@
       root.setProperty('--accent-border', theme.border);
       root.setProperty('--accent-text', theme.text);
       root.setProperty('--accent-ink', theme.ink);
-      root.setProperty('--accent-glow', theme.glow);
-      root.setProperty('--accent-glow-inner', theme.glowInner);
     }
 
     // --- SEQUENTIAL WEEKS & PAST DAY AUTO-SETTLE ---
@@ -786,7 +779,7 @@
       const el = $('gist-sync-status');
       if (!el) return;
       el.textContent = text;
-      const map = { ok: 'accent-text', err: 'text-rose-400', busy: 'text-amber-300', muted: 'text-zinc-500' };
+      const map = { ok: 'text-emerald-400', err: 'text-rose-400', busy: 'text-amber-300', muted: 'text-zinc-500' };
       el.className = `text-[10px] font-mono shrink-0 ${map[tone] || map.muted}`;
     }
 
@@ -1550,8 +1543,8 @@
       document.querySelectorAll('.nav-tab-btn').forEach((btn) => {
         const active = btn.dataset.tab === activeTab;
         btn.className = active
-          ? 'nav-tab-btn py-2 px-3 rounded-xl text-xs font-extrabold tracking-wide transition bg-zinc-800 text-zinc-100 shadow'
-          : 'nav-tab-btn py-2 px-3 rounded-xl text-xs font-extrabold tracking-wide transition text-zinc-400 hover:text-zinc-200';
+          ? 'nav-tab-btn py-2 px-2 sm:px-3 rounded-xl text-xs font-extrabold tracking-wide transition bg-zinc-800 text-zinc-100 shadow'
+          : 'nav-tab-btn py-2 px-2 sm:px-3 rounded-xl text-xs font-extrabold tracking-wide transition text-zinc-400 hover:text-zinc-200';
       });
 
       $('tab-workout').classList.toggle('hidden', activeTab !== 'workout');
@@ -1582,7 +1575,7 @@
       $('badge-hand').textContent = `${currentBlock.hand} HAND`;
       $('badge-muscle').textContent = currentBlock.muscle.toUpperCase();
       $('title-exercise').textContent = currentBlock.title;
-      $('display-set').innerHTML = `${state.setIndex}<span class="text-zinc-500 text-sm">/3</span>`;
+      $('display-set').innerHTML = `${state.setIndex}<span class="text-zinc-500 text-xs sm:text-sm">/3</span>`;
 
       const liveCard = $('live-card');
       const phasePill = $('phase-pill');
@@ -1601,12 +1594,12 @@
       btnSkip.disabled = isViewOnlyLocked;
 
       if (state.mode === 'COMPLETE') {
-        btnSkip.className = 'col-span-3 py-4 rounded-2xl border accent-btn-soft active:scale-95 transition flex flex-col items-center justify-center';
+        btnSkip.className = 'col-span-3 py-3.5 sm:py-4 rounded-2xl border accent-btn-soft active:scale-95 transition flex flex-col items-center justify-center';
         $('icon-next-step').classList.add('hidden');
         $('icon-log-step').classList.remove('hidden');
         $('label-skip-step').textContent = 'LOG';
       } else {
-        btnSkip.className = 'col-span-3 py-4 rounded-2xl bg-zinc-950 border border-zinc-800 text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800/80 active:scale-95 transition flex flex-col items-center justify-center';
+        btnSkip.className = 'col-span-3 py-3.5 sm:py-4 rounded-2xl bg-zinc-950 border border-zinc-800 text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800/80 active:scale-95 transition flex flex-col items-center justify-center';
         $('icon-next-step').classList.remove('hidden');
         $('icon-log-step').classList.add('hidden');
         $('label-skip-step').textContent = 'Next';
@@ -1621,7 +1614,7 @@
       const postureCue = currentBlock.type === 'EXT' ? 'Palm down • Forearm supported' : 'Palm up • Forearm supported';
 
       const setPrimaryBtn = (cls, text, playing, useAccent = false) => {
-        btnPrimary.className = `col-span-6 py-4 rounded-2xl font-black text-base tracking-wide active:scale-95 transition flex items-center justify-center gap-2 ${cls}`;
+        btnPrimary.className = `col-span-6 py-3.5 sm:py-4 rounded-2xl font-black text-sm sm:text-base tracking-wide active:scale-95 transition flex items-center justify-center gap-2 ${cls}`;
         btnPrimary.style.backgroundColor = useAccent ? theme.accent : '';
         btnPrimary.style.color = useAccent ? theme.ink : '';
         labelPrimary.textContent = text;
@@ -1633,13 +1626,13 @@
         if (state.restReady) {
           liveCard.classList.add('glow-up');
           phasePill.textContent = `REST COMPLETE • ${settings.weight} LB`;
-          phasePill.className = 'mb-2.5 px-4 py-1 rounded-full text-xs font-mono font-extrabold uppercase tracking-widest border accent-badge';
+          phasePill.className = 'mb-2 sm:mb-2.5 px-3.5 sm:px-4 py-1 rounded-full text-[11px] sm:text-xs font-mono font-extrabold uppercase tracking-widest bg-emerald-500/15 border border-emerald-500/45 text-emerald-300';
         } else {
           phasePill.textContent = `READY • ${settings.weight} LB • ${BPM} BPM`;
-          phasePill.className = 'mb-2.5 px-4 py-1 rounded-full text-xs font-mono font-extrabold uppercase tracking-widest bg-zinc-950 text-zinc-200 border border-zinc-800';
+          phasePill.className = 'mb-2 sm:mb-2.5 px-3.5 sm:px-4 py-1 rounded-full text-[11px] sm:text-xs font-mono font-extrabold uppercase tracking-widest bg-zinc-950 text-zinc-200 border border-zinc-800';
         }
         mainCounter.textContent = '0';
-        mainCounter.className = 'font-mono text-7xl sm:text-8xl font-black tracking-tighter text-zinc-100 leading-none';
+        mainCounter.className = 'font-mono text-6xl sm:text-8xl font-black tracking-tighter text-zinc-100 leading-none';
         mainCounterSub.textContent = `/ ${settings.targetReps}`;
         mainCounterSub.classList.remove('hidden');
         phaseCue.textContent = postureCue;
@@ -1649,27 +1642,25 @@
       } else if (state.mode === 'LEAD_IN') {
         liveCard.classList.add('glow-leadin');
         phasePill.textContent = 'PREP • GET IN POSITION';
-        phasePill.className = 'mb-2.5 px-4 py-1 rounded-full text-xs font-mono font-extrabold uppercase tracking-widest bg-purple-500/20 text-purple-300 border border-purple-500/40';
+        phasePill.className = 'mb-2 sm:mb-2.5 px-3.5 sm:px-4 py-1 rounded-full text-[11px] sm:text-xs font-mono font-extrabold uppercase tracking-widest bg-purple-500/20 text-purple-300 border border-purple-500/40';
         mainCounter.textContent = state.leadInCount;
-        mainCounter.className = 'font-mono text-7xl sm:text-8xl font-black tracking-tighter text-purple-300 leading-none';
+        mainCounter.className = 'font-mono text-6xl sm:text-8xl font-black tracking-tighter text-purple-300 leading-none';
         mainCounterSub.classList.add('hidden');
         phaseCue.textContent = postureCue;
         progressBar.className = 'h-full rounded-full bg-purple-400';
         setPrimaryBtn('bg-amber-500 hover:bg-amber-400 text-zinc-950 shadow-lg shadow-amber-500/20', 'PAUSE', true, false);
       } else if (state.mode === 'ACTIVE') {
+        // Functional UP (emerald green) vs DOWN (blue) cues remain distinct regardless of UI accent
         const isUp = state.beatPhase === 'UP';
         liveCard.classList.add(isUp ? 'glow-up' : 'glow-down');
         phasePill.textContent = isUp ? '▲ UP • 1.2S' : '▼ DOWN • 1.2S';
         if (isUp) {
-          phasePill.className = 'mb-2.5 px-4 py-1 rounded-full text-xs font-mono font-extrabold uppercase tracking-widest';
-          phasePill.style.backgroundColor = theme.accent;
-          phasePill.style.color = theme.ink;
-          mainCounter.className = 'font-mono text-7xl sm:text-8xl font-black tracking-tighter leading-none';
-          mainCounter.style.color = theme.bright;
-          progressBar.style.backgroundColor = theme.bright;
+          phasePill.className = 'mb-2 sm:mb-2.5 px-3.5 sm:px-4 py-1 rounded-full text-[11px] sm:text-xs font-mono font-extrabold uppercase tracking-widest bg-emerald-500 text-zinc-950';
+          mainCounter.className = 'font-mono text-6xl sm:text-8xl font-black tracking-tighter text-emerald-400 leading-none';
+          progressBar.className = 'h-full rounded-full bg-emerald-400';
         } else {
-          phasePill.className = 'mb-2.5 px-4 py-1 rounded-full text-xs font-mono font-extrabold uppercase tracking-widest bg-blue-500 text-white';
-          mainCounter.className = 'font-mono text-7xl sm:text-8xl font-black tracking-tighter text-blue-400 leading-none';
+          phasePill.className = 'mb-2 sm:mb-2.5 px-3.5 sm:px-4 py-1 rounded-full text-[11px] sm:text-xs font-mono font-extrabold uppercase tracking-widest bg-blue-500 text-white';
+          mainCounter.className = 'font-mono text-6xl sm:text-8xl font-black tracking-tighter text-blue-400 leading-none';
           progressBar.className = 'h-full rounded-full bg-blue-400';
         }
         mainCounter.textContent = state.currentRep;
@@ -1679,8 +1670,8 @@
         setPrimaryBtn('bg-amber-500 hover:bg-amber-400 text-zinc-950 shadow-lg shadow-amber-500/20', 'PAUSE', true, false);
       } else if (state.mode === 'PAUSED') {
         phasePill.textContent = 'PAUSED';
-        phasePill.className = 'mb-2.5 px-4 py-1 rounded-full text-xs font-mono font-extrabold uppercase tracking-widest bg-amber-500/20 text-amber-300 border border-amber-500/40';
-        mainCounter.className = 'font-mono text-7xl sm:text-8xl font-black tracking-tighter text-zinc-200 leading-none';
+        phasePill.className = 'mb-2 sm:mb-2.5 px-3.5 sm:px-4 py-1 rounded-full text-[11px] sm:text-xs font-mono font-extrabold uppercase tracking-widest bg-amber-500/20 text-amber-300 border border-amber-500/40';
+        mainCounter.className = 'font-mono text-6xl sm:text-8xl font-black tracking-tighter text-zinc-200 leading-none';
         phaseCue.textContent = 'Paused • Tap Resume to continue';
         setPrimaryBtn('', 'RESUME', false, true);
       } else if (state.mode === 'REST_SET' || state.mode === 'REST_EX') {
@@ -1688,9 +1679,9 @@
         restActions.classList.remove('hidden');
         const isEx = state.mode === 'REST_EX';
         phasePill.textContent = isEx ? 'HAND REST' : 'SET REST';
-        phasePill.className = 'mb-2.5 px-4 py-1 rounded-full text-xs font-mono font-extrabold uppercase tracking-widest bg-amber-500/20 text-amber-300 border border-amber-500/40';
+        phasePill.className = 'mb-2 sm:mb-2.5 px-3.5 sm:px-4 py-1 rounded-full text-[11px] sm:text-xs font-mono font-extrabold uppercase tracking-widest bg-amber-500/20 text-amber-300 border border-amber-500/40';
         mainCounter.textContent = formatSeconds(state.restRemaining);
-        mainCounter.className = 'font-mono text-7xl sm:text-8xl font-black tracking-tighter text-amber-400 leading-none';
+        mainCounter.className = 'font-mono text-6xl sm:text-8xl font-black tracking-tighter text-amber-400 leading-none';
         mainCounterSub.classList.add('hidden');
         phaseCue.textContent = `Next: ${currentBlock.hand} ${currentBlock.muscle} • Set ${state.setIndex}/3`;
         const pct = state.restTotal > 0 ? ((state.restTotal - state.restRemaining) / state.restTotal) * 100 : 100;
@@ -1700,16 +1691,13 @@
       } else if (state.mode === 'COMPLETE') {
         liveCard.classList.add('glow-up');
         phasePill.textContent = 'SESSION COMPLETE';
-        phasePill.className = 'mb-2.5 px-4 py-1 rounded-full text-xs font-mono font-extrabold uppercase tracking-widest';
-        phasePill.style.backgroundColor = theme.accent;
-        phasePill.style.color = theme.ink;
+        phasePill.className = 'mb-2 sm:mb-2.5 px-3.5 sm:px-4 py-1 rounded-full text-[11px] sm:text-xs font-mono font-extrabold uppercase tracking-widest bg-emerald-500 text-zinc-950';
         mainCounter.textContent = 'DONE';
-        mainCounter.className = 'font-mono text-6xl sm:text-7xl font-black tracking-tight leading-none';
-        mainCounter.style.color = theme.bright;
+        mainCounter.className = 'font-mono text-5xl sm:text-7xl font-black tracking-tight text-emerald-400 leading-none';
         mainCounterSub.classList.add('hidden');
         phaseCue.textContent = `3x${settings.targetReps} @ ${settings.weight} lb • Both Hands (Ext + Flex)`;
         progressBar.style.width = '100%';
-        progressBar.style.backgroundColor = theme.bright;
+        progressBar.className = 'h-full rounded-full bg-emerald-400';
         setPrimaryBtn('', 'RUN AGAIN', false, true);
       }
     }
@@ -1886,9 +1874,11 @@
 
     function renderDayCellHtml(dateKey, dayLabel, dateShort, hasNote) {
       const isNoteOpen = hasNote && expandedNotes.has(dateKey);
-      const baseSpan = `<span class="inline-flex items-baseline gap-1.5 font-mono"><span class="text-xs font-bold text-zinc-200">${dayLabel}</span><span class="text-[10px] font-normal text-zinc-500">${dateShort}</span></span>`;
-      if (!hasNote) return baseSpan;
-      return `<button type="button" data-note-toggle="${dateKey}" title="Toggle day note" class="inline-flex items-center gap-1.5 text-left group active:scale-95 transition">${baseSpan}<span class="font-mono text-[10px] text-zinc-400 group-hover:text-zinc-200 transition">${isNoteOpen ? '▾' : '▸'}</span></button>`;
+      if (!hasNote) {
+        return `<span class="inline-flex flex-col sm:flex-row sm:items-baseline sm:gap-1.5 font-mono leading-tight"><span class="text-xs font-bold text-zinc-200">${dayLabel}</span><span class="text-[10px] font-normal text-zinc-500">${dateShort}</span></span>`;
+      }
+      // Note indicator arrow sits right after weekday on top row on mobile, inline on desktop
+      return `<button type="button" data-note-toggle="${dateKey}" title="Toggle day note" class="inline-flex flex-col sm:flex-row sm:items-baseline sm:gap-1.5 font-mono leading-tight text-left group active:scale-95 transition"><span class="inline-flex items-center gap-1"><span class="text-xs font-bold text-zinc-200">${dayLabel}</span><span class="text-[10px] text-zinc-400 group-hover:text-zinc-200 transition">${isNoteOpen ? '▾' : '▸'}</span></span><span class="text-[10px] font-normal text-zinc-500">${dateShort}</span></button>`;
     }
 
     function renderHistoryTab() {
@@ -1923,15 +1913,15 @@
                 : '<span class="text-zinc-500">—</span>';
               const painDisplay = renderPainScoreHtml(entry.pain);
               const noteRowHtml = (hasNote && expandedNotes.has(dateKey))
-                ? `<tr><td colspan="5" class="pt-0 pb-2.5 px-2.5"><div class="flex items-start gap-2 rounded-xl bg-zinc-950/90 border border-zinc-800/90 px-3 py-2 text-xs text-zinc-300 leading-relaxed whitespace-pre-wrap break-words"><span class="font-mono text-[11px] text-zinc-500 select-none shrink-0 mt-px">↳</span><span class="min-w-0 flex-1 break-words">${escapeHtml(trimmedNote)}</span></div></td></tr>`
+                ? `<tr><td colspan="5" class="pt-0 pb-2.5 px-2 sm:px-2.5"><div class="flex items-start gap-2 rounded-xl bg-zinc-950/90 border border-zinc-800/90 px-2.5 sm:px-3 py-2 text-xs text-zinc-300 leading-relaxed whitespace-pre-wrap break-words"><span class="font-mono text-[11px] text-zinc-500 select-none shrink-0 mt-px">↳</span><span class="min-w-0 flex-1 break-words">${escapeHtml(trimmedNote)}</span></div></td></tr>`
                 : '';
 
               if (isFullRest) {
                 return `
                   <tr class="border-t border-zinc-800/70">
-                    <td class="py-2.5 px-2.5 whitespace-nowrap">${dayCell}</td>
-                    <td colspan="3" class="py-2 px-2 text-center"><span class="inline-block w-full py-1 rounded-lg bg-zinc-950 border border-zinc-800/90 font-mono text-[11px] font-extrabold tracking-widest text-zinc-500">REST</span></td>
-                    <td class="py-2.5 px-2.5 text-center font-mono text-xs">${painDisplay}</td>
+                    <td class="py-2 sm:py-2.5 px-2 sm:px-2.5 whitespace-nowrap">${dayCell}</td>
+                    <td colspan="3" class="py-2 px-1.5 sm:px-2 text-center"><span class="inline-block w-full py-1 rounded-lg bg-zinc-950 border border-zinc-800/90 font-mono text-[10px] sm:text-[11px] font-extrabold tracking-widest text-zinc-500">REST</span></td>
+                    <td class="py-2 sm:py-2.5 px-1.5 sm:px-2.5 text-center font-mono text-xs">${painDisplay}</td>
                   </tr>${noteRowHtml}`;
               }
 
@@ -1942,11 +1932,11 @@
 
               return `
                 <tr class="border-t border-zinc-800/70">
-                  <td class="py-2.5 px-2.5 whitespace-nowrap">${dayCell}</td>
-                  <td class="py-2.5 px-2 text-center font-mono text-xs">${amDisplay}</td>
-                  <td class="py-2.5 px-2 text-center font-mono text-xs">${pmDisplay}</td>
-                  <td class="py-2.5 px-2 text-center font-mono text-xs">${restDisplay}</td>
-                  <td class="py-2.5 px-2.5 text-center font-mono text-xs">${painDisplay}</td>
+                  <td class="py-2 sm:py-2.5 px-2 sm:px-2.5 whitespace-nowrap">${dayCell}</td>
+                  <td class="py-2 sm:py-2.5 px-1 sm:px-2 text-center font-mono text-[11px] sm:text-xs">${amDisplay}</td>
+                  <td class="py-2 sm:py-2.5 px-1 sm:px-2 text-center font-mono text-[11px] sm:text-xs">${pmDisplay}</td>
+                  <td class="py-2 sm:py-2.5 px-1 sm:px-2 text-center font-mono text-[11px] sm:text-xs">${restDisplay}</td>
+                  <td class="py-2 sm:py-2.5 px-1.5 sm:px-2.5 text-center font-mono text-xs">${painDisplay}</td>
                 </tr>${noteRowHtml}`;
             }
 
@@ -1980,38 +1970,38 @@
 
             return `
               <tr class="border-t border-zinc-800/70 bg-zinc-950/40">
-                <td class="py-2 px-2.5 whitespace-nowrap"><span class="inline-flex items-baseline gap-1.5 font-mono"><span class="text-xs font-bold text-zinc-200">${dayLabel}</span><span class="text-[10px] font-normal text-zinc-500">${dateShort}</span></span></td>
-                <td class="py-1.5 px-1">
-                  <select data-date="${dateKey}" data-field="am" class="hist-edit-select w-full bg-zinc-950 border border-zinc-700 rounded-lg px-1.5 py-1.5 font-mono text-xs text-zinc-200 accent-focus">${sessionOpts(entry.am || '')}</select>
+                <td class="py-2 px-2 sm:px-2.5 whitespace-nowrap"><span class="inline-flex flex-col sm:flex-row sm:items-baseline sm:gap-1.5 font-mono leading-tight"><span class="text-xs font-bold text-zinc-200">${dayLabel}</span><span class="text-[10px] font-normal text-zinc-500">${dateShort}</span></span></td>
+                <td class="py-1.5 px-0.5 sm:px-1">
+                  <select data-date="${dateKey}" data-field="am" class="hist-edit-select w-full bg-zinc-950 border border-zinc-700 rounded-lg px-1 sm:px-1.5 py-1.5 font-mono text-[11px] sm:text-xs text-zinc-200 accent-focus">${sessionOpts(entry.am || '')}</select>
                 </td>
-                <td class="py-1.5 px-1">
-                  <select data-date="${dateKey}" data-field="pm" class="hist-edit-select w-full bg-zinc-950 border border-zinc-700 rounded-lg px-1.5 py-1.5 font-mono text-xs text-zinc-200 accent-focus">${sessionOpts(entry.pm || '')}</select>
+                <td class="py-1.5 px-0.5 sm:px-1">
+                  <select data-date="${dateKey}" data-field="pm" class="hist-edit-select w-full bg-zinc-950 border border-zinc-700 rounded-lg px-1 sm:px-1.5 py-1.5 font-mono text-[11px] sm:text-xs text-zinc-200 accent-focus">${sessionOpts(entry.pm || '')}</select>
                 </td>
-                <td class="py-1.5 px-1">
-                  <div class="flex items-center justify-center gap-1">
-                    <button type="button" data-date="${dateKey}" data-rest-step="-5" ${bothRest ? 'disabled' : ''} class="hist-rest-step w-6 h-6 rounded-lg bg-zinc-800 hover:bg-zinc-700 disabled:opacity-30 text-zinc-200 font-bold text-xs flex items-center justify-center active:scale-90 shrink-0">-</button>
-                    <span class="font-mono text-xs font-bold text-zinc-200 w-7 text-center">${restValText}</span>
-                    <button type="button" data-date="${dateKey}" data-rest-step="5" ${bothRest ? 'disabled' : ''} class="hist-rest-step w-6 h-6 rounded-lg bg-zinc-800 hover:bg-zinc-700 disabled:opacity-30 text-zinc-200 font-bold text-xs flex items-center justify-center active:scale-90 shrink-0">+</button>
+                <td class="py-1.5 px-0.5 sm:px-1">
+                  <div class="flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1">
+                    <button type="button" data-date="${dateKey}" data-rest-step="5" ${bothRest ? 'disabled' : ''} class="sm:order-3 hist-rest-step w-5 h-5 sm:w-6 sm:h-6 rounded-md sm:rounded-lg bg-zinc-800 hover:bg-zinc-700 disabled:opacity-30 text-zinc-200 font-bold text-xs flex items-center justify-center active:scale-90 shrink-0">+</button>
+                    <span class="sm:order-2 font-mono text-[11px] sm:text-xs font-bold text-zinc-200 w-7 text-center">${restValText}</span>
+                    <button type="button" data-date="${dateKey}" data-rest-step="-5" ${bothRest ? 'disabled' : ''} class="sm:order-1 hist-rest-step w-5 h-5 sm:w-6 sm:h-6 rounded-md sm:rounded-lg bg-zinc-800 hover:bg-zinc-700 disabled:opacity-30 text-zinc-200 font-bold text-xs flex items-center justify-center active:scale-90 shrink-0">-</button>
                   </div>
                 </td>
-                <td class="py-1.5 px-1.5">
-                  <div class="flex items-center justify-center gap-1">
+                <td class="py-1.5 px-1 sm:px-1.5">
+                  <div class="flex items-center justify-center gap-0.5 sm:gap-1">
                     <div class="flex flex-col items-center gap-0.5">
-                      <button type="button" data-date="${dateKey}" data-pain-target="start" data-pain-dir="1" ${!canIncStart ? 'disabled' : ''} class="hist-pain-step w-6 h-5 rounded-md bg-zinc-800 hover:bg-zinc-700 disabled:opacity-30 text-zinc-200 flex items-center justify-center active:scale-90">
+                      <button type="button" data-date="${dateKey}" data-pain-target="start" data-pain-dir="1" ${!canIncStart ? 'disabled' : ''} class="hist-pain-step w-5 h-5 sm:w-6 sm:h-5 rounded-md bg-zinc-800 hover:bg-zinc-700 disabled:opacity-30 text-zinc-200 flex items-center justify-center active:scale-90">
                         <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/></svg>
                       </button>
-                      <span class="w-6 text-center leading-tight">${startTextHtml}</span>
-                      <button type="button" data-date="${dateKey}" data-pain-target="start" data-pain-dir="-1" ${!canDecStart ? 'disabled' : ''} class="hist-pain-step w-6 h-5 rounded-md bg-zinc-800 hover:bg-zinc-700 disabled:opacity-30 text-zinc-200 flex items-center justify-center active:scale-90">
+                      <span class="w-5 sm:w-6 text-center leading-tight">${startTextHtml}</span>
+                      <button type="button" data-date="${dateKey}" data-pain-target="start" data-pain-dir="-1" ${!canDecStart ? 'disabled' : ''} class="hist-pain-step w-5 h-5 sm:w-6 sm:h-5 rounded-md bg-zinc-800 hover:bg-zinc-700 disabled:opacity-30 text-zinc-200 flex items-center justify-center active:scale-90">
                         <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
                       </button>
                     </div>
-                    <span class="font-mono text-xs text-zinc-500">→</span>
+                    <span class="font-mono text-[10px] sm:text-xs text-zinc-500">→</span>
                     <div class="flex flex-col items-center gap-0.5">
-                      <button type="button" data-date="${dateKey}" data-pain-target="peak" data-pain-dir="1" ${!canIncPeak ? 'disabled' : ''} class="hist-pain-step w-6 h-5 rounded-md bg-zinc-800 hover:bg-zinc-700 disabled:opacity-30 text-zinc-200 flex items-center justify-center active:scale-90">
+                      <button type="button" data-date="${dateKey}" data-pain-target="peak" data-pain-dir="1" ${!canIncPeak ? 'disabled' : ''} class="hist-pain-step w-5 h-5 sm:w-6 sm:h-5 rounded-md bg-zinc-800 hover:bg-zinc-700 disabled:opacity-30 text-zinc-200 flex items-center justify-center active:scale-90">
                         <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/></svg>
                       </button>
-                      <span class="w-6 text-center leading-tight">${peakTextHtml}</span>
-                      <button type="button" data-date="${dateKey}" data-pain-target="peak" data-pain-dir="-1" ${!canDecPeak ? 'disabled' : ''} class="hist-pain-step w-6 h-5 rounded-md bg-zinc-800 hover:bg-zinc-700 disabled:opacity-30 text-zinc-200 flex items-center justify-center active:scale-90">
+                      <span class="w-5 sm:w-6 text-center leading-tight">${peakTextHtml}</span>
+                      <button type="button" data-date="${dateKey}" data-pain-target="peak" data-pain-dir="-1" ${!canDecPeak ? 'disabled' : ''} class="hist-pain-step w-5 h-5 sm:w-6 sm:h-5 rounded-md bg-zinc-800 hover:bg-zinc-700 disabled:opacity-30 text-zinc-200 flex items-center justify-center active:scale-90">
                         <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
                       </button>
                     </div>
@@ -2019,29 +2009,29 @@
                 </td>
               </tr>
               <tr class="bg-zinc-950/60">
-                <td colspan="5" class="pt-0 pb-2.5 px-2.5">
-                  <textarea rows="1" maxlength="240" data-date="${dateKey}" data-field="note" placeholder="Add a note..." class="hist-note-input block w-full resize-none overflow-hidden bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-1.5 text-xs text-zinc-200 placeholder-zinc-500 leading-relaxed accent-focus">${escapeHtml(entry.note || '')}</textarea>
+                <td colspan="5" class="pt-0 pb-2.5 px-2 sm:px-2.5">
+                  <textarea rows="1" maxlength="240" data-date="${dateKey}" data-field="note" placeholder="Add a note..." class="hist-note-input block w-full resize-none overflow-hidden bg-zinc-950 border border-zinc-800 rounded-xl px-2.5 sm:px-3 py-1.5 text-xs text-zinc-200 placeholder-zinc-500 leading-relaxed accent-focus">${escapeHtml(entry.note || '')}</textarea>
                 </td>
               </tr>`;
           }).join('');
 
           bodyHtml = `
-            <div class="overflow-x-auto border-t border-zinc-800">
+            <div class="border-t border-zinc-800">
               <table class="w-full table-fixed text-left border-collapse">
                 <colgroup>
-                  <col class="w-[24%]" />
-                  <col class="w-[17%]" />
-                  <col class="w-[17%]" />
-                  <col class="w-[21%]" />
-                  <col class="w-[21%]" />
+                  <col class="w-[21%] sm:w-[24%]" />
+                  <col class="w-[18%] sm:w-[17%]" />
+                  <col class="w-[18%] sm:w-[17%]" />
+                  <col class="w-[20%] sm:w-[21%]" />
+                  <col class="w-[23%] sm:w-[21%]" />
                 </colgroup>
                 <thead>
                   <tr class="bg-zinc-950/70 text-[10px] font-bold uppercase tracking-wider text-zinc-400">
-                    <th class="py-2 px-2.5">Day</th>
-                    <th class="py-2 px-2 text-center">AM</th>
-                    <th class="py-2 px-2 text-center">PM</th>
-                    <th class="py-2 px-2 text-center">Set Rest</th>
-                    <th class="py-2 px-2.5 text-center">Pain</th>
+                    <th class="py-2 px-2 sm:px-2.5">Day</th>
+                    <th class="py-2 px-1 sm:px-2 text-center">AM</th>
+                    <th class="py-2 px-1 sm:px-2 text-center">PM</th>
+                    <th class="py-2 px-1 sm:px-2 text-center"><span class="sm:hidden">Rest</span><span class="hidden sm:inline">Set Rest</span></th>
+                    <th class="py-2 px-1.5 sm:px-2.5 text-center">Pain</th>
                   </tr>
                 </thead>
                 <tbody>${rowsHtml}</tbody>
@@ -2055,7 +2045,7 @@
 
         return `
           <section class="bg-zinc-900 border border-zinc-800 rounded-2xl overflow-hidden">
-            <div class="px-3.5 py-3 flex items-center justify-between gap-2">
+            <div class="px-3 sm:px-3.5 py-2.5 sm:py-3 flex items-center justify-between gap-2">
               <button type="button" data-week-toggle="${w.sunKey}" class="flex items-center gap-2 text-left min-w-0 flex-1">
                 <span class="font-mono text-xs text-zinc-400 w-3 shrink-0">${arrow}</span>
                 <span class="text-xs sm:text-sm font-extrabold text-zinc-100 truncate">${w.title}</span>
@@ -2299,9 +2289,13 @@
 
       document.querySelectorAll('.accent-preset-btn').forEach((btn) => {
         const active = btn.dataset.accentPreset === settings.accentPreset;
-        btn.className = active
-          ? 'accent-preset-btn py-1.5 px-2 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1.5 bg-zinc-800 text-zinc-100 shadow'
-          : 'accent-preset-btn py-1.5 px-2 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1.5 text-zinc-400 hover:text-zinc-200';
+        btn.classList.toggle('ring-2', active);
+        btn.classList.toggle('ring-white', active);
+        btn.classList.toggle('ring-offset-2', active);
+        btn.classList.toggle('ring-offset-zinc-950', active);
+        btn.classList.toggle('opacity-65', !active);
+        btn.classList.toggle('hover:opacity-95', !active);
+        btn.classList.toggle('opacity-100', active);
       });
 
       if (settings.volume === 0 && settings.soundEnabled) settings.soundEnabled = false;
