@@ -12,7 +12,6 @@
   <link id="pwa-manifest-link" rel="manifest" />
   <script>
     (() => {
-      // Stacked "50" with smaller "BPM" below it (independent of UI accent theme)
       const svgMark = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="44" fill="#09090b"/><rect x="18" y="18" width="156" height="156" rx="34" fill="#18181b" stroke="#27272a" stroke-width="3"/><text x="96" y="96" text-anchor="middle" fill="#f4f4f5" font-family="Inter, system-ui, -apple-system, sans-serif" font-weight="900" font-size="60" letter-spacing="-2">50</text><text x="96" y="128" text-anchor="middle" fill="#a1a1aa" font-family="JetBrains Mono, monospace" font-weight="800" font-size="22" letter-spacing="3">BPM</text></svg>';
       const icon = `data:image/svg+xml,${encodeURIComponent(svgMark)}`;
 
@@ -79,28 +78,30 @@
       color: var(--accent-ink);
       box-shadow: 0 10px 25px -5px var(--accent-soft-strong);
     }
-    .accent-btn-solid:hover {
-      background-color: var(--accent-bright);
-    }
+    .accent-btn-solid:hover { background-color: var(--accent-bright); }
     .accent-btn-soft {
       background-color: var(--accent-soft);
       border-color: var(--accent-border);
       color: var(--accent-text);
     }
-    .accent-btn-soft:hover {
-      background-color: var(--accent-soft-strong);
-    }
+    .accent-btn-soft:hover { background-color: var(--accent-soft-strong); }
     .accent-text { color: var(--accent-bright); }
     .accent-bar { background-color: var(--accent-bright); }
     .accent-focus:focus { outline: none; border-color: var(--accent); }
 
-    /* Functional Workout Phase Glows (UP stays distinct emerald/green, DOWN stays distinct blue) */
+    /* Glowing Sync Status Dots */
+    .sync-dot-green { background-color: #34d399; box-shadow: 0 0 8px rgba(52, 211, 153, 0.85); }
+    .sync-dot-yellow { background-color: #fbbf24; box-shadow: 0 0 8px rgba(251, 191, 36, 0.85); }
+    .sync-dot-red { background-color: #fb7185; box-shadow: 0 0 8px rgba(251, 113, 133, 0.85); }
+    .sync-dot-muted { background-color: #71717a; }
+
+    /* Functional Workout Phase Glows */
     .glow-up { box-shadow: 0 0 35px -5px rgba(16, 185, 129, 0.35), inset 0 0 20px rgba(16, 185, 129, 0.12); border-color: rgba(16, 185, 129, 0.55); }
     .glow-down { box-shadow: 0 0 35px -5px rgba(59, 130, 246, 0.35), inset 0 0 20px rgba(59, 130, 246, 0.12); border-color: rgba(59, 130, 246, 0.7); }
     .glow-rest { box-shadow: 0 0 35px -5px rgba(245, 158, 11, 0.25), inset 0 0 20px rgba(245, 158, 11, 0.08); border-color: rgba(245, 158, 11, 0.5); }
     .glow-leadin { box-shadow: 0 0 35px -5px rgba(168, 85, 247, 0.3), inset 0 0 20px rgba(168, 85, 247, 0.1); border-color: rgba(168, 85, 247, 0.6); }
 
-    /* Exponential Pain Severity Spectrum (0–5 rapid rehab ramp, 6–10 deepening crimson) */
+    /* Exponential Pain Severity Spectrum */
     .pain-0  { color: #34d399; }
     .pain-1  { color: #4ade80; }
     .pain-2  { color: #a3e635; }
@@ -167,7 +168,7 @@
         <div>
           <h3 class="text-base font-extrabold text-zinc-100">Overwrite Current Data?</h3>
           <p class="text-xs text-zinc-300 mt-1 leading-relaxed">
-            Importing <span id="import-file-name" class="font-mono font-bold text-rose-300">file.json</span> will replace your current history and settings on this device and cloud sync. Export a backup first if you aren't sure.
+            Importing <span id="import-file-name" class="font-mono font-bold text-rose-300">file.json</span> will replace your current history and settings on this device. Export a backup first if you aren't sure.
           </p>
         </div>
       </div>
@@ -185,8 +186,7 @@
   <header class="w-full max-w-2xl mx-auto px-3 sm:px-4 pt-3 sm:pt-4 pb-2 flex flex-col gap-2.5 sm:gap-3">
     <div class="flex items-center justify-between gap-2">
       <div class="flex items-center gap-2.5 min-w-0">
-        <!-- Stacked "50" / "BPM" Brand Mark -->
-        <div id="header-logo-badge" class="w-10 h-10 rounded-xl bg-zinc-900 border border-zinc-800 flex items-center justify-center shrink-0 leading-none">
+        <div class="w-10 h-10 rounded-xl bg-zinc-900 border border-zinc-800 flex items-center justify-center shrink-0 leading-none">
           <span class="flex flex-col items-center justify-center text-center">
             <span class="font-mono text-xs font-black tracking-tight text-zinc-100 leading-none">50</span>
             <span class="font-mono text-[8px] font-extrabold tracking-widest text-zinc-400 leading-none mt-0.5">BPM</span>
@@ -198,11 +198,18 @@
         </div>
       </div>
 
-      <button type="button" id="btn-sound-toggle" title="Toggle Audio" class="px-2.5 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-zinc-200 hover:bg-zinc-800 active:scale-95 transition flex items-center gap-1.5 shrink-0">
-        <svg id="icon-sound-on" class="w-5 h-5 accent-text" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
-        <svg id="icon-sound-off" class="w-5 h-5 text-zinc-500 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15zM3 3l18 18"/></svg>
-        <span id="label-sound-muted" class="hidden text-[10px] font-mono font-bold uppercase tracking-wider text-zinc-500">Muted</span>
-      </button>
+      <div class="flex items-center gap-2 shrink-0">
+        <div id="header-unsynced-pill" class="hidden items-center gap-1.5 px-2 py-1 rounded-lg bg-zinc-900/90 border border-zinc-800 whitespace-nowrap">
+          <span class="w-2 h-2 rounded-full sync-dot-red shrink-0"></span>
+          <span class="text-[10px] font-mono font-bold text-rose-400">Not Synced</span>
+        </div>
+
+        <button type="button" id="btn-sound-toggle" title="Toggle Audio" class="px-2.5 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-zinc-200 hover:bg-zinc-800 active:scale-95 transition flex items-center gap-1.5 shrink-0">
+          <svg id="icon-sound-on" class="w-5 h-5 accent-text" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
+          <svg id="icon-sound-off" class="w-5 h-5 text-zinc-500 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15zM3 3l18 18"/></svg>
+          <span id="label-sound-muted" class="hidden text-[10px] font-mono font-bold uppercase tracking-wider text-zinc-500">Muted</span>
+        </button>
+      </div>
     </div>
 
     <nav class="grid grid-cols-3 gap-1 bg-zinc-900 border border-zinc-800 p-1 rounded-2xl">
@@ -210,14 +217,6 @@
       <button type="button" data-tab="history" class="nav-tab-btn py-2 px-2 sm:px-3 rounded-xl text-xs font-extrabold tracking-wide transition text-zinc-400 hover:text-zinc-200">History</button>
       <button type="button" data-tab="settings" class="nav-tab-btn py-2 px-2 sm:px-3 rounded-xl text-xs font-extrabold tracking-wide transition text-zinc-400 hover:text-zinc-200">Settings</button>
     </nav>
-
-    <div id="lock-banner" class="hidden bg-amber-500/15 border border-amber-500/40 rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2">
-      <div class="min-w-0">
-        <p class="text-xs font-bold text-amber-200">Active on another device — View-Only</p>
-        <p id="lock-countdown-text" class="text-[11px] font-mono text-amber-300/90">Unlocks in 3:00</p>
-      </div>
-      <button type="button" id="btn-take-over" class="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-extrabold text-xs shrink-0 active:scale-95 transition">Take Over</button>
-    </div>
   </header>
 
   <!-- Main Tab Container -->
@@ -272,7 +271,7 @@
             <span class="text-[10px] font-bold uppercase mt-0.5">Reset</span>
           </button>
 
-          <button type="button" id="btn-primary-action" class="col-span-6 py-3.5 sm:py-4 rounded-2xl accent-btn-solid disabled:opacity-40 font-black text-sm sm:text-base tracking-wide active:scale-95 transition flex items-center justify-center gap-2">
+          <button type="button" id="btn-primary-action" class="col-span-6 py-3.5 sm:py-4 rounded-2xl accent-btn-solid font-black text-sm sm:text-base tracking-wide active:scale-95 transition flex items-center justify-center gap-2">
             <svg id="icon-play" class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
             <svg id="icon-pause" class="w-5 h-5 fill-current hidden" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
             <span id="label-primary-action">START SET</span>
@@ -297,7 +296,7 @@
         <div class="flex items-center gap-1.5 w-full sm:w-auto">
           <button type="button" id="btn-add-seq-week" title="Add Sequential Week" aria-label="Add Sequential Week" class="w-8 h-8 sm:w-auto sm:h-auto sm:py-2 sm:px-3 rounded-xl bg-zinc-950 hover:bg-emerald-500/10 border border-zinc-800 hover:border-emerald-500/40 text-emerald-400 font-mono font-extrabold text-sm sm:text-xs disabled:opacity-35 disabled:pointer-events-none active:scale-95 transition flex items-center justify-center shrink-0">+</button>
           <button type="button" id="btn-undo-seq-week" title="Undo Added Week" aria-label="Undo Added Week" class="w-8 h-8 sm:w-auto sm:h-auto sm:py-2 sm:px-3 rounded-xl bg-zinc-950 hover:bg-rose-500/10 border border-zinc-800 hover:border-rose-500/40 text-rose-400 font-mono font-extrabold text-sm sm:text-xs disabled:opacity-35 disabled:pointer-events-none active:scale-95 transition flex items-center justify-center shrink-0">-</button>
-          <button type="button" id="btn-history-order" title="Day Order (Top to Bottom)" class="flex-1 sm:flex-none min-w-0 h-8 sm:h-auto py-1.5 sm:py-2 px-2 sm:px-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-zinc-200 font-mono font-bold text-[10px] sm:text-xs disabled:opacity-35 disabled:pointer-events-none active:scale-95 transition flex items-center justify-center whitespace-nowrap">Sun → Sat</button>
+          <button type="button" id="btn-history-order" title="Day Order (Top to Bottom)" class="flex-1 sm:flex-none min-w-0 h-8 sm:h-auto py-1.5 sm:py-2 px-2 sm:px-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-zinc-200 font-mono font-bold text-[10px] sm:text-xs active:scale-95 transition flex items-center justify-center whitespace-nowrap">Sun → Sat</button>
           <button type="button" id="btn-export-json" class="h-8 sm:h-auto py-1.5 sm:py-2 px-2 sm:px-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-zinc-200 font-bold text-[10px] sm:text-xs active:scale-95 transition flex items-center justify-center whitespace-nowrap shrink-0"><span class="sm:hidden">Export</span><span class="hidden sm:inline">Export JSON</span></button>
           <button type="button" id="btn-import-json" class="h-8 sm:h-auto py-1.5 sm:py-2 px-2 sm:px-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-zinc-200 font-bold text-[10px] sm:text-xs active:scale-95 transition flex items-center justify-center whitespace-nowrap shrink-0"><span class="sm:hidden">Import</span><span class="hidden sm:inline">Import JSON</span></button>
           <input type="file" id="input-import-file" accept=".json,application/json" class="hidden" />
@@ -399,10 +398,14 @@
 
       <!-- GitHub Gist Cloud Sync -->
       <section class="bg-zinc-900 border border-zinc-800 rounded-2xl p-3.5 sm:p-4 flex flex-col gap-2.5">
-        <div class="flex items-center justify-between gap-2">
-          <div class="flex items-center gap-2 min-w-0">
-            <span class="text-xs font-bold uppercase tracking-wider text-zinc-200 truncate">Cloud Sync (GitHub Gist)</span>
-            <span id="gist-sync-status" class="text-[10px] font-mono text-zinc-500 shrink-0">Local only</span>
+        <div class="flex items-start sm:items-center justify-between gap-2">
+          <div class="flex items-center flex-wrap gap-x-3 gap-y-1 min-w-0">
+            <span class="text-xs font-bold uppercase tracking-wider text-zinc-200 shrink-0">Cloud Sync (GitHub Gist)</span>
+            <span id="gist-sync-status" class="inline-flex items-center gap-1.5 text-[10px] font-mono text-zinc-500 shrink-0">
+              <span id="gist-sync-dot" class="w-2 h-2 rounded-full sync-dot-muted shrink-0"></span>
+              <span id="gist-sync-label">Local Only</span>
+            </span>
+            <span id="gist-last-synced" class="text-[10px] font-mono text-zinc-400 text-left shrink-0 hidden"></span>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
             <button type="button" id="btn-gist-cred-cancel" class="hidden px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-zinc-200 font-mono text-[11px] font-bold transition">Cancel</button>
@@ -417,7 +420,7 @@
 
         <div class="flex items-center gap-2">
           <button type="button" id="btn-gist-pull" class="flex-1 py-2 px-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-zinc-200 font-bold text-xs active:scale-95 transition">Pull from Cloud</button>
-          <button type="button" id="btn-gist-push" class="flex-1 py-2 px-3 rounded-xl border accent-btn-soft font-bold text-xs active:scale-95 transition">Push to Cloud</button>
+          <button type="button" id="btn-gist-push" class="flex-1 py-2 px-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-zinc-200 font-bold text-xs active:scale-95 transition">Push to Cloud</button>
         </div>
       </section>
     </div>
@@ -428,9 +431,8 @@
     const BPM = 50;
     const BEAT_DURATION_SEC = 60 / BPM;
     const STORAGE_KEY = 'rsi_50bpm_tracker_v1';
-    const DEVICE_ID_KEY = 'rsi_50bpm_device_id';
-    const LEASE_TTL_MS = 3 * 60 * 1000;
-    const LEASE_RENEW_MS = 60 * 1000;
+    const SYNC_META_KEY = 'rsi_50bpm_sync_meta_v1';
+    const GIST_TIMEOUT_MS = 10000;
     const MAX_EXTRA_WEEKS = 104;
     const DEFAULT_LADDER_RUNGS = [10, 12, 15, 18, 20, 25, 30];
     const DAY_LABELS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
@@ -472,19 +474,6 @@
     };
     const BLOCK_IDS = Object.keys(BLOCK_DEFS);
 
-    const MY_DEVICE_ID = (() => {
-      try {
-        let id = localStorage.getItem(DEVICE_ID_KEY);
-        if (!id) {
-          id = `dev_${Math.random().toString(36).slice(2, 10)}_${Date.now().toString(36)}`;
-          localStorage.setItem(DEVICE_ID_KEY, id);
-        }
-        return id;
-      } catch (e) {
-        return `dev_mem_${Math.random().toString(36).slice(2, 10)}`;
-      }
-    })();
-
     const $ = (id) => document.getElementById(id);
 
     function toDateKey(d = new Date()) {
@@ -502,6 +491,25 @@
       const sun = new Date(d.getFullYear(), d.getMonth(), d.getDate(), 0, 0, 0, 0);
       sun.setDate(sun.getDate() - sun.getDay());
       return sun;
+    }
+
+    function formatLastSynced(ts) {
+      if (!ts || !Number.isFinite(Number(ts))) return '';
+      const d = new Date(Number(ts));
+      if (Number.isNaN(d.getTime())) return '';
+
+      const timeStr = d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+      const now = new Date();
+      const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+      const targetStart = new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+      const dayDiff = Math.round((todayStart - targetStart) / 86400000);
+
+      if (dayDiff === 0) return `Last Synced: ${timeStr}`;
+      if (dayDiff === 1) return `Last Synced: ${timeStr}, Yesterday`;
+      const mm = String(d.getMonth() + 1).padStart(2, '0');
+      const dd = String(d.getDate()).padStart(2, '0');
+      const yyyy = d.getFullYear();
+      return `Last Synced: ${timeStr}, ${mm}/${dd}/${yyyy}`;
     }
 
     function sanitizeBlockOrder(order) {
@@ -526,8 +534,7 @@
           if (Number.isFinite(p1) && p1 >= 0 && p1 <= 10) peakVal = String(p1);
         }
       } else if (Number.isFinite(Number(rawPain)) && rawPain !== null && rawPain !== '') {
-        const p0 = Math.min(10, Math.max(0, Math.round(Number(rawPain))));
-        startVal = String(p0);
+        startVal = String(Math.min(10, Math.max(0, Math.round(Number(rawPain)))));
       }
 
       if (rawPeak !== undefined && rawPeak !== null && rawPeak !== '') {
@@ -553,8 +560,7 @@
     }
 
     function sanitizeNote(raw) {
-      if (typeof raw !== 'string') return '';
-      return raw.replace(/\r\n?/g, '\n').slice(0, 240);
+      return typeof raw === 'string' ? raw.replace(/\r\n?/g, '\n').slice(0, 240) : '';
     }
 
     function sanitizeHistory(raw) {
@@ -587,12 +593,6 @@
         return count > 1 ? Math.min(MAX_EXTRA_WEEKS, count - 1) : 0;
       }
       return 0;
-    }
-
-    function sanitizeLock(raw) {
-      if (!raw || typeof raw !== 'object' || typeof raw.deviceId !== 'string' || !raw.deviceId) return null;
-      const expiresAt = Number(raw.expiresAt);
-      return Number.isFinite(expiresAt) && expiresAt > Date.now() ? { deviceId: raw.deviceId, expiresAt } : null;
     }
 
     function normalizeGistId(raw) {
@@ -630,7 +630,6 @@
         historyDayOrder: s.historyDayOrder === 'desc' ? 'desc' : 'asc',
         extraWeeks: sanitizeExtraWeeks(s.extraWeeks, s.weeksMeta),
         history: sanitizeHistory(s.history),
-        lock: sanitizeLock(s.lock),
         gistId: typeof localCreds.gistId === 'string' ? localCreds.gistId : (typeof s.gistId === 'string' ? s.gistId : ''),
         gistToken: typeof localCreds.gistToken === 'string' ? localCreds.gistToken : (typeof s.gistToken === 'string' ? s.gistToken : '')
       };
@@ -647,6 +646,26 @@
       return buildStrictSchema({});
     })();
 
+    let syncMeta = (() => {
+      try {
+        const raw = localStorage.getItem(SYNC_META_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            hasUnsyncedChanges: Boolean(parsed.hasUnsyncedChanges),
+            lastSyncedAt: Number.isFinite(Number(parsed.lastSyncedAt)) ? Number(parsed.lastSyncedAt) : null
+          };
+        }
+      } catch (e) {}
+      return { hasUnsyncedChanges: false, lastSyncedAt: null };
+    })();
+
+    function persistSyncMeta() {
+      try {
+        localStorage.setItem(SYNC_META_KEY, JSON.stringify(syncMeta));
+      } catch (e) {}
+    }
+
     // UI & Runtime State
     let activeTab = 'workout';
     let isEditingLadder = false;
@@ -656,11 +675,8 @@
     const expandedWeeks = new Set();
     const expandedNotes = new Set();
     let editingWeekKey = null;
-    let gistPushTimer = null;
     let gistInFlight = null;
-    let leaseRenewInterval = null;
-    let lockCountdownInterval = null;
-    let isViewOnlyLocked = false;
+    let isSyncing = false;
     let pendingImportData = null;
     let wakeLockSentinel = null;
 
@@ -774,13 +790,53 @@
       renderHistoryTab();
     }
 
-    // --- GITHUB GIST SYNC & NON-BLOCKING 3-MINUTE LEASE ---
-    function setGistStatus(text, tone = 'muted') {
-      const el = $('gist-sync-status');
-      if (!el) return;
-      el.textContent = text;
-      const map = { ok: 'text-emerald-400', err: 'text-rose-400', busy: 'text-amber-300', muted: 'text-zinc-500' };
-      el.className = `text-[10px] font-mono shrink-0 ${map[tone] || map.muted}`;
+    // --- LOCAL-FIRST SAVE & MANUAL GITHUB GIST SYNC ---
+    function hasGistCreds() {
+      return Boolean(normalizeGistId(settings.gistId) && (settings.gistToken || '').trim());
+    }
+
+    function updateSyncStatusUI() {
+      const dot = $('gist-sync-dot');
+      const label = $('gist-sync-label');
+      const lastSyncedEl = $('gist-last-synced');
+      const headerPill = $('header-unsynced-pill');
+
+      const showHeaderUnsynced = hasGistCreds() && syncMeta.hasUnsyncedChanges && activeTab !== 'settings';
+      if (headerPill) {
+        headerPill.classList.toggle('hidden', !showHeaderUnsynced);
+        headerPill.classList.toggle('flex', showHeaderUnsynced);
+      }
+
+      if (!dot || !label) return;
+
+      if (!hasGistCreds()) {
+        dot.className = 'w-2 h-2 rounded-full sync-dot-muted shrink-0';
+        label.textContent = 'Local Only';
+        label.className = 'text-zinc-500';
+      } else if (isSyncing) {
+        dot.className = 'w-2 h-2 rounded-full sync-dot-yellow shrink-0';
+        label.textContent = 'Syncing...';
+        label.className = 'text-amber-300 font-bold';
+      } else if (syncMeta.hasUnsyncedChanges) {
+        dot.className = 'w-2 h-2 rounded-full sync-dot-red shrink-0';
+        label.textContent = 'Not Synced';
+        label.className = 'text-rose-400 font-bold';
+      } else {
+        dot.className = 'w-2 h-2 rounded-full sync-dot-green shrink-0';
+        label.textContent = 'Synced';
+        label.className = 'text-emerald-400 font-bold';
+      }
+
+      if (lastSyncedEl) {
+        const formatted = formatLastSynced(syncMeta.lastSyncedAt);
+        if (formatted) {
+          lastSyncedEl.textContent = formatted;
+          lastSyncedEl.classList.remove('hidden');
+        } else {
+          lastSyncedEl.textContent = '';
+          lastSyncedEl.classList.add('hidden');
+        }
+      }
     }
 
     function getSyncablePayload() {
@@ -788,109 +844,31 @@
       return clean;
     }
 
-    function saveSettings(skipCloudPush = false) {
+    function saveSettings(markDirty = true) {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(buildStrictSchema(settings)));
       } catch (e) {}
-      if (!skipCloudPush && settings.gistId && settings.gistToken && !isViewOnlyLocked) {
-        clearTimeout(gistPushTimer);
-        gistPushTimer = setTimeout(() => { pushToGist(true); }, 600);
+      if (markDirty && hasGistCreds()) {
+        syncMeta.hasUnsyncedChanges = true;
+        persistSyncMeta();
       }
+      updateSyncStatusUI();
     }
 
-    function isLocalActivityRequiringLease() {
-      return ['LEAD_IN', 'ACTIVE', 'REST_SET', 'REST_EX'].includes(state.mode) || editingWeekKey !== null;
-    }
-
-    function evaluateRemoteLock(remoteLock) {
-      const valid = sanitizeLock(remoteLock);
-      if (valid && valid.deviceId !== MY_DEVICE_ID) {
-        settings.lock = valid;
-        enterViewOnlyLockMode(valid.expiresAt);
-      } else {
-        settings.lock = valid;
-        if (isViewOnlyLocked) exitViewOnlyLockMode();
+    window.addEventListener('beforeunload', (e) => {
+      if (hasGistCreds() && syncMeta.hasUnsyncedChanges) {
+        e.preventDefault();
+        e.returnValue = '';
       }
-    }
+    });
 
-    function enterViewOnlyLockMode(expiresAt) {
-      isViewOnlyLocked = true;
-      clearTimers();
-      if (['LEAD_IN', 'ACTIVE', 'REST_SET', 'REST_EX'].includes(state.mode)) {
-        state.mode = 'IDLE';
-        state.beatPhase = 'NONE';
-      }
-      editingWeekKey = null;
-      isEditingGistCreds = false;
-      stopLeaseRenewal();
-      $('lock-banner').classList.remove('hidden');
-
-      clearInterval(lockCountdownInterval);
-      const tick = async () => {
-        const ms = Math.max(0, expiresAt - Date.now());
-        const sec = Math.ceil(ms / 1000);
-        $('lock-countdown-text').textContent = `Unlocks in ${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`;
-        if (ms <= 0) {
-          clearInterval(lockCountdownInterval);
-          lockCountdownInterval = null;
-          settings.lock = null;
-          exitViewOnlyLockMode();
-          if (settings.gistId && settings.gistToken) {
-            await pullFromGist(true);
-          }
-        }
-      };
-      tick();
-      lockCountdownInterval = setInterval(tick, 1000);
-      renderAll();
-    }
-
-    function exitViewOnlyLockMode() {
-      if (!isViewOnlyLocked) return;
-      isViewOnlyLocked = false;
-      clearInterval(lockCountdownInterval);
-      lockCountdownInterval = null;
-      $('lock-banner').classList.add('hidden');
-      renderAll();
-    }
-
-    function acquireOrRenewLeaseBackground() {
-      if (isViewOnlyLocked) return;
-      settings.lock = { deviceId: MY_DEVICE_ID, expiresAt: Date.now() + LEASE_TTL_MS };
-      saveSettings(true);
-      if (settings.gistId && settings.gistToken) {
-        pushToGist(true, true);
-      }
-      if (!leaseRenewInterval) {
-        leaseRenewInterval = setInterval(() => {
-          if (!isLocalActivityRequiringLease() || isViewOnlyLocked) {
-            stopLeaseRenewal();
-            return;
-          }
-          settings.lock = { deviceId: MY_DEVICE_ID, expiresAt: Date.now() + LEASE_TTL_MS };
-          saveSettings(true);
-          if (settings.gistId && settings.gistToken) {
-            pushToGist(true, true);
-          }
-        }, LEASE_RENEW_MS);
-      }
-    }
-
-    function stopLeaseRenewal() {
-      if (leaseRenewInterval) {
-        clearInterval(leaseRenewInterval);
-        leaseRenewInterval = null;
-      }
-    }
-
-    function releaseLeaseBackground(alsoPushData = false) {
-      stopLeaseRenewal();
-      const owned = settings.lock && settings.lock.deviceId === MY_DEVICE_ID;
-      if (owned) settings.lock = null;
-      saveSettings(true);
-      if ((owned || alsoPushData) && settings.gistId && settings.gistToken && !isViewOnlyLocked) {
-        clearTimeout(gistPushTimer);
-        pushToGist(true, false);
+    async function fetchWithTimeout(url, options = {}, timeoutMs = GIST_TIMEOUT_MS) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        return await fetch(url, { ...options, signal: controller.signal });
+      } finally {
+        clearTimeout(timer);
       }
     }
 
@@ -898,7 +876,7 @@
       const gistId = normalizeGistId(settings.gistId);
       const token = (settings.gistToken || '').trim();
       if (!gistId || !token) return null;
-      const res = await fetch(`https://api.github.com/gists/${encodeURIComponent(gistId)}`, {
+      const res = await fetchWithTimeout(`https://api.github.com/gists/${encodeURIComponent(gistId)}`, {
         headers: { 'Accept': 'application/vnd.github+json', 'Authorization': `Bearer ${token}` },
         cache: 'no-store'
       });
@@ -915,7 +893,11 @@
       }
       gistInFlight = (async () => {
         try { return await taskFn(); }
-        finally { gistInFlight = null; }
+        finally {
+          gistInFlight = null;
+          isSyncing = false;
+          updateSyncStatusUI();
+        }
       })();
       return gistInFlight;
     }
@@ -926,53 +908,45 @@
       if (!gistId || !token) return Promise.resolve();
 
       return runCoalescedGist(async () => {
-        setGistStatus('Syncing...', 'busy');
+        isSyncing = true;
+        updateSyncStatusUI();
         try {
           const remote = await fetchRemoteGistObject();
           if (remote && Object.keys(remote).length > 0) {
             settings = buildStrictSchema(remote, { gistId, gistToken: token });
-            const settled = syncWeeksMetadata();
-            evaluateRemoteLock(settings.lock);
-            saveSettings(true);
+            syncWeeksMetadata();
+            syncMeta.hasUnsyncedChanges = false;
+            syncMeta.lastSyncedAt = Date.now();
+            persistSyncMeta();
+            saveSettings(false);
             renderAll();
-            setGistStatus('Synced ✓', 'ok');
             if (!silent) showToast('Pulled latest from Gist');
-            if (settled && !isViewOnlyLocked) await pushToGist(true);
           } else {
             syncWeeksMetadata();
-            await pushToGist(silent);
+            syncMeta.hasUnsyncedChanges = false;
+            syncMeta.lastSyncedAt = Date.now();
+            persistSyncMeta();
+            saveSettings(false);
+            renderAll();
+            if (!silent) showToast('Gist is empty');
           }
         } catch (err) {
-          setGistStatus(`Sync error (${err.message})`, 'err');
-          if (!silent) showToast(`Gist pull failed: ${err.message}`);
+          const msg = err.name === 'AbortError' ? 'Timed out' : err.message;
+          if (!silent) showToast(`Gist pull failed: ${msg}`);
         }
       });
     }
 
-    function pushToGist(silent = false, verifyLock = true, forceTakeOver = false) {
+    function pushToGist(silent = false) {
       const gistId = normalizeGistId(settings.gistId);
       const token = (settings.gistToken || '').trim();
-      if (!gistId || !token || (isViewOnlyLocked && !forceTakeOver)) return Promise.resolve();
+      if (!gistId || !token) return Promise.resolve();
 
       return runCoalescedGist(async () => {
-        setGistStatus('Saving...', 'busy');
+        isSyncing = true;
+        updateSyncStatusUI();
         try {
-          if (verifyLock && !forceTakeOver) {
-            const latest = await fetchRemoteGistObject();
-            const remoteLock = sanitizeLock(latest && latest.lock);
-            if (remoteLock && remoteLock.deviceId !== MY_DEVICE_ID) {
-              settings = buildStrictSchema(latest, { gistId, gistToken: token });
-              syncWeeksMetadata();
-              evaluateRemoteLock(remoteLock);
-              saveSettings(true);
-              renderAll();
-              setGistStatus('Locked by other device', 'busy');
-              showToast('Another device took over — View-Only');
-              return;
-            }
-          }
-
-          const res = await fetch(`https://api.github.com/gists/${encodeURIComponent(gistId)}`, {
+          const res = await fetchWithTimeout(`https://api.github.com/gists/${encodeURIComponent(gistId)}`, {
             method: 'PATCH',
             headers: {
               'Accept': 'application/vnd.github+json',
@@ -984,32 +958,18 @@
             })
           });
           if (!res.ok) throw new Error(`GitHub ${res.status}`);
-          setGistStatus('Synced ✓', 'ok');
-          if (!silent) showToast('Saved to GitHub Gist');
+          syncMeta.hasUnsyncedChanges = false;
+          syncMeta.lastSyncedAt = Date.now();
+          persistSyncMeta();
+          if (!silent) showToast('Pushed to GitHub Gist');
         } catch (err) {
-          setGistStatus(`Push error (${err.message})`, 'err');
-          if (!silent) showToast(`Gist push failed: ${err.message}`);
+          const msg = err.name === 'AbortError' ? 'Timed out' : err.message;
+          if (!silent) showToast(`Gist push failed: ${msg}`);
         }
       });
     }
 
-    function handleTakeOver() {
-      clearInterval(lockCountdownInterval);
-      lockCountdownInterval = null;
-      isViewOnlyLocked = false;
-      $('lock-banner').classList.add('hidden');
-      renderAll();
-      if (isLocalActivityRequiringLease()) {
-        acquireOrRenewLeaseBackground();
-      } else {
-        settings.lock = { deviceId: MY_DEVICE_ID, expiresAt: Date.now() + LEASE_TTL_MS };
-        saveSettings(true);
-        if (settings.gistId && settings.gistToken) pushToGist(false, false, true);
-      }
-      showToast('Control taken over');
-    }
-
-    // --- WAKE LOCK & VISIBILITY ---
+    // --- WAKE LOCK ---
     async function syncWakeLock() {
       const active = ['LEAD_IN', 'ACTIVE', 'REST_SET', 'REST_EX'].includes(state.mode);
       if (!('wakeLock' in navigator)) return;
@@ -1025,12 +985,7 @@
     }
 
     document.addEventListener('visibilitychange', () => {
-      if (document.visibilityState === 'visible') {
-        syncWakeLock();
-        if (settings.gistId && settings.gistToken && !isLocalActivityRequiringLease()) {
-          pullFromGist(true);
-        }
-      }
+      if (document.visibilityState === 'visible') syncWakeLock();
     });
 
     // --- WEB AUDIO SYNTHESIZER ---
@@ -1206,7 +1161,6 @@
     }
 
     function moveBlock(fromIdx, toIdx) {
-      if (isViewOnlyLocked) return;
       const order = sanitizeBlockOrder(settings.blockOrder);
       if (fromIdx < 0 || fromIdx >= order.length || toIdx < 0 || toIdx >= order.length || fromIdx === toIdx) return;
       const [moved] = order.splice(fromIdx, 1);
@@ -1223,7 +1177,6 @@
     }
 
     function startSetFlow() {
-      if (isViewOnlyLocked) return showToast('View-only while active on another device');
       initAudio();
       clearTimers();
 
@@ -1249,20 +1202,17 @@
       scheduledBeatIndex = 0;
       nextNoteTime = startAt;
 
-      acquireOrRenewLeaseBackground();
       startBeatScheduler();
       startVisualLoop();
       renderWorkoutUI();
     }
 
     function resumeFromPause() {
-      if (isViewOnlyLocked) return;
       initAudio();
       clearTimers();
 
       if (state.pausedFromMode === 'REST_SET' || state.pausedFromMode === 'REST_EX') {
         state.mode = state.pausedFromMode;
-        acquireOrRenewLeaseBackground();
         startRestCountdown(state.restRemaining, state.restTotal, state.pausedFromMode === 'REST_SET');
       } else if (state.pausedFromMode === 'LEAD_IN') {
         const count = state.leadInCount >= 1 && state.leadInCount <= 3 ? state.leadInCount : 3;
@@ -1270,7 +1220,6 @@
         Object.assign(state, { mode: 'LEAD_IN', leadInCount: count, beatPhase: 'NONE', phaseStartTime: startAt, phaseDuration: BEAT_DURATION_SEC });
         scheduledBeatIndex = 3 - count;
         nextNoteTime = startAt;
-        acquireOrRenewLeaseBackground();
         startBeatScheduler();
         startVisualLoop();
       } else {
@@ -1279,7 +1228,6 @@
         Object.assign(state, { mode: 'ACTIVE', currentRep: rep, beatPhase: 'UP', phaseStartTime: startAt, phaseDuration: BEAT_DURATION_SEC });
         scheduledBeatIndex = (rep - 1) * 2;
         nextNoteTime = startAt;
-        acquireOrRenewLeaseBackground();
         startBeatScheduler();
         startVisualLoop();
       }
@@ -1398,7 +1346,6 @@
       } else {
         state.mode = 'COMPLETE';
         autoLogCompletedWorkout();
-        releaseLeaseBackground(true);
         renderWorkoutUI();
         showToast('Workout Complete! Logged to today.');
       }
@@ -1419,7 +1366,7 @@
       });
       renderWorkoutUI();
 
-      const updateRest = () => {
+      restInterval = setInterval(() => {
         const remSec = Math.max(0, Math.ceil((state.restEndTime - Date.now()) / 1000));
         if (remSec < state.restRemaining && remSec > 0 && remSec <= 3 && audioCtx) {
           playTone('LEAD', audioCtx.currentTime + 0.01);
@@ -1435,9 +1382,7 @@
           state.restEndTime = 0;
         }
         renderWorkoutUI();
-      };
-
-      restInterval = setInterval(updateRest, 250);
+      }, 250);
     }
 
     function add15SecRest() {
@@ -1454,12 +1399,10 @@
       clearTimers();
       Object.assign(state, { mode: 'IDLE', restReady: false, currentRep: 0, beatPhase: 'NONE', phaseStartTime: 0 });
       resetProgressBar();
-      releaseLeaseBackground(false);
       renderWorkoutUI();
     }
 
     function advanceToNextStep() {
-      if (isViewOnlyLocked) return;
       if (state.mode === 'COMPLETE') {
         autoLogCompletedWorkout();
         showToast(`Logged 3x${settings.targetReps} to today`);
@@ -1492,7 +1435,6 @@
           state.blockIndex = nextIdx;
           state.setIndex = 1;
           if (sameHand && settings.exRestSec > 0) {
-            acquireOrRenewLeaseBackground();
             startRestCountdown(settings.exRestSec, settings.exRestSec, false);
             return;
           }
@@ -1500,7 +1442,6 @@
         } else {
           state.mode = 'COMPLETE';
           autoLogCompletedWorkout();
-          releaseLeaseBackground(true);
         }
       }
       renderWorkoutUI();
@@ -1550,6 +1491,46 @@
       $('tab-workout').classList.toggle('hidden', activeTab !== 'workout');
       $('tab-history').classList.toggle('hidden', activeTab !== 'history');
       $('tab-settings').classList.toggle('hidden', activeTab !== 'settings');
+      updateSyncStatusUI();
+    }
+
+    // Targeted DOM updater for the 4 exercise blocks (eliminates hover flicker during ticks)
+    let stepperRenderedOrder = '';
+    function renderSequenceStepper(blocks, theme) {
+      const stepperEl = $('sequence-stepper');
+      if (!stepperEl) return;
+      const orderKey = blocks.map((b) => b.id).join(',');
+
+      if (stepperRenderedOrder !== orderKey || stepperEl.children.length !== blocks.length) {
+        stepperRenderedOrder = orderKey;
+        stepperEl.style.touchAction = 'none';
+        stepperEl.innerHTML = blocks.map((b) => (
+          `<div class="stepper-block relative select-none cursor-grab active:cursor-grabbing py-2 px-1.5 rounded-xl border text-center transition-colors bg-zinc-900/70 border-zinc-800 text-zinc-400 hover:text-zinc-200 hover:border-zinc-700" data-block-id="${b.id}">` +
+            `<div class="stepper-title text-[10px] font-mono font-extrabold uppercase pointer-events-none">${b.short}</div>` +
+            `<div class="stepper-sub text-[9px] font-medium opacity-90 truncate pointer-events-none">3 Sets</div>` +
+          `</div>`
+        )).join('');
+        bindStepperDragAndDrop();
+      }
+
+      blocks.forEach((b, idx) => {
+        const el = stepperEl.children[idx];
+        if (!el) return;
+        const isDone = completedBlocks.has(b.id);
+        const isCurrent = idx === state.blockIndex && state.mode !== 'COMPLETE';
+        const style = isDone
+          ? (isCurrent ? 'accent-btn-soft text-zinc-100 shadow' : 'accent-badge text-zinc-200')
+          : (isCurrent ? 'bg-zinc-950 text-zinc-100 shadow' : 'bg-zinc-900/70 border-zinc-800 text-zinc-400 hover:text-zinc-200 hover:border-zinc-700');
+        const nextCls = `stepper-block relative select-none cursor-grab active:cursor-grabbing py-2 px-1.5 rounded-xl border text-center transition-colors ${style}`;
+        if (el.className !== nextCls) el.className = nextCls;
+
+        const nextBorder = (isDone || isCurrent) ? (isCurrent ? theme.bright : theme.accent) : '';
+        if (el.style.borderColor !== nextBorder) el.style.borderColor = nextBorder;
+
+        const subEl = el.querySelector('.stepper-sub');
+        const nextSub = isDone ? 'Done ✓' : (isCurrent ? `Set ${state.setIndex}/3` : '3 Sets');
+        if (subEl && subEl.textContent !== nextSub) subEl.textContent = nextSub;
+      });
     }
 
     function renderWorkoutUI() {
@@ -1558,19 +1539,7 @@
       const currentBlock = blocks[state.blockIndex] || blocks[0];
       const theme = ACCENT_THEMES[settings.accentPreset] || ACCENT_THEMES.emerald;
 
-      const stepperEl = $('sequence-stepper');
-      stepperEl.style.touchAction = 'none';
-      stepperEl.innerHTML = blocks.map((b, idx) => {
-        const isDone = completedBlocks.has(b.id);
-        const isCurrent = idx === state.blockIndex && state.mode !== 'COMPLETE';
-        const style = isDone
-          ? (isCurrent ? 'accent-btn-soft text-zinc-100 shadow' : 'accent-badge text-zinc-200')
-          : (isCurrent ? 'bg-zinc-950 text-zinc-100 shadow' : 'bg-zinc-900/70 border-zinc-800 text-zinc-400 hover:text-zinc-200 hover:border-zinc-700');
-        const customBorder = (isDone || isCurrent) ? `style="border-color: ${isCurrent ? theme.bright : theme.accent};"` : '';
-        const sub = isDone ? 'Done ✓' : (isCurrent ? `Set ${state.setIndex}/3` : '3 Sets');
-        return `<div ${customBorder} class="stepper-block relative select-none cursor-grab active:cursor-grabbing py-2 px-1.5 rounded-xl border text-center transition-colors ${style}"><div class="text-[10px] font-mono font-extrabold uppercase pointer-events-none">${b.short}</div><div class="text-[9px] font-medium opacity-90 truncate pointer-events-none">${sub}</div></div>`;
-      }).join('');
-      bindStepperDragAndDrop();
+      renderSequenceStepper(blocks, theme);
 
       $('badge-hand').textContent = `${currentBlock.hand} HAND`;
       $('badge-muscle').textContent = currentBlock.muscle.toUpperCase();
@@ -1589,9 +1558,6 @@
       const iconPlay = $('icon-play');
       const iconPause = $('icon-pause');
       const btnSkip = $('btn-skip-step');
-
-      btnPrimary.disabled = isViewOnlyLocked;
-      btnSkip.disabled = isViewOnlyLocked;
 
       if (state.mode === 'COMPLETE') {
         btnSkip.className = 'col-span-3 py-3.5 sm:py-4 rounded-2xl border accent-btn-soft active:scale-95 transition flex flex-col items-center justify-center';
@@ -1638,7 +1604,7 @@
         phaseCue.textContent = postureCue;
         progressBar.style.width = '0%';
         progressBar.style.backgroundColor = theme.bright;
-        setPrimaryBtn('disabled:opacity-40', 'START SET', false, true);
+        setPrimaryBtn('', 'START SET', false, true);
       } else if (state.mode === 'LEAD_IN') {
         liveCard.classList.add('glow-leadin');
         phasePill.textContent = 'PREP • GET IN POSITION';
@@ -1650,7 +1616,6 @@
         progressBar.className = 'h-full rounded-full bg-purple-400';
         setPrimaryBtn('bg-amber-500 hover:bg-amber-400 text-zinc-950 shadow-lg shadow-amber-500/20', 'PAUSE', true, false);
       } else if (state.mode === 'ACTIVE') {
-        // Functional UP (emerald green) vs DOWN (blue) cues remain distinct regardless of UI accent
         const isUp = state.beatPhase === 'UP';
         liveCard.classList.add(isUp ? 'glow-up' : 'glow-down');
         phasePill.textContent = isUp ? '▲ UP • 1.2S' : '▼ DOWN • 1.2S';
@@ -1677,8 +1642,7 @@
       } else if (state.mode === 'REST_SET' || state.mode === 'REST_EX') {
         liveCard.classList.add('glow-rest');
         restActions.classList.remove('hidden');
-        const isEx = state.mode === 'REST_EX';
-        phasePill.textContent = isEx ? 'HAND REST' : 'SET REST';
+        phasePill.textContent = state.mode === 'REST_EX' ? 'HAND REST' : 'SET REST';
         phasePill.className = 'mb-2 sm:mb-2.5 px-3.5 sm:px-4 py-1 rounded-full text-[11px] sm:text-xs font-mono font-extrabold uppercase tracking-widest bg-amber-500/20 text-amber-300 border border-amber-500/40';
         mainCounter.textContent = formatSeconds(state.restRemaining);
         mainCounter.className = 'font-mono text-6xl sm:text-8xl font-black tracking-tighter text-amber-400 leading-none';
@@ -1755,7 +1719,7 @@
             el.removeEventListener('pointermove', onMove);
             el.removeEventListener('pointerup', onUp);
             el.removeEventListener('pointercancel', onUp);
-            items.forEach((other) => { other.style.transform = ''; other.style.transition = ''; other.style.zIndex = ''; });
+            items.forEach((other) => { other.style.transform = ''; other.style.transition = ''; other.style.zIndex = ''; other.classList.remove('ring-2'); });
 
             if (!hasDragged) handleBlockTap(idx);
             else if (targetIdx !== idx) moveBlock(idx, targetIdx);
@@ -1864,21 +1828,30 @@
       const addBtn = $('btn-add-seq-week');
       const undoBtn = $('btn-undo-seq-week');
       const orderBtn = $('btn-history-order');
-      if (addBtn) addBtn.disabled = isViewOnlyLocked || settings.extraWeeks >= MAX_EXTRA_WEEKS;
-      if (undoBtn) undoBtn.disabled = isViewOnlyLocked || settings.extraWeeks <= 0;
-      if (orderBtn) {
-        orderBtn.disabled = isViewOnlyLocked;
-        orderBtn.textContent = settings.historyDayOrder === 'desc' ? 'Sat → Sun' : 'Sun → Sat';
-      }
+      if (addBtn) addBtn.disabled = settings.extraWeeks >= MAX_EXTRA_WEEKS;
+      if (undoBtn) undoBtn.disabled = settings.extraWeeks <= 0;
+      if (orderBtn) orderBtn.textContent = settings.historyDayOrder === 'desc' ? 'Sat → Sun' : 'Sun → Sat';
     }
 
+    // Separate Mobile (Day + Triangle / Date stacked) and Desktop (Day Date Triangle inline)
     function renderDayCellHtml(dateKey, dayLabel, dateShort, hasNote) {
-      const isNoteOpen = hasNote && expandedNotes.has(dateKey);
       if (!hasNote) {
         return `<span class="inline-flex flex-col sm:flex-row sm:items-baseline sm:gap-1.5 font-mono leading-tight"><span class="text-xs font-bold text-zinc-200">${dayLabel}</span><span class="text-[10px] font-normal text-zinc-500">${dateShort}</span></span>`;
       }
-      // Note indicator arrow sits right after weekday on top row on mobile, inline on desktop
-      return `<button type="button" data-note-toggle="${dateKey}" title="Toggle day note" class="inline-flex flex-col sm:flex-row sm:items-baseline sm:gap-1.5 font-mono leading-tight text-left group active:scale-95 transition"><span class="inline-flex items-center gap-1"><span class="text-xs font-bold text-zinc-200">${dayLabel}</span><span class="text-[10px] text-zinc-400 group-hover:text-zinc-200 transition">${isNoteOpen ? '▾' : '▸'}</span></span><span class="text-[10px] font-normal text-zinc-500">${dateShort}</span></button>`;
+      const arrow = expandedNotes.has(dateKey) ? '▾' : '▸';
+      return (
+        `<button type="button" data-note-toggle="${dateKey}" title="Toggle day note" class="font-mono leading-tight text-left group active:scale-95 transition">` +
+          `<span class="inline-flex flex-col sm:hidden">` +
+            `<span class="inline-flex items-center gap-1"><span class="text-xs font-bold text-zinc-200">${dayLabel}</span><span class="text-[10px] text-zinc-400 group-hover:text-zinc-200 transition">${arrow}</span></span>` +
+            `<span class="text-[10px] font-normal text-zinc-500">${dateShort}</span>` +
+          `</span>` +
+          `<span class="hidden sm:inline-flex items-baseline gap-1.5">` +
+            `<span class="text-xs font-bold text-zinc-200">${dayLabel}</span>` +
+            `<span class="text-[10px] font-normal text-zinc-500">${dateShort}</span>` +
+            `<span class="text-[10px] text-zinc-400 group-hover:text-zinc-200 transition">${arrow}</span>` +
+          `</span>` +
+        `</button>`
+      );
     }
 
     function renderHistoryTab() {
@@ -1891,7 +1864,7 @@
 
       container.innerHTML = weeks.map((w) => {
         const isExpanded = expandedWeeks.has(w.sunKey);
-        const isEditing = editingWeekKey === w.sunKey && !isViewOnlyLocked;
+        const isEditing = editingWeekKey === w.sunKey;
         const arrow = isExpanded ? '▼' : '▶';
 
         let bodyHtml = '';
@@ -2039,9 +2012,7 @@
             </div>`;
         }
 
-        const editBtnStyle = isEditing
-          ? `style="background-color: ${theme.accent}; color: ${theme.ink};"`
-          : '';
+        const editBtnStyle = isEditing ? `style="background-color: ${theme.accent}; color: ${theme.ink};"` : '';
 
         return `
           <section class="bg-zinc-900 border border-zinc-800 rounded-2xl overflow-hidden">
@@ -2050,7 +2021,7 @@
                 <span class="font-mono text-xs text-zinc-400 w-3 shrink-0">${arrow}</span>
                 <span class="text-xs sm:text-sm font-extrabold text-zinc-100 truncate">${w.title}</span>
               </button>
-              <button type="button" data-week-edit="${w.sunKey}" ${isViewOnlyLocked ? 'disabled' : ''} ${editBtnStyle} class="px-2.5 py-1 rounded-lg font-mono text-[11px] font-bold transition shrink-0 ${isEditing ? '' : 'bg-zinc-950 border border-zinc-800 text-zinc-200 hover:border-zinc-600 disabled:opacity-40'}">
+              <button type="button" data-week-edit="${w.sunKey}" ${editBtnStyle} class="px-2.5 py-1 rounded-lg font-mono text-[11px] font-bold transition shrink-0 ${isEditing ? '' : 'bg-zinc-950 border border-zinc-800 text-zinc-200 hover:border-zinc-600'}">
                 ${isEditing ? 'Done' : 'Edit'}
               </button>
             </div>
@@ -2080,10 +2051,7 @@
           const sunKey = toggleBtn.dataset.weekToggle;
           if (expandedWeeks.has(sunKey)) {
             expandedWeeks.delete(sunKey);
-            if (editingWeekKey === sunKey) {
-              editingWeekKey = null;
-              releaseLeaseBackground(true);
-            }
+            if (editingWeekKey === sunKey) editingWeekKey = null;
           } else {
             expandedWeeks.add(sunKey);
           }
@@ -2093,25 +2061,20 @@
 
         const editBtn = e.target.closest('[data-week-edit]');
         if (editBtn) {
-          if (isViewOnlyLocked) return;
           const sunKey = editBtn.dataset.weekEdit;
           if (editingWeekKey === sunKey) {
             editingWeekKey = null;
             syncWeeksMetadata();
-            renderHistoryTab();
-            releaseLeaseBackground(true);
           } else {
             expandedWeeks.add(sunKey);
             editingWeekKey = sunKey;
-            renderHistoryTab();
-            acquireOrRenewLeaseBackground();
           }
+          renderHistoryTab();
           return;
         }
 
         const restBtn = e.target.closest('.hist-rest-step');
         if (restBtn) {
-          if (isViewOnlyLocked) return;
           const dKey = restBtn.dataset.date;
           const delta = parseInt(restBtn.dataset.restStep, 10);
           const entry = settings.history[dKey] || { am: '', pm: '', setRest: null, pain: '', note: '' };
@@ -2120,14 +2083,13 @@
           const base = entry.setRest !== null && entry.setRest !== undefined ? entry.setRest : (delta > 0 ? 0 : settings.setRestSec);
           entry.setRest = Math.min(60, Math.max(0, base + delta));
           settings.history[dKey] = entry;
-          saveSettings(true);
+          saveSettings();
           renderHistoryTab();
           return;
         }
 
         const painBtn = e.target.closest('.hist-pain-step');
         if (painBtn) {
-          if (isViewOnlyLocked) return;
           const dKey = painBtn.dataset.date;
           const target = painBtn.dataset.painTarget;
           const dir = parseInt(painBtn.dataset.painDir, 10);
@@ -2142,12 +2104,7 @@
             } else {
               if (pair.start === '') return;
               const cur = Number(pair.start);
-              if (cur <= 0) {
-                entry.pain = '';
-              } else {
-                const nextStart = cur - 1;
-                entry.pain = formatStoredPain(nextStart, pair.peak);
-              }
+              entry.pain = cur <= 0 ? '' : formatStoredPain(cur - 1, pair.peak);
             }
           } else if (target === 'peak') {
             if (pair.start === '') return;
@@ -2164,14 +2121,14 @@
           }
 
           settings.history[dKey] = entry;
-          saveSettings(true);
+          saveSettings();
           renderHistoryTab();
         }
       });
 
       container.addEventListener('change', (e) => {
         const sel = e.target.closest('.hist-edit-select');
-        if (!sel || isViewOnlyLocked) return;
+        if (!sel) return;
         const dKey = sel.dataset.date;
         const field = sel.dataset.field;
         const entry = settings.history[dKey] || { am: '', pm: '', setRest: null, pain: '', note: '' };
@@ -2185,20 +2142,20 @@
         }
 
         settings.history[dKey] = entry;
-        saveSettings(true);
+        saveSettings();
         renderHistoryTab();
       });
 
       container.addEventListener('input', (e) => {
         const noteInput = e.target.closest('.hist-note-input');
-        if (!noteInput || isViewOnlyLocked) return;
+        if (!noteInput) return;
         autoSizeNoteTextarea(noteInput);
         const dKey = noteInput.dataset.date;
         const entry = settings.history[dKey] || { am: '', pm: '', setRest: null, pain: '', note: '' };
         entry.note = sanitizeNote(noteInput.value);
         if (!entry.note.trim()) expandedNotes.delete(dKey);
         settings.history[dKey] = entry;
-        saveSettings(true);
+        saveSettings();
       });
     })();
 
@@ -2222,7 +2179,6 @@
         btn.appendChild(numSpan);
 
         btn.addEventListener('click', () => {
-          if (isViewOnlyLocked) return;
           settings.targetReps = Number(rung);
           if (state.mode === 'IDLE') state.currentRep = 0;
           saveSettings();
@@ -2236,7 +2192,6 @@
           delSpan.className = 'text-rose-400 hover:text-rose-300 font-bold text-xs pl-0.5';
           delSpan.addEventListener('click', (e) => {
             e.stopPropagation();
-            if (isViewOnlyLocked) return;
             settings.ladderRungs = settings.ladderRungs.filter((r) => r !== rung);
             if (settings.targetReps === rung) settings.targetReps = settings.ladderRungs[0];
             saveSettings();
@@ -2255,7 +2210,6 @@
       addBtn.className = 'px-3 py-2 rounded-xl bg-zinc-950 border border-dashed border-zinc-700 text-xs font-mono font-bold accent-text hover:opacity-80 transition';
       addBtn.textContent = '+';
       addBtn.addEventListener('click', () => {
-        if (isViewOnlyLocked) return;
         $('add-rung-row').classList.remove('hidden');
         $('input-new-rung').focus();
       });
@@ -2269,14 +2223,12 @@
       const cancelBtn = $('btn-gist-cred-cancel');
       if (!idInput || !tokenInput || !lockBtn || !cancelBtn) return;
 
-      const unlocked = isEditingGistCreds && !isViewOnlyLocked;
-      idInput.disabled = !unlocked;
-      tokenInput.disabled = !unlocked;
-      lockBtn.disabled = isViewOnlyLocked;
-      lockBtn.textContent = unlocked ? 'Confirm' : 'Edit';
-      cancelBtn.classList.toggle('hidden', !unlocked);
+      idInput.disabled = !isEditingGistCreds;
+      tokenInput.disabled = !isEditingGistCreds;
+      lockBtn.textContent = isEditingGistCreds ? 'Confirm' : 'Edit';
+      cancelBtn.classList.toggle('hidden', !isEditingGistCreds);
 
-      if (!unlocked) {
+      if (!isEditingGistCreds) {
         if (document.activeElement !== idInput) idInput.value = settings.gistId || '';
         if (document.activeElement !== tokenInput) tokenInput.value = settings.gistToken || '';
       }
@@ -2307,7 +2259,6 @@
       if (volSlider) {
         volSlider.value = String(effectiveVol);
         volSlider.style.setProperty('--vol-pct', `${effectiveVol}%`);
-        volSlider.disabled = isViewOnlyLocked;
       }
       const volLabel = $('val-volume');
       if (volLabel) {
@@ -2339,8 +2290,7 @@
       $('dot-leadin').className = settings.leadIn ? 'w-2 h-2 rounded-full accent-bar' : 'w-2 h-2 rounded-full bg-zinc-600';
 
       syncGistCredentialLockUI();
-      if (!settings.gistId || !settings.gistToken) setGistStatus('Local only', 'muted');
-
+      updateSyncStatusUI();
       renderLadderPills();
     }
 
@@ -2413,10 +2363,7 @@
       }, { passive: true });
     })();
 
-    $('btn-take-over').addEventListener('click', handleTakeOver);
-
     $('btn-sound-toggle').addEventListener('click', () => {
-      if (isViewOnlyLocked) return;
       if (settings.soundEnabled && settings.volume > 0) {
         lastNonZeroVolume = settings.volume;
         settings.soundEnabled = false;
@@ -2431,7 +2378,6 @@
     });
 
     $('input-volume').addEventListener('input', (e) => {
-      if (isViewOnlyLocked) return;
       const val = Math.min(100, Math.max(0, Math.round(Number(e.target.value) / 5) * 5));
       settings.volume = val;
       if (val === 0) {
@@ -2445,7 +2391,6 @@
     });
 
     $('input-display-name').addEventListener('input', (e) => {
-      if (isViewOnlyLocked) return;
       settings.displayName = e.target.value;
       renderHeader();
       saveSettings();
@@ -2453,7 +2398,6 @@
 
     document.querySelectorAll('.accent-preset-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
-        if (isViewOnlyLocked) return;
         const preset = btn.dataset.accentPreset;
         if (!ACCENT_THEMES[preset]) return;
         settings.accentPreset = preset;
@@ -2463,7 +2407,6 @@
     });
 
     $('btn-weight-dec').addEventListener('click', () => {
-      if (isViewOnlyLocked) return;
       settings.weight = Math.max(1, Number(settings.weight) - 1);
       saveSettings();
       syncSettingsUI();
@@ -2471,7 +2414,6 @@
     });
 
     $('btn-weight-inc').addEventListener('click', () => {
-      if (isViewOnlyLocked) return;
       settings.weight = Math.min(10, Number(settings.weight) + 1);
       saveSettings();
       syncSettingsUI();
@@ -2480,7 +2422,6 @@
 
     document.querySelectorAll('.sound-preset-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
-        if (isViewOnlyLocked) return;
         settings.soundPreset = btn.dataset.soundPreset;
         initAudio();
         if (audioCtx && settings.soundEnabled) {
@@ -2499,7 +2440,6 @@
     });
 
     $('btn-reset-ladder').addEventListener('click', () => {
-      if (isViewOnlyLocked) return;
       settings.ladderRungs = [...DEFAULT_LADDER_RUNGS];
       if (!settings.ladderRungs.includes(settings.targetReps)) settings.targetReps = 25;
       saveSettings();
@@ -2510,7 +2450,6 @@
     });
 
     $('btn-confirm-add-rung').addEventListener('click', () => {
-      if (isViewOnlyLocked) return;
       const input = $('input-new-rung');
       const val = parseInt(input.value, 10);
       if (Number.isFinite(val) && val > 0 && val <= 250) {
@@ -2532,43 +2471,37 @@
     $('btn-cancel-add-rung').addEventListener('click', () => { $('input-new-rung').value = ''; $('add-rung-row').classList.add('hidden'); });
 
     $('btn-set-rest-dec').addEventListener('click', () => {
-      if (isViewOnlyLocked) return;
       settings.setRestSec = Math.max(0, settings.setRestSec - 5);
       saveSettings();
       syncSettingsUI();
     });
 
     $('btn-set-rest-inc').addEventListener('click', () => {
-      if (isViewOnlyLocked) return;
       settings.setRestSec = Math.min(60, settings.setRestSec + 5);
       saveSettings();
       syncSettingsUI();
     });
 
     $('btn-ex-rest-dec').addEventListener('click', () => {
-      if (isViewOnlyLocked) return;
       settings.exRestSec = Math.max(0, settings.exRestSec - 15);
       saveSettings();
       syncSettingsUI();
     });
 
     $('btn-ex-rest-inc').addEventListener('click', () => {
-      if (isViewOnlyLocked) return;
       settings.exRestSec = Math.min(300, settings.exRestSec + 15);
       saveSettings();
       syncSettingsUI();
     });
 
     $('btn-leadin-toggle').addEventListener('click', () => {
-      if (isViewOnlyLocked) return;
       settings.leadIn = !settings.leadIn;
       saveSettings();
       syncSettingsUI();
     });
 
-    // Sequential + / - Week Controls (0 to 104 extra weeks)
     $('btn-add-seq-week').addEventListener('click', () => {
-      if (isViewOnlyLocked || settings.extraWeeks >= MAX_EXTRA_WEEKS) return;
+      if (settings.extraWeeks >= MAX_EXTRA_WEEKS) return;
       settings.extraWeeks += 1;
       const currentSun = getSundayOf(new Date());
       const oldestSun = new Date(currentSun);
@@ -2580,7 +2513,7 @@
     });
 
     $('btn-undo-seq-week').addEventListener('click', () => {
-      if (isViewOnlyLocked || settings.extraWeeks <= 0) return;
+      if (settings.extraWeeks <= 0) return;
       const currentSun = getSundayOf(new Date());
       const oldestSun = new Date(currentSun);
       oldestSun.setDate(currentSun.getDate() - settings.extraWeeks * 7);
@@ -2594,24 +2527,19 @@
         expandedNotes.delete(k);
       }
       expandedWeeks.delete(oldestSunKey);
-      if (editingWeekKey === oldestSunKey) {
-        editingWeekKey = null;
-        releaseLeaseBackground(false);
-      }
+      if (editingWeekKey === oldestSunKey) editingWeekKey = null;
       settings.extraWeeks -= 1;
       saveSettings();
       renderHistoryTab();
     });
 
     $('btn-history-order').addEventListener('click', () => {
-      if (isViewOnlyLocked) return;
       settings.historyDayOrder = settings.historyDayOrder === 'desc' ? 'asc' : 'desc';
       saveSettings();
       renderHistoryTab();
     });
 
     $('btn-primary-action').addEventListener('click', () => {
-      if (isViewOnlyLocked) return;
       if (state.mode === 'IDLE' || state.mode === 'COMPLETE') startSetFlow();
       else if (state.mode === 'PAUSED') resumeFromPause();
       else pauseWorkout();
@@ -2633,7 +2561,6 @@
     // Export / Import
     $('btn-export-json').addEventListener('click', exportBackupJson);
     $('btn-import-json').addEventListener('click', () => {
-      if (isViewOnlyLocked) return showToast('View-only while active on another device');
       const fi = $('input-import-file');
       fi.value = '';
       fi.click();
@@ -2659,7 +2586,7 @@
 
     $('btn-import-backup-first').addEventListener('click', exportBackupJson);
     $('btn-import-cancel').addEventListener('click', () => { pendingImportData = null; $('import-modal').classList.add('hidden'); });
-    $('btn-import-confirm').addEventListener('click', async () => {
+    $('btn-import-confirm').addEventListener('click', () => {
       if (!pendingImportData) return;
       settings = buildStrictSchema(pendingImportData, { gistId: settings.gistId, gistToken: settings.gistToken });
       pendingImportData = null;
@@ -2669,13 +2596,11 @@
       syncWeeksMetadata();
       saveSettings(true);
       renderAll();
-      if (settings.gistId && settings.gistToken) await pushToGist(true);
       showToast('Imported backup data');
     });
 
     // GitHub Gist Credential Lock & Sync Controls
     $('btn-gist-cred-lock').addEventListener('click', () => {
-      if (isViewOnlyLocked) return;
       if (!isEditingGistCreds) {
         isEditingGistCreds = true;
         syncGistCredentialLockUI();
@@ -2684,7 +2609,7 @@
         settings.gistId = normalizeGistId($('input-gist-id').value);
         settings.gistToken = ($('input-gist-token').value || '').trim();
         isEditingGistCreds = false;
-        saveSettings(true);
+        saveSettings(false);
         syncSettingsUI();
         showToast('Gist credentials locked');
       }
@@ -2702,9 +2627,10 @@
     window.addEventListener('load', () => {
       applyAccentTheme();
       syncWeeksMetadata();
-      evaluateRemoteLock(settings.lock);
       renderAll();
-      if (settings.gistId && settings.gistToken) pullFromGist(true);
+      if (hasGistCreds() && !syncMeta.hasUnsyncedChanges) {
+        pullFromGist(true);
+      }
     });
   </script>
 </body>
