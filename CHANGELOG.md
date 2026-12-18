@@ -1,4 +1,22 @@
 # Changelog
+## [2.3.0] - 2026-12-17
+### Added
+* **Local-First Sync & `Last Synced:` Timestamp:** Tracked unsynced edits and last sync time in `localStorage` with a time-first `Last Synced:` display (`3:25 PM`, `3:25 PM, Yesterday`, or `3:25 PM, MM/DD/YYYY`).
+* **Header `Not Synced` Indicator:** Added a glowing red dot + `Not Synced` badge to the left of the mute button on Workout and History tabs when local changes are unpushed (hidden on Settings).
+* **Unsynced Tab-Close Warning:** Added a `beforeunload` leave prompt when unsynced local changes exist.
+
+### Changed
+* **Manual Push/Pull & Clean Auto-Pull:** Removed background auto-pushes so edits save immediately to `localStorage` and only upload on **Push to Cloud**, while opening the app auto-pulls only when no unsynced local edits are present.
+* **Unified Status Dots, Neutral Buttons & History Note Triangle:**
+* Replaced checkmarks and X's with glowing left-side dots and consistent Title Case labels (`Synced`, `Syncing...`, `Not Synced`, and `Local Only`).
+* Removed green accent styling from **Push to Cloud** so both **Pull from Cloud** and **Push to Cloud** share identical neutral button styling.
+* Separated mobile (stacked **Day + Triangle** over **Date**) and desktop (`Day Date Triangle` inline) history note triangle layouts.
+
+### Fixed & Optimized
+* **Removed Lease Lock System:** Deleted the 3-minute lease lock, view-only banner, takeover controls, renewal timers, and `lock` field from the Gist JSON payload.
+* **Sync Timeout & Queue Cleanup:** Added a 10-second `AbortController` timeout to Gist requests and guaranteed `gistInFlight` / `isSyncing` resets in `finally`.
+* **Workout Block Hover Flicker:** Switched the 4 exercise blocks (`R-Ext`, `R-Flex`, `L-Ext`, `L-Flex`) to targeted DOM updates instead of re-rendering `innerHTML` every timer tick.
+
 ## [2.2.1] - 2026-12-16
 ### Added
 - **Stacked `50` / `BPM` Brand Mark:** Replaced the geometric `"50"` emblem in the PWA/home-screen icon and top-left header badge with a stacked `50` over smaller `BPM` mark independent of the UI accent theme.
